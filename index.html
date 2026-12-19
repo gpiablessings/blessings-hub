@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0f22">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Blessings Hub">
 <meta name="description" content="Warta, jadwal ibadah, dan pokok doa jemaat GPIA Blessings Yogyakarta.">
 <title>Blessings Hub · GPIA Blessings</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -17,7 +21,7 @@
 <style>
 :root{
   --o:255,255,255;--f:10,15,34;--g:230,207,152;--w:240,176,122;--m:170,177,201;
-  --bg:#0a0f22;--ink:#f4efe4;--mut:#aab1c9;--dim:#7f86a3;--gold:#e6cf98;--soft:#dde2f2;--nav:#c6cbe0;--danger:#e7b7c2;--warn:#f3c39a;--ok:#9fe3b8;
+  --bg:#0a0f22;--bgr:10,15,34;--ink:#f4efe4;--mut:#aab1c9;--dim:#7f86a3;--gold:#e6cf98;--soft:#dde2f2;--nav:#c6cbe0;--danger:#e7b7c2;--warn:#f3c39a;--ok:#9fe3b8;
   --goldg:linear-gradient(180deg,#ead39d,#dcbd80);--onGold:#1b1730;
   --card:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));--line:rgba(255,255,255,.09);--hair:linear-gradient(90deg,transparent,rgba(230,207,152,.33),transparent);
   --surface:#151b38;--surface2:#1c2142;--bar:rgba(11,16,41,.9);--shadow:0 24px 44px -28px #000;
@@ -28,7 +32,7 @@
 }
 :root[data-theme=light]{
   --o:20,24,51;--f:255,255,255;--g:154,116,44;--w:176,92,30;--m:90,97,128;
-  --bg:#f3f4f9;--ink:#141a33;--mut:#555c78;--dim:#6b7190;--gold:#86662a;--soft:#2b3150;--nav:#3c4260;--danger:#a3324d;--warn:#9a4f17;--ok:#1d7a4a;
+  --bg:#f3f4f9;--bgr:243,244,249;--ink:#141a33;--mut:#555c78;--dim:#6b7190;--gold:#86662a;--soft:#2b3150;--nav:#3c4260;--danger:#a3324d;--warn:#9a4f17;--ok:#1d7a4a;
   --goldg:linear-gradient(180deg,#ecd6a2,#ddbd7f);--onGold:#1b1730;
   --card:#ffffffd9;--line:rgba(20,24,51,.1);--hair:linear-gradient(90deg,transparent,rgba(154,116,44,.35),transparent);
   --surface:#ffffff;--surface2:#ffffff;--bar:rgba(255,255,255,.92);--shadow:0 18px 36px -26px rgba(20,24,51,.35);
@@ -65,11 +69,12 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 }
 .wide{display:flex;flex-direction:column;gap:28px}
 .wide>div{display:flex;flex-direction:column;gap:28px}
-.topnav{position:sticky;top:0;z-index:20;height:72px;padding:0 40px;align-items:center;gap:32px;border-bottom:1px solid rgba(var(--o),0.071);background:var(--bar)}
-.topnav nav{display:flex;gap:28px;margin:0 auto}
-.topnav nav a{height:72px;display:flex;align-items:center;font-size:15px;font-weight:600;color:var(--nav)}
+.topnav{position:sticky;top:0;z-index:20;height:84px;padding:0 40px;align-items:center;gap:32px;background:transparent}
+.topnav nav{display:flex;gap:2px;margin:0 auto;padding:5px;border-radius:999px;background:rgba(var(--o),0.045);border:1px solid rgba(var(--o),0.09)}
+.topnav nav a{position:relative;z-index:1;height:40px;padding:0 18px;border-radius:999px;display:flex;align-items:center;font-size:14px;font-weight:600;color:var(--nav);transition:color .2s var(--ease)}
+.topnav nav a:hover{color:var(--ink)}
 .topnav nav a[aria-current]{color:var(--gold);box-shadow:inset 0 -2px 0 var(--gold)}
-.side{width:256px;flex:none;height:100vh;position:sticky;top:0;padding:28px 16px 20px;flex-direction:column;gap:4px;border-right:1px solid rgba(var(--o),0.071);background:var(--bar)}
+.side{width:256px;flex:none;height:calc(100vh - 24px);position:sticky;top:12px;margin:12px 0 12px 12px;padding:24px 14px 16px;flex-direction:column;gap:4px;border-radius:24px;border:1px solid rgba(var(--o),0.08);background:rgba(var(--o),0.035)}
 .side a.m{display:flex;align-items:center;gap:12px;min-height:42px;padding:0 14px;border-radius:14px;font-size:14px;font-weight:600;color:var(--nav)}
 .side a.m[aria-current]{background:linear-gradient(160deg,rgba(var(--g),0.149),rgba(var(--g),0.039));box-shadow:inset 0 0 0 1px rgba(var(--g),0.251);color:var(--gold)}
 .brand{display:flex;align-items:center;gap:11px}
@@ -107,6 +112,16 @@ h2{margin:0;font-weight:700;font-size:19px;line-height:1.2;letter-spacing:-.01em
 .meta{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center;font-size:14px;color:var(--soft)}
 .meta svg.i{width:16px;height:16px;color:var(--gold)}
 .banner{width:100%;aspect-ratio:4/5;max-height:440px;object-fit:cover;border-radius:20px;border:1px solid rgba(var(--o),0.122);background:rgba(var(--o),0.039)}
+.pmedia{position:relative;display:block;margin:-22px -20px 6px;padding:0;border:0;aspect-ratio:1/1;overflow:hidden;background:#05081a;cursor:zoom-in}
+.pmedia.full{aspect-ratio:4/5}
+@media (min-width:1024px){.pmedia{aspect-ratio:auto;height:420px}.pmedia.full{height:560px}}
+.pmedia .pbg{position:absolute;inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px);object-fit:cover;filter:blur(22px) brightness(.55) saturate(1.2);transform:scale(1.05)}
+.pmedia .pfg{position:relative;display:block;height:100%;width:auto;max-width:100%;margin:0 auto;object-fit:contain;box-shadow:0 20px 40px -12px #000c;transition:transform .3s var(--ease)}
+.pmedia:active .pfg{transform:scale(.985)}
+.pmedia::after{content:'';position:absolute;left:0;right:0;bottom:0;height:56px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.25));pointer-events:none}
+.pmedia .pzoom{position:absolute;z-index:1;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:rgba(10,15,34,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-size:12px;font-weight:700;border:1px solid rgba(255,255,255,.18)}
+.pmedia .pzoom svg.i{width:14px;height:14px}
+.pmedia img.fi{opacity:0}.pmedia img.fi.ok{opacity:1}
 .poster{display:flex;align-items:center;gap:14px;width:100%;padding:10px;border-radius:20px;background:rgba(var(--f),0.4);border:1px solid rgba(var(--o),0.102);text-align:left;color:inherit;transition:transform .15s var(--ease)}
 .poster:active{transform:scale(.98)}
 .poster img{flex:none;width:56px;height:100px;object-fit:cover;border-radius:12px;background:rgba(var(--o),0.06)}
@@ -211,10 +226,218 @@ textarea.in{min-height:96px;resize:vertical;line-height:1.45}
 .cards{display:grid;gap:14px}
 @media (min-width:1024px){.cards{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}}
 .sheet .x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(var(--o),0.141);background:rgba(var(--o),0.039);display:flex;align-items:center;justify-content:center;color:var(--ink)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.spin{animation:spin 1.6s linear infinite!important}}
+
+/* ---------- gerak: perpindahan halaman, penunjuk menu, tekan, foto ---------- */
+html,body{overflow-x:clip}
+#gbtn{color-scheme:normal}
+#gbtn iframe{color-scheme:normal;background:transparent!important;border-radius:999px}
+#gbtn>div{border-radius:999px;overflow:hidden}
+body{-webkit-tap-highlight-color:transparent}
+.sheet,.bd .card{overscroll-behavior:contain}
+/* iPhone dengan poni (notch): isi aplikasi naik sampai ke atas layar, jam dan baterai
+   tetap terbaca karena bagian paling atas dibuat buram (blur) yang memudar ke bawah */
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:calc(env(safe-area-inset-top,0px) + min(30px, env(safe-area-inset-top,0px) * 30));z-index:30;pointer-events:none;
+  background:linear-gradient(180deg,rgba(11,21,51,.72) 0,rgba(11,21,51,.4) 55%,rgba(11,21,51,0) 100%);
+  -webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);
+  -webkit-mask-image:linear-gradient(180deg,#000 0,#000 50%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 50%,transparent 100%)}
+/* tema terang: jam iPhone berwarna putih, jadi diberi bayangan lembut gelap di belakangnya */
+:root[data-theme=light] body::before{background:linear-gradient(180deg,rgba(20,26,48,.5) 0,rgba(20,26,48,.2) 55%,rgba(20,26,48,0) 100%)}
+#app.in-f{animation:pgF .2s var(--ease) both}
+#app.in-r{animation:pgR .25s var(--ease) both}
+#app.in-l{animation:pgL .25s var(--ease) both}
+@keyframes pgF{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes pgR{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+@keyframes pgL{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+.bnav{position:fixed}
+.bnav .ind{position:absolute;top:6px;bottom:6px;left:0;border-radius:28px;background:linear-gradient(160deg,rgba(var(--g),0.149),rgba(var(--g),0.039));box-shadow:inset 0 0 0 1px rgba(var(--g),0.251);pointer-events:none;transition:transform .25s var(--ease),width .25s var(--ease)}
+.bnav a{position:relative}
+.bnav a[aria-current]{background:none;box-shadow:none}
+.bnav a svg.i{transition:transform .15s var(--ease)}
+.bnav a:active svg.i{transform:scale(.88)}
+.topnav nav{position:relative}
+.topnav nav a[aria-current]{box-shadow:none}
+.topnav::before{content:'';position:absolute;left:0;right:0;top:0;height:calc(100% + 28px);z-index:-1;pointer-events:none;opacity:0;transition:opacity .3s var(--ease);
+  background:linear-gradient(180deg,var(--bg) 0,rgba(var(--bgr),.72) 60%,rgba(var(--bgr),0) 100%);
+  -webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);
+  -webkit-mask-image:linear-gradient(180deg,#000 0,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 62%,transparent 100%)}
+body.scrolled .topnav::before{opacity:1}
+.topnav .uline{position:absolute;left:0;top:5px;bottom:5px;border-radius:999px;background:linear-gradient(160deg,rgba(var(--g),0.2),rgba(var(--g),0.06));box-shadow:inset 0 0 0 1px rgba(var(--g),0.28);transition:transform .25s var(--ease),width .25s var(--ease);pointer-events:none}
+.seg{position:relative}
+.seg .thumb{position:absolute;top:4px;bottom:4px;left:0;border-radius:999px;background:var(--goldg);transition:transform .25s var(--ease),width .25s var(--ease);pointer-events:none}
+.seg button{position:relative;z-index:1}
+.seg.ready button[aria-pressed=true]{background:none}
+a.card,.poster,.gal button,.galg>button{transition:transform .15s var(--ease)}
+a.card:active,.gal button:active,.galg>button:active{transform:scale(.985)}
+.row{transition:background-color .15s var(--ease)}
+a.row:active,button.row:active{background:rgba(var(--o),0.045)}
+.chip{transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .15s var(--ease)}
+.chip:active{transform:scale(.96)}
+img.fi{opacity:0;transition:opacity .3s var(--ease)}
+img.fi.ok{opacity:1}
+.lb img{animation:pop .22s var(--ease) both}
+:root{interpolate-size:allow-keywords}
+details::details-content{height:0;overflow:clip;transition:height .25s var(--ease),content-visibility .25s allow-discrete}
+details[open]::details-content{height:auto}
+summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'';width:8px;height:8px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg) translateY(-2px);transition:transform .25s var(--ease)}
+details[open] summary::after{transform:rotate(225deg) translateY(-2px)}
+/* ulang tahun: satu-satunya momen perayaan */
+.bd{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:24px;background:#050815b3;opacity:0;transition:opacity .3s var(--ease)}
+.bd.on{opacity:1}
+.bd .card{position:relative;max-width:400px;width:100%;max-height:calc(100dvh - 48px);overflow:auto;padding:28px 22px 22px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;background:var(--surface);transform:scale(.96);transition:transform .3s var(--ease);overflow:hidden}
+.bd.on .card{transform:none}
+.bd .orn{position:relative;flex:none;width:120px;height:64px}
+.bd .orn svg{position:absolute;color:var(--gold);opacity:0;animation:tw .6s var(--ease) both}
+.bd .dot{position:absolute;bottom:0;width:6px;height:6px;border-radius:50%;background:var(--gold);opacity:0;animation:rise 1.4s var(--ease) both}
+@keyframes tw{0%{opacity:0;transform:scale(.4) rotate(-20deg)}100%{opacity:1;transform:none}}
+@keyframes rise{0%{opacity:0;transform:translateY(0)}20%{opacity:.9}100%{opacity:0;transform:translateY(-150px)}}
+
+/* ===== gaya kaca ala Christmas Hub (tema gelap) ===== */
+.fx{display:none}
+:root:not([data-theme=light]){--bg:#0b1533;--bgr:11,21,51;--surface:#13234c;--surface2:#1a2c5a;--bar:rgba(11,21,51,.75);
+  --gb:rgba(255,255,255,.22);--gsh:inset 0 1px 0 rgba(255,255,255,.4),inset 0 0 14px rgba(255,255,255,.05),0 8px 24px rgba(0,0,0,.25);
+  --glass:linear-gradient(140deg,rgba(255,255,255,.15),rgba(255,255,255,.05) 55%,rgba(255,255,255,.09))}
+:root:not([data-theme=light]) body{background:transparent}
+:root:not([data-theme=light]) .fx{display:block;position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 80% 40% at 90% 0%,#3b5bb366,transparent 70%),radial-gradient(ellipse 70% 40% at 0% 100%,#c9a22733,transparent 70%),linear-gradient(178deg,#0b1533 0%,#13284f 55%,#0e1d3d 100%)}
+:root:not([data-theme=light]) :is(.card,.list.card,.in,.chip,.seg,.btn.s,.av,.icb,.date){
+  background:var(--glass);border:1px solid var(--gb);box-shadow:var(--gsh);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
+:root:not([data-theme=light]) :is(.icb,.date,.av){box-shadow:inset 0 1px 0 rgba(255,255,255,.3);-webkit-backdrop-filter:none;backdrop-filter:none}
+:root:not([data-theme=light]) .card{border-radius:24px}
+:root:not([data-theme=light]) .hero{background:radial-gradient(70% 60% at 100% 0%,rgba(232,207,127,.22),transparent 70%),var(--glass);border:1px solid var(--gb);box-shadow:var(--gsh);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%)}
+:root:not([data-theme=light]) .bnav{background:linear-gradient(140deg,rgba(255,255,255,.19),rgba(255,255,255,.06));border:1px solid var(--gb);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 14px 34px -10px rgba(0,0,0,.55);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%)}
+:root:not([data-theme=light]) .bnav a{color:rgba(255,255,255,.7)}
+:root:not([data-theme=light]) .bnav a[aria-current]{color:#fff}
+:root:not([data-theme=light]) .bnav .ind{background:linear-gradient(140deg,rgba(255,255,255,.3),rgba(255,255,255,.1));box-shadow:inset 0 1px 0 rgba(255,255,255,.62)}
+:root:not([data-theme=light]) .topnav nav{background:linear-gradient(140deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border:1px solid var(--gb);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+:root:not([data-theme=light]) .topnav nav a[aria-current]{color:#fff}
+:root:not([data-theme=light]) .topnav .uline{background:linear-gradient(140deg,rgba(255,255,255,.3),rgba(255,255,255,.1));box-shadow:inset 0 1px 0 rgba(255,255,255,.62)}
+:root:not([data-theme=light]) .chip[aria-pressed=true]{background:rgba(255,255,255,.94);color:#0b1533;border-color:transparent}
+:root:not([data-theme=light]) .seg .thumb{background:rgba(255,255,255,.94);box-shadow:0 4px 12px rgba(0,0,0,.2)}
+:root:not([data-theme=light]) .seg.ready button[aria-pressed=true]{color:#0b1533}
+:root:not([data-theme=light]) .side{background:linear-gradient(140deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:1px solid var(--gb);box-shadow:var(--gsh);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+:root:not([data-theme=light]) .sheet{background:linear-gradient(170deg,rgba(27,47,98,.96),rgba(12,23,54,.97));border-color:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px)}
+:root:not([data-theme=light]) .toast{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.33);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);color:#fff}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root:not([data-theme=light]) :is(.card,.hero,.bnav,.side,.topnav nav){background:#162858}}
+/* judul halaman: huruf berkait besar */
+h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.05;letter-spacing:0}
+/* tombol akun / masuk di kanan atas */
+.iosh{position:fixed;inset:0;z-index:75;background:rgba(5,8,21,.55);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 16px calc(env(safe-area-inset-bottom,0px) + 12px);opacity:0;transition:opacity .25s var(--ease)}
+.iosh.on{opacity:1}
+.iosc{position:relative;width:100%;max-width:420px;padding:20px 52px 20px 20px;border-radius:22px;background:var(--surface);border:1px solid rgba(var(--o),.2);box-shadow:0 20px 50px -10px #000a;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.5;color:var(--soft)}
+.iosc b{font-size:16px;color:var(--ink);line-height:1.45}.iosc b svg.i{width:20px;height:20px;vertical-align:-4px;color:var(--gold)}
+.iosc .x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(var(--o),.08);color:var(--mut);display:flex;align-items:center;justify-content:center}
+.iosa{color:var(--gold);margin-top:6px;animation:nudge 1.2s var(--ease) infinite}
+.iosa svg.i{width:30px;height:30px}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+.scn{position:fixed;inset:0;z-index:85;background:#000;opacity:0;transition:opacity .25s var(--ease)}
+.scn.on{opacity:1}
+.scn video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scf{position:absolute;left:50%;top:44%;width:min(68vw,300px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:28px;box-shadow:0 0 0 100vmax rgba(0,0,0,.55);transition:box-shadow .3s var(--ease)}
+.scf::before{content:'';position:absolute;inset:0;border-radius:28px;border:3px solid rgba(255,255,255,.9);-webkit-mask:linear-gradient(#000 0 0) top left/34% 34% no-repeat,linear-gradient(#000 0 0) top right/34% 34% no-repeat,linear-gradient(#000 0 0) bottom left/34% 34% no-repeat,linear-gradient(#000 0 0) bottom right/34% 34% no-repeat;mask:linear-gradient(#000 0 0) top left/34% 34% no-repeat,linear-gradient(#000 0 0) top right/34% 34% no-repeat,linear-gradient(#000 0 0) bottom left/34% 34% no-repeat,linear-gradient(#000 0 0) bottom right/34% 34% no-repeat;transition:border-color .2s}
+.scf i{position:absolute;left:8%;right:8%;top:8%;height:2px;background:linear-gradient(90deg,transparent,#e6cf98,transparent);animation:scanl 2s ease-in-out infinite alternate}
+@keyframes scanl{to{transform:translateY(calc(min(68vw,300px) * .84))}}
+.scn.got .scf::before{border-color:#e6cf98}.scn.got .scf i{display:none}
+.sct{position:absolute;left:0;right:0;top:calc(44% + min(34vw,150px) + 24px);display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;text-align:center;padding:0 24px;font-size:14px}
+.sct b{font-size:17px}.sct span{color:rgba(255,255,255,.75);min-height:20px}
+.scx{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:14px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;display:flex;align-items:center;justify-content:center;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.scK{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 28px);transform:translateX(-50%);color:#fff!important;background:rgba(255,255,255,.14)!important;border-color:rgba(255,255,255,.3)!important}
+.qrimg{width:min(100%,380px);aspect-ratio:1;background:#fff;border-radius:20px;padding:14px}
+.qrimg svg{width:100%;height:100%;display:block}
+.qrkode{font-size:40px;letter-spacing:.12em;font-variant-numeric:tabular-nums}
+.qrbox:fullscreen,.qrbox.full{background:#0b1533;justify-content:center;border-radius:0}
+.qrbox:fullscreen .qrimg{width:min(70vh,80vw)}.qrbox:fullscreen .qrkode{font-size:64px;color:#fff}
+.qrbox:fullscreen .btn{display:none}
+.lgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (min-width:900px){.lgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
+.ltile{position:relative;aspect-ratio:1/1.08;border-radius:22px;overflow:hidden;padding:0;border:1px solid rgba(var(--o),.14);background:radial-gradient(90% 70% at 80% 10%,rgba(var(--g),.22),transparent 70%),linear-gradient(160deg,#1d2f63,#0e1a3f);text-align:left;color:#fff;box-shadow:0 10px 26px -14px rgba(0,0,0,.6);transition:transform .15s var(--ease)}
+.ltile:active{transform:scale(.97)}
+.ltile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ltile::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,10,28,0) 35%,rgba(5,10,28,.82) 100%)}
+.ltile .lph{position:absolute;top:18px;left:18px;color:#e6cf98;opacity:.9}.ltile .lph svg.i{width:34px;height:34px;stroke-width:1.3}
+.ltile .lt{position:absolute;z-index:1;left:14px;right:14px;bottom:13px;display:flex;flex-direction:column;gap:2px}
+.ltile .lt b{font-family:var(--serif);font-weight:600;font-size:22px;line-height:1.05}
+.ltile .lt span{font-size:12px;color:rgba(255,255,255,.78);line-height:1.35}
+.ldl{margin:0;display:grid;gap:4px}.ldl dt{font-size:12px;font-weight:600;color:var(--mut);margin-top:8px}.ldl dd{margin:0;font-size:15px;white-space:pre-line}
+.galg .lup{position:relative;color:var(--gold);font-size:11px;padding:6px;overflow:hidden}
+.galg .lup img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75}
+.galg .lup span{position:relative;z-index:1;font-weight:700;color:#fff;text-shadow:0 1px 4px #000c}
+.rail .sech{align-items:flex-end}
+.rails{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:2px 18px 6px;scrollbar-width:none}
+.rails::-webkit-scrollbar{display:none}
+.rcard{position:relative;flex:none;width:58%;max-width:240px;display:flex;flex-direction:column;gap:10px;scroll-snap-align:start;color:inherit}
+.rcard.lebar{width:72%;max-width:300px}
+.rmed{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:radial-gradient(80% 60% at 80% 0%,rgba(var(--g),.25),transparent 70%),linear-gradient(160deg,#1d2f63,#0e1a3f);border:1px solid rgba(var(--o),.14);box-shadow:0 12px 26px -16px rgba(0,0,0,.6);transition:transform .15s var(--ease)}
+.rcard.lebar .rmed{aspect-ratio:16/9}
+.rcard:active .rmed{transform:scale(.97)}
+.rmed .pbg{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);object-fit:cover;filter:blur(18px) brightness(.55)}
+.rmed .pfg{position:relative;height:100%;width:auto;max-width:100%;object-fit:contain}
+.rcard.lebar .rmed .pfg{width:100%;object-fit:cover}
+.rph{color:var(--gold)}.rph svg.i{width:40px;height:40px;stroke-width:1.3}
+.rplay{position:absolute;left:12px;top:12px;width:38px;height:38px;border-radius:50%;background:rgba(10,15,34,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.25)}
+.rplay svg.i{width:22px;height:22px}
+.rbadge{position:absolute;right:10px;top:10px;padding:6px 12px;border-radius:999px;background:#7fd8a0;color:#0b2a1a;font-size:12px;font-weight:700}
+.rt{display:flex;flex-direction:column;gap:2px;padding:0 2px}
+.rt b{font-size:16px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rt>span{font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (min-width:900px){.rails{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;overflow:visible;margin:0;padding:0}.rcard,.rcard.lebar{width:auto;max-width:none}.rcard.lebar{grid-column:span 2}}
+.help{position:relative;border-radius:26px;overflow:hidden;min-height:300px;display:flex;align-items:flex-end;background:linear-gradient(160deg,#1d2f63,#0b1533);border:1px solid rgba(var(--o),.12)}
+.help>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.help::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,10,28,.15),rgba(5,10,28,.85) 70%)}
+.hin{position:relative;z-index:1;padding:26px 22px;display:flex;flex-direction:column;gap:12px;color:#fff;align-items:flex-start}
+.hin h2{font-size:34px;line-height:1.05;font-weight:600;margin:0}.hin p{margin:0;font-size:15px;line-height:1.6;color:rgba(255,255,255,.85);max-width:520px}
+.kaki{display:flex;flex-direction:column;gap:26px;padding:8px 2px 0;color:var(--soft);font-size:15px}
+.ksoc{display:flex;gap:12px;flex-wrap:wrap;padding-bottom:22px;border-bottom:1px solid rgba(var(--o),.1)}
+.ksoc a{width:52px;height:52px;border-radius:50%;border:1px solid rgba(var(--o),.22);display:flex;align-items:center;justify-content:center;color:var(--ink);transition:background .2s var(--ease)}
+.ksoc a:active{background:rgba(var(--o),.08)}
+.kblk{display:flex;flex-direction:column;gap:10px;line-height:1.55}.kblk a{color:var(--ink);font-weight:500}
+.klbl{font-size:12px;font-weight:700;color:var(--mut)}
+.kcp{font-size:12px;color:var(--dim);line-height:1.6;padding-top:6px}
+.mepill{display:inline-flex;align-items:center;gap:8px;min-height:44px;max-width:52vw;padding:4px 14px 4px 4px;border-radius:999px;background:var(--glass,rgba(var(--o),.06));border:1px solid var(--gb,rgba(var(--o),.12));box-shadow:inset 0 1px 0 rgba(255,255,255,.3);font-weight:600;font-size:14px}
+.mepill .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mepill.guest{padding:4px 16px 4px 12px}
+.mepill.guest svg.i{width:18px;height:18px}
+
+/* ---------- layar pembuka: logo di tengah, lalu terbang ke kiri atas ---------- */
+#splash{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:radial-gradient(ellipse 80% 40% at 90% 0%,#3b5bb355,transparent 70%),linear-gradient(178deg,#0b1533,#13284f 55%,#0e1d3d)}
+:root[data-theme=light] #splash{background:linear-gradient(178deg,#f6f7fc,#eef0f8)}
+#splash img{width:84px;height:130px;object-fit:contain;filter:drop-shadow(0 12px 30px rgba(0,0,0,.45));animation:spIn .6s cubic-bezier(.23,1,.32,1) both}
+#splash .sw1{margin-top:14px;font:700 12px/1 var(--sans);letter-spacing:.42em;padding-left:.42em;color:#e6cf98;animation:spT .6s .15s cubic-bezier(.23,1,.32,1) both}
+#splash .sw2{font:600 34px/1.1 var(--serif);color:#f4efe4;animation:spT .6s .22s cubic-bezier(.23,1,.32,1) both}
+:root[data-theme=light] #splash .sw2{color:#141a33}
+@keyframes spIn{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:none}}
+@keyframes spT{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#splash.out{background:transparent;transition:background .45s ease}
+#splash.out .sw1,#splash.out .sw2{opacity:0;transition:opacity .2s}
+/* ---------- kepala ringkas saat digulir (HP) ---------- */
+#chead{position:fixed;z-index:25;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 8px);display:flex;align-items:center;justify-content:space-between;gap:10px;pointer-events:none;opacity:0;transform:translateY(-14px) scale(.94);filter:blur(6px);transition:opacity .28s var(--ease),transform .42s var(--ease),filter .3s var(--ease)}
+#chead.on{opacity:1;transform:none;filter:none;pointer-events:auto}
+#chead .cbar{flex:1;display:flex;align-items:center;gap:4px;min-height:56px;padding:6px;border-radius:999px;min-width:0}
+#chead .cp{flex:1;display:flex;align-items:center;gap:10px;min-width:0;padding:0 8px;min-height:44px}
+#chead .cp img{flex:none;width:24px;height:36px;object-fit:contain}
+#chead .cp b{font:600 20px/1.1 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#chead .cb{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;color:var(--ink);transition:background .15s var(--ease)}
+#chead .cb:active{background:rgba(var(--o),.1)}
+#chead .cin{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;background:rgba(var(--o),.1);font-weight:600;font-size:14px}
+#chead .cin svg.i{width:18px;height:18px}
+#chead .glass{background:linear-gradient(140deg,rgba(255,255,255,.2),rgba(255,255,255,.07));border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 26px -10px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%)}
+:root[data-theme=light] #chead .glass{background:rgba(255,255,255,.78);border-color:rgba(20,24,51,.1);box-shadow:0 10px 26px -14px rgba(20,24,51,.35)}
+@media (min-width:1024px){#chead{display:none}}
+/* ---------- menu bawah: sembunyi/muncul seperti kaca cair ---------- */
+.bnav{transition:transform .46s cubic-bezier(.23,1,.32,1),opacity .3s var(--ease),filter .34s var(--ease)}
+.bnav.hid{transform:translateY(calc(100% + 34px)) scale(.9,.72);opacity:0;filter:blur(8px);pointer-events:none}
+.bnav::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.28) 48%,transparent 66%);background-size:250% 100%;background-position:120% 0;opacity:0}
+.bnav.sheen::after{animation:sheen .9s .08s cubic-bezier(.23,1,.32,1) both}
+@keyframes sheen{0%{opacity:1;background-position:120% 0}100%{opacity:0;background-position:-30% 0}}
+@media (prefers-reduced-motion:reduce){.bnav.hid{transform:none;opacity:0;filter:none}#chead{transform:none;filter:none}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.spin{animation:spin 1.6s linear infinite!important}}
 </style>
 </head>
 <body class="jemaat">
+<div id="splash" aria-hidden="true"><img src="logo-gpia.png" alt=""><span class="sw1">GPIA</span><b class="sw2">Blessings</b></div>
+<script>try{if(sessionStorage.getItem('bh_splash'))document.getElementById('splash').remove()}catch(e){}</script>
+<div class="fx" aria-hidden="true"></div>
+<div id="chead" aria-hidden="true"></div>
 <header class="topnav" id="topnav"></header>
 <aside class="side" id="side"></aside>
 <main id="app" aria-live="polite"><div class="skel"></div><div class="skel" style="height:200px"></div></main>
@@ -222,8 +445,8 @@ textarea.in{min-height:96px;resize:vertical;line-height:1.45}
 <div class="toast" id="toast" role="status"></div>
 <script>
 'use strict';
-const CFG = window.BH_CONFIG || {};
-const VERSION = '0.3.1';
+const CFG = self.BH_CONFIG || {};
+const VERSION = '0.9.1';
 const $ = s => document.querySelector(s);
 const app = $('#app');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -232,7 +455,53 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 /* ---------- bahasa (Indonesia / English) ---------- */
 let LANG = store.get('bh_lang') === 'en' ? 'en' : 'id';
 const EN = {
-  'Poster ibadah': 'Service poster', 'Ketuk untuk melihat dan menyimpan': 'Tap to view and save', 'Ukuran asli': 'Full size', 'Sebelumnya': 'Previous', 'Berikutnya': 'Next', 'Foto': 'Photo',
+  'Jadwal ibadah': 'Service schedule', 'Ibadah dan tempatnya minggu-minggu ini.': 'Services and venues for the coming weeks.', 'Semua': 'All', 'Acara': 'Events', 'Informasi dan pendaftaran acara gereja.': 'Church events and registration.',
+  'Rekaman khotbah': 'Sermon recordings', 'Dengarkan lagi firman yang sudah disampaikan.': 'Listen again to past sermons.', 'Terdaftar': 'Registered', 'Daftar': 'Register', 'Ada yang bisa kami bantu?': 'How can we help you?',
+  'Hubungi kami. Dengan senang hati kami membantu Anda mengenal GPIA Blessings dan bertumbuh dalam iman.': 'Get in touch. We would love to help you get to know GPIA Blessings and grow in faith.', 'Chat sekretariat': 'Chat with the office',
+  'Sekretariat': 'Church office', 'Tentang gereja': 'About the church', 'Layanan jemaat': 'Member services', 'Kebijakan privasi': 'Privacy policy', 'Acara ini sudah lewat atau tidak ditemukan.': 'This event has passed or was not found.',
+  'Masuk untuk mendaftar': 'Sign in to register', 'Anda terdaftar': 'You are registered', 'Kuota sudah penuh.': 'This event is full.', 'Daftar acara ini': 'Register for this event', 'Daftar acara': 'Register', 'Berapa orang (termasuk Anda)?': 'How many people (including you)?',
+  'Pendaftaran dibatalkan': 'Registration cancelled', 'Acara & khotbah': 'Events & sermons', 'Belum ada acara mendatang. Tekan Tambah.': 'No upcoming events. Tap Add.', 'Belum ada rekaman. Tambahkan link YouTube, Spotify, atau Google Drive.': 'No recordings yet. Add a YouTube, Spotify or Google Drive link.',
+  'Acara baru': 'New event', 'Ubah acara': 'Edit event', 'Nama acara': 'Event name', 'Keterangan': 'Details', 'Pendaftaran lewat aplikasi': 'Registration in the app', 'Jemaat bisa menekan "Daftar"': 'Members can tap “Register”',
+  'Saat acara disimpan': 'When the event is saved', 'Kuota (kosongkan kalau tidak dibatasi)': 'Capacity (leave empty for no limit)', 'Pendaftar': 'Registrations', 'Belum ada pendaftar.': 'No registrations yet.', 'Acara dihapus': 'Event deleted',
+  'Ubah rekaman': 'Edit recording', 'Judul khotbah': 'Sermon title', 'Link rekaman': 'Recording link', 'YouTube, Spotify, atau Google Drive. Gambar YouTube muncul otomatis.': 'YouTube, Spotify or Google Drive. YouTube thumbnails appear automatically.',
+  'Gambar (opsional)': 'Image (optional)', 'Pilih gambar': 'Choose image', 'Rekaman dihapus': 'Recording deleted', 'Tahan untuk hapus acara': 'Hold to delete event',
+  'Layanan': 'Services', 'Pendaftaran dan permohonan kepada gembala': 'Registrations and requests to the pastor', 'Baptisan air': 'Water baptism', 'Daftar untuk dibaptis': 'Sign up to be baptised',
+  'Penyerahan anak': 'Child dedication', 'Doakan dan serahkan si kecil': 'Dedicate your little one', 'Pernikahan': 'Marriage', 'Bimbingan dan pemberkatan': 'Guidance and blessing', 'Konseling': 'Counselling',
+  'Bicara pribadi dengan gembala': 'Talk privately with the pastor', 'Kami ikut mendoakan': 'We will pray with you', 'Kedukaan': 'Bereavement', 'Kami ingin mendampingi': 'We want to be with you',
+  'Daftar pelayanan': 'Join a ministry team', 'Ambil bagian melayani': 'Serve with us', 'Kunjungan': 'Home visit', 'Minta dikunjungi di rumah': 'Ask for a home visit', 'Permohonan saya': 'My requests',
+  'Sedang diproses': 'In progress', 'Selesai': 'Done', 'Masuk dulu untuk mengirim permohonan': 'Sign in first to send a request', 'Rahasia · hanya dibaca gembala': 'Private · only the pastor reads this',
+  'Kirim permohonan': 'Send request', 'Permohonan terkirim': 'Request sent', 'Isi dulu formulirnya.': 'Fill in the form first.', 'Permohonan layanan': 'Service requests', 'Kabar tentang permohonan Anda': 'Updates on your requests',
+  'Diproses': 'In progress', 'Baru': 'New', 'Tidak ada permohonan di bagian ini.': 'No requests here.', 'Hubungi lewat WhatsApp': 'Contact on WhatsApp', 'Status': 'Status', 'Foto menu Layanan': 'Services menu photos',
+  'Ketuk kotak untuk memilih atau mengganti foto. Foto tegak atau persegi paling pas.': 'Tap a tile to choose or change its photo. Portrait or square photos fit best.',
+  'Nama yang akan dibaptis': 'Name of the person to be baptised', 'Sejak kapan percaya Tuhan Yesus?': 'Since when have you believed in Jesus?', 'Ada yang ingin disampaikan?': 'Anything you would like to share?',
+  'Nama anak': 'Child’s name', 'Tanggal lahir anak': 'Child’s date of birth', 'Nama ayah': 'Father’s name', 'Nama ibu': 'Mother’s name', 'Nama calon pasangan': 'Partner’s name', 'Rencana tanggal pernikahan': 'Planned wedding date',
+  'Rencana tempat': 'Planned venue', 'Cara bertemu': 'How to meet', 'Waktu yang cocok untuk Anda': 'A time that suits you', 'Ceritakan sedikit (opsional)': 'Tell us a little (optional)',
+  'Nama almarhum/almarhumah': 'Name of the deceased', 'Hubungan dengan Anda': 'Relationship to you', 'Tanggal meninggal': 'Date of passing', 'Alamat rumah duka': 'Address of the funeral home',
+  'Mau melayani di bagian': 'Ministry you would like to join', 'Pengalaman melayani (kalau ada)': 'Ministry experience (if any)', 'Waktu yang cocok': 'A good time', 'Keperluan kunjungan': 'Reason for the visit',
+  'Scan QR absen': 'Scan attendance QR', 'Ketik kode': 'Enter code', 'Anda tercatat hadir': 'You are checked in', 'Selamat beribadah, Tuhan memberkati.': 'Enjoy the service. God bless you.',
+  'Konfirmasi hadir dibuka Kamis, ditutup 30 menit sebelum ibadah.': 'Attendance confirmation opens on Thursday and closes 30 minutes before the service.',
+  'Konfirmasi sudah ditutup. Tetap datang ya, absen dengan scan QR di lokasi.': 'Confirmation has closed. Do still come, and check in by scanning the QR there.',
+  'Sudah tercatat': 'Already checked in', 'Amin': 'Amen', 'Arahkan ke QR di layar gereja': 'Point at the QR on the church screen', 'Menyalakan kamera…': 'Starting camera…', 'Mencari QR…': 'Looking for the QR…',
+  'Ketik kode saja': 'Enter the code instead', 'Kamera tidak bisa dibuka. Izinkan kamera di pengaturan HP, atau ketik kode.': 'The camera could not open. Allow camera access in settings, or enter the code.',
+  'QR terbaca, mencatat…': 'QR found, checking in…', 'Ini bukan QR absen Blessings Hub.': 'This is not a Blessings Hub attendance QR.', 'Ketik kode absen': 'Enter attendance code',
+  '6 angka di bawah QR pada layar gereja.': 'The 6 digits under the QR at church.', 'Absen sedang dibuka': 'Check-in is open', 'Cetak': 'Print', 'Izinkan jendela baru untuk mencetak.': 'Allow pop-ups to print.', 'Catat kehadiran': 'Check in', 'Tercatat': 'Recorded',
+  'Kehadiran': 'Attendance', 'Kehadiran (QR)': 'Attendance (QR)', 'Hadir': 'Present', 'QR absen': 'Attendance QR', 'Atau ketik kode': 'Or enter the code', 'Layar penuh': 'Full screen',
+  'Sudah hadir': 'Checked in', 'Catat manual (tanpa HP)': 'Record manually (no phone)', 'Ketik nama jemaat': 'Type a member’s name', 'Belum ada yang absen.': 'Nobody has checked in yet.',
+  'dicatat usher': 'recorded by usher', 'kode': 'code', 'scan QR': 'QR scan', 'Batalkan': 'Undo', 'Dibatalkan': 'Undone', 'Tidak ada jemaat dengan nama itu.': 'No member with that name.',
+  'Hari ini tidak ada jadwal ibadah. Tambahkan dulu di Kelola ibadah.': 'There is no service today. Add one in Manage services first.', 'Konfirmasi ikut': 'Confirmed',
+  'Pasang Blessings Hub di HP': 'Install Blessings Hub on your phone', 'Pasang': 'Install', 'Buka lebih cepat dari layar utama, dan bisa menerima notifikasi.': 'Open it faster from your home screen and get notifications.', 'Blessings Hub terpasang': 'Blessings Hub installed', 'Buka di Safari dulu': 'Open in Safari first', 'Hanya sekali. Setelah itu Blessings Hub ada di layar HP seperti aplikasi biasa.': 'Only once. After that Blessings Hub sits on your home screen like any app.', 'Pasang aplikasi': 'Install app', 'Buka lebih cepat dari layar utama. Di iPhone, notifikasi baru bisa aktif setelah aplikasi dipasang.': 'Open it faster from your home screen. On iPhone, notifications only work once the app is installed.',
+  'Buka lebih cepat dari layar utama, seperti aplikasi biasa.': 'Open it faster from your home screen, like any other app.', 'Cara pasang': 'How to install', 'Nanti saja': 'Not now',
+  'Nyalakan notifikasi': 'Turn on notifications', 'Pengingat ibadah, warta baru, dan pokok doa langsung muncul di HP Anda.': 'Service reminders, new announcements and prayer requests, straight to your phone.', 'Nyalakan': 'Turn on',
+  'Pasang di iPhone': 'Install on iPhone', 'Pasang di HP': 'Install on your phone', 'Mengerti': 'Got it', 'Setelah dibuka dari ikon, Anda bisa menyalakan notifikasi di Pengaturan akun.': 'Once opened from the icon, you can turn on notifications in Account settings.',
+  'Notifikasi HP': 'Phone notifications', 'Aktif di HP ini': 'On for this phone', 'Kirim tes': 'Send test', 'Matikan': 'Turn off', 'Nyalakan notifikasi di HP ini': 'Turn on notifications on this phone',
+  'Notifikasi diblokir. Buka pengaturan HP atau browser, cari Blessings Hub, lalu izinkan notifikasi.': 'Notifications are blocked. Open your phone or browser settings, find Blessings Hub and allow notifications.',
+  'Di iPhone, notifikasi bisa dinyalakan setelah aplikasi dipasang ke layar utama.': 'On iPhone, notifications can be turned on after the app is added to your home screen.', 'Cara pasang aplikasi': 'How to install the app',
+  'Browser ini belum mendukung notifikasi. Coba buka lewat Chrome atau Safari.': 'This browser does not support notifications yet. Try Chrome or Safari.',
+  'Pengingat ibadah': 'Service reminders', 'Sehari sebelumnya, pukul 18.00': 'The day before, at 6 PM', 'Warta dan pengumuman': 'News and announcements', 'Saat warta baru terbit': 'When new news is published',
+  'Pokok doa dari gembala': 'Prayer requests from the pastor', 'Ucapan di hari ulang tahun Anda': 'A greeting on your birthday', 'Notifikasi menyala': 'Notifications on', 'Menyala': 'On',
+  'Notifikasi dimatikan di HP ini': 'Notifications turned off on this phone', 'Terkirim': 'Sent', 'Kirim notifikasi ke HP jemaat': 'Send a notification to members’ phones', 'Terkirim saat warta tayang': 'Sent when the news goes live',
+  'Selamat ulang tahun, ': 'Happy birthday, ', 'Selamat ulang tahun,': 'Happy birthday,', 'Keluarga GPIA Blessings bersyukur untuk hidup Anda.': 'Your GPIA Blessings family thanks God for your life.', 'Amin, terima kasih': 'Amen, thank you',
+  'Poster ibadah': 'Service poster', 'Lihat poster': 'View poster', 'Ketuk untuk melihat dan menyimpan': 'Tap to view and save', 'Ukuran asli': 'Full size', 'Sebelumnya': 'Previous', 'Berikutnya': 'Next', 'Foto': 'Photo',
   'Galeri': 'Gallery', 'Profil gereja': 'Church profile', 'Profil': 'Profile', 'Foto sampul': 'Cover photo', 'Foto gembala': 'Pastor photo', 'Belum ada foto sampul': 'No cover photo yet',
   'Foto jemaat saat ibadah atau kebersamaan. Foto mendatar paling pas.': 'A photo of the congregation at a service or gathering. Landscape photos fit best.',
   'Pilih foto': 'Choose photo', 'Tahan untuk hapus': 'Hold to delete', 'Tambah foto': 'Add photo', 'Mengunggah': 'Uploading', 'Foto tersimpan': 'Photo saved', 'Foto dihapus': 'Photo deleted',
@@ -379,10 +648,14 @@ const P = {
   bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>', cake: '<path d="M4 20h16v-7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2z"/><path d="M4 15c2 1.5 4 1.5 6 0s4-1.5 6 0 3 1 4 .5M12 11V7M12 4.5v.5"/>',
   ring: '<circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M10 5l2-2 2 2"/>', dove: '<path d="M3 13c3 0 5-1 7-4 1-1.5 3-3 5-3l2 1 3-1-2 3c0 5-4 9-10 9-2 0-4-1-5-2 2 0 4-.5 5-2-2 0-4-.5-5-1z"/>',
   church: '<path d="M12 2v4M10 4h4"/><path d="M5 21V11l7-5 7 5v10"/><path d="M10 21v-5a2 2 0 0 1 4 0v5"/>', cam: '<rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8.5 7l1.5-3h4l1.5 3"/>',
+  ishare: '<path d="M12 3v12M8 7l4-4 4 4"/><path d="M7 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1"/>', down: '<path d="M12 5v14M6 13l6 6 6-6"/>',
+  qr: '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/>', scan: '<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M4 12h16"/>',
+  grid: '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>', drop: '<path d="M12 3.5s6 6.4 6 10.5a6 6 0 0 1-12 0c0-4.1 6-10.5 6-10.5z"/>', baby: '<circle cx="12" cy="8" r="4"/><path d="M6 20c.6-3.4 3-5.2 6-5.2s5.4 1.8 6 5.2M10.5 8h.01M13.5 8h.01"/>', chat: '<path d="M5 18l-1 3 4-1.5c1.2.6 2.6 1 4 1 4.4 0 8-3.1 8-7s-3.6-7-8-7-8 3.1-8 7c0 1.3.4 2.6 1 3.5z"/>',
+  ig: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.3 6.7h.01"/>', yt: '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z"/>', fb: '<path d="M14.5 8.5H16V5.6h-2.2c-2.4 0-3.6 1.4-3.6 3.7v1.7H8.4V14h1.8v6.5h3.1V14h2.3l.4-3h-2.7V9.6c0-.7.3-1.1 1.2-1.1z"/>', play: '<circle cx="12" cy="12" r="9"/><path d="M10 8.8v6.4l5.2-3.2z"/>', ticket: '<path d="M4 8a2 2 0 0 0 2-2h12a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H6a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/>',
   share: '<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/>',
   door: '<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 16l-4-4 4-4M6 12h10"/>', swap: '<path d="M7 7h12l-3-3M17 17H5l3 3"/>',
   edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>', people: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.6 3-5.4 6-5.4s5.4 1.8 6 5.4"/><path d="M16 5a3 3 0 0 1 0 6M18 14.8c1.6.6 2.6 2.2 3 5.2"/>',
-  key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>', plus: '<path d="M12 5v14M5 12h14"/>', download: '<path d="M12 4v11M7 10l5 5 5-5"/><path d="M4 18v1a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1"/>',
+  key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>', plus: '<path d="M12 5v14M5 12h14"/>', expand: '<path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/>', download: '<path d="M12 4v11M7 10l5 5 5-5"/><path d="M4 18v1a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1"/>',
   wa: '<path d="M5 19l1.2-3.5A7.5 7.5 0 1 1 9 18.3z"/><path d="M9.5 9.5c.3 2 1.8 3.6 4 4.2l1-1.2 1.6.8"/>', search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
   lock: '<rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>'
 };
@@ -409,7 +682,7 @@ const initials = s => String(s || '?').trim().split(/\s+/).slice(0, 2).map(w => 
 let D = null;                       // bundle dari server
 let loadError = '';
 let token = store.get('bh_token');
-let guest = store.get('bh_guest') === '1';
+let guest = true;                                  // tanpa akun tetap bisa melihat menu umum
 try { const c = store.get('bh_cache'); if (c) D = JSON.parse(c); } catch (e) {}
 const me = () => (D && D.me) || null;
 const can = k => !!(me() && me().akses && me().akses.indexOf(k) >= 0);
@@ -476,9 +749,10 @@ function sheet(html, onMount) {
   const sh = document.createElement('div'); sh.className = 'sheet'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true');
   sh.innerHTML = '<div class="grab" aria-hidden="true"></div><button class="x" data-close aria-label="Tutup">' + ic('x') + '</button>' + html;
   document.body.append(sc, sh);
-  const prev = document.activeElement;
+  const prev = document.activeElement, a = asal();
+  if (a && !reduce.matches) { sh.style.transition = 'none'; sh.classList.add('on'); dariAsal(sh, a, 400); requestAnimationFrame(() => { sh.style.transition = ''; }); }
   requestAnimationFrame(() => { sc.classList.add('on'); sh.classList.add('on'); const f = sh.querySelector('input,textarea,select,button:not(.x)'); f && f.focus({ preventScroll: true }); });
-  const close = () => { sc.classList.remove('on'); sh.classList.remove('on'); setTimeout(() => { sc.remove(); sh.remove(); prev && prev.focus && prev.focus(); }, 300); document.removeEventListener('keydown', key); };
+  const close = () => { sc.classList.remove('on'); const k = keAsal(sh, a, 280); if (!k) sh.classList.remove('on'); setTimeout(() => { sc.remove(); sh.remove(); prev && prev.focus && prev.focus(); }, 300); document.removeEventListener('keydown', key); };
   const key = e => {
     if (e.key === 'Escape') close();
     if (e.key === 'Tab') {                         // fokus tetap di dalam lembar
@@ -497,14 +771,14 @@ function sheet(html, onMount) {
 /* ---------- navigasi ---------- */
 function go(h) { if (location.hash !== h) location.hash = h; else render(); }
 const route = () => (location.hash || '#/beranda').slice(2).split('/');
-const NAV_J = [['beranda', 'home', 'Beranda'], ['ibadah', 'cross', 'Ibadah'], ['warta', 'news', 'Warta'], ['doa', 'hands', 'Doa'], ['lainnya', 'more', 'Lainnya']];
-const NAV_G = [['beranda', 'home', 'Beranda'], ['ibadah', 'cross', 'Ibadah'], ['warta', 'news', 'Warta'], ['tentang', 'church', 'Tentang'], ['masuk', 'person', 'Masuk']];
-const PMENU = [['ringkasan', 'home', 'Ringkasan', null, 'Ringkasan'], ['ibadah', 'cross', 'Kelola ibadah', 'kelola_ibadah', 'Ibadah'], ['warta', 'edit', 'Tulis warta', 'tulis_warta', 'Warta'], ['doa', 'hands', 'Pokok doa', 'pokok_doa', 'Doa'], ['jemaat', 'people', 'Data jemaat', 'data_jemaat', 'Jemaat'], ['profil', 'church', 'Profil gereja', 'profil_gereja', 'Profil'], ['akses', 'key', 'Atur akses', 'atur_akses', 'Akses']];
+const NAV_J = [['beranda', 'home', 'Beranda'], ['ibadah', 'cross', 'Ibadah'], ['warta', 'news', 'Warta'], ['layanan', 'grid', 'Layanan'], ['lainnya', 'more', 'Lainnya']];
+const NAV_G = [['beranda', 'home', 'Beranda'], ['ibadah', 'cross', 'Ibadah'], ['warta', 'news', 'Warta'], ['layanan', 'grid', 'Layanan'], ['tentang', 'church', 'Tentang']];
+const PMENU = [['ringkasan', 'home', 'Ringkasan', null, 'Ringkasan'], ['ibadah', 'cross', 'Kelola ibadah', 'kelola_ibadah', 'Ibadah'], ['warta', 'edit', 'Tulis warta', 'tulis_warta', 'Warta'], ['doa', 'hands', 'Pokok doa', 'pokok_doa', 'Doa'], ['jemaat', 'people', 'Data jemaat', 'data_jemaat', 'Jemaat'], ['hadir', 'qr', 'Kehadiran (QR)', 'absensi', 'Hadir'], ['layanan', 'grid', 'Permohonan layanan', 'layanan', 'Layanan'], ['acara', 'cal', 'Acara & khotbah', 'kelola_acara', 'Acara'], ['profil', 'church', 'Profil gereja', 'profil_gereja', 'Profil'], ['akses', 'key', 'Atur akses', 'atur_akses', 'Akses']];
 function chrome(r) {
   const pel = r[0] === 'p';
   const bare = ['masuk', 'profil'].indexOf(r[0]) >= 0;
   const narrow = !pel && ['akun', 'pengaturan', 'profil', 'lainnya', 'tentang', 'masuk'].indexOf(r[0]) >= 0;
-  document.body.className = (pel ? 'pel' : 'jemaat') + (bare ? ' bare' : '') + (narrow ? ' narrow' : '');
+  document.body.className = (pel ? 'pel' : 'jemaat') + (bare ? ' bare' : '') + (narrow ? ' narrow' : '') + (scrollY > 8 ? ' scrolled' : '');
   const bn = $('#bnav'), tn = $('#topnav'), sd = $('#side');
   bn.style.display = bare ? 'none' : '';
   if (pel) {
@@ -518,13 +792,44 @@ function chrome(r) {
     tn.innerHTML = '';
   } else {
     const nav = token ? NAV_J : NAV_G;
-    const cur = r[0] === 'akun' || r[0] === 'pengaturan' || r[0] === 'tentang' && token ? 'lainnya' : r[0];
+    const cur = r[0] === 'akun' || r[0] === 'pengaturan' || r[0] === 'tentang' && token ? 'lainnya' : r[0] === 'doa' ? 'layanan' : r[0];
     bn.innerHTML = nav.map(m => `<a href="#/${m[0]}"${cur === m[0] ? ' aria-current="page"' : ''}>${ic(m[1])}${m[2]}</a>`).join('');
     tn.innerHTML = `<a class="brand" href="#/beranda"><img src="logo-gpia.png" alt=""><b>GPIA Blessings</b></a>
       <nav aria-label="Menu utama">${nav.filter(m => m[0] !== 'masuk').map(m => `<a href="#/${m[0]}"${cur === m[0] ? ' aria-current="page"' : ''}>${m[2]}</a>`).join('')}</nav>
       <div style="display:flex;gap:10px;align-items:center">${anyStaff() ? `<a class="btn s sm" href="#/p/ringkasan">${ic('swap')}Mode pelayanan</a>` : ''}
       ${token ? `<a href="#/pengaturan" aria-label="Pengaturan akun">${avatar(40)}</a>` : `<a class="btn p sm" href="#/masuk">Masuk</a>`}</div>`;
   }
+}
+// Penunjuk menu yang bergeser dari posisi lama ke posisi baru
+let lastInd = { b: null, t: null };
+function slideInd(wrap, cls, key) {
+  if (!wrap) return;
+  const cur = wrap.querySelector('a[aria-current]');
+  let ind = wrap.querySelector(':scope > .' + cls);
+  if (!cur || !wrap.getClientRects().length) { if (ind) ind.remove(); lastInd[key] = null; return; }
+  if (!ind) { ind = document.createElement('span'); ind.className = cls; ind.setAttribute('aria-hidden', 'true'); wrap.prepend(ind); }
+  const wr = wrap.getBoundingClientRect(), cr = cur.getBoundingClientRect();
+  const to = { x: cr.left - wr.left - wrap.clientLeft, w: cr.width }, from = lastInd[key] || to;
+  ind.style.transition = 'none'; ind.style.width = to.w + 'px'; ind.style.transform = `translateX(${to.x}px)`;
+  // Penanda mengalir: ujung depan bergerak dulu (memanjang), lalu ujung belakang menyusul
+  if (from.x !== to.x && !reduce.matches && ind.animate) {
+    const l = Math.min(from.x, to.x), r = Math.max(from.x + from.w, to.x + to.w);
+    ind.animate([{ transform: `translateX(${from.x}px)`, width: from.w + 'px' }, { transform: `translateX(${l}px)`, width: (r - l) + 'px', offset: .45 }, { transform: `translateX(${to.x}px)`, width: to.w + 'px' }], { duration: 420, easing: 'cubic-bezier(.23,1,.32,1)' });
+  }
+  lastInd[key] = to;
+}
+// Tombol pilihan (Tema, Bahasa, Jemaat/Pelayanan): latar emas yang bergeser
+function segSync(root) {
+  (root || document).querySelectorAll('.seg').forEach(seg => {
+    const on = seg.querySelector('button[aria-pressed=true]'); if (!on || !seg.getClientRects().length) return;
+    let th = seg.querySelector(':scope > .thumb'), first = !th;
+    if (!th) { th = document.createElement('span'); th.className = 'thumb'; th.setAttribute('aria-hidden', 'true'); seg.prepend(th); }
+    if (first) th.style.transition = 'none';
+    const sr = seg.getBoundingClientRect(), br = on.getBoundingClientRect();
+    th.style.width = br.width + 'px'; th.style.transform = `translateX(${br.left - sr.left - seg.clientLeft}px)`;
+    if (first) { th.getBoundingClientRect(); th.style.transition = ''; }
+    seg.classList.add('ready');
+  });
 }
 function avatar(size) {
   const m = me(); const s = size || 44;
@@ -537,7 +842,10 @@ const brandHead = right => `<header style="display:flex;align-items:center;justi
 /* ---------- komponen isi ---------- */
 function rsvpHtml(ib) {
   if (!token) return `<a class="card" href="#/masuk" style="display:flex;align-items:center;gap:12px;padding:14px 16px;background:rgba(var(--f),0.4)"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><b style="font-size:15px">Mau ikut beribadah?</b><span class="xs mut">Masuk untuk konfirmasi kehadiran</span></span>${ic('chev')}</a>`;
-  if (!ib.buka) return '';
+  const absen = ib.hadir ? `<div class="pop" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:20px;background:rgba(var(--g),0.12);border:1px solid rgba(var(--g),0.3)"><span style="flex:none;width:32px;height:32px;border-radius:50%;background:var(--goldg);color:var(--onGold);display:flex;align-items:center;justify-content:center">${CHECK}</span><span style="display:flex;flex-direction:column"><b style="font-size:15px">Anda tercatat hadir</b><span class="xs mut">Selamat beribadah, Tuhan memberkati.</span></span></div>`
+    : ib.absen ? `<div style="display:flex;gap:10px"><button class="btn p" style="flex:1 1 0;min-height:52px;padding:0 14px" data-act="scan" data-ibid="${esc(ib.id)}">${ic('scan')}Scan QR absen</button><button class="btn s" style="flex:none;min-height:52px;padding:0 16px" data-act="kodeabsen" data-ibid="${esc(ib.id)}">Ketik kode</button></div>` : '';
+  if (ib.hadir || ib.absen) return absen;
+  if (!ib.buka) return ib.konf === 'belum' ? `<span class="xs mut" style="padding:0 2px">Konfirmasi hadir dibuka Kamis, ditutup 30 menit sebelum ibadah.</span>` : ib.konf === 'tutup' && ib.status !== 'ikut' ? `<span class="xs mut" style="padding:0 2px">Konfirmasi sudah ditutup. Tetap datang ya, absen dengan scan QR di lokasi.</span>` : '';
   if (ib.status === 'ikut') return `<div class="pop" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:20px;background:rgba(var(--f),0.4);border:1px solid rgba(var(--o),0.102)"><span style="flex:none;width:32px;height:32px;border-radius:50%;background:var(--goldg);color:var(--onGold);display:flex;align-items:center;justify-content:center">${CHECK}</span><span style="display:flex;flex-direction:column"><b style="font-size:15px">Anda tercatat hadir</b><span class="xs mut">Sampai jumpa ${esc(H_()[pd(ib.tanggal).getDay()])}</span></span><button class="ghost" style="margin-left:auto" data-rsvp="${esc(ib.id)}" data-st="">Ubah</button></div>`;
   if (ib.status === 'tidak') return `<div class="pop" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:20px;background:rgba(var(--f),0.4);border:1px solid rgba(var(--o),0.102)"><span style="display:flex;flex-direction:column;flex:1"><b style="font-size:15px">Tidak ikut kali ini</b><span class="xs mut">Kami tetap mendoakan Anda.</span></span><button class="ghost" data-rsvp="${esc(ib.id)}" data-st="">Ubah</button></div>`;
   return `<div style="border-radius:20px;background:rgba(var(--f),0.4);border:1px solid rgba(var(--o),0.102);padding:16px;display:flex;flex-direction:column;gap:12px"><b style="font-size:15px">Anda ikut ibadah ini?</b>
@@ -548,12 +856,12 @@ function ibadahHero(ib, full) {
   const rel = relDay(ib.tanggal);
   const maps = ib.maps || (ib.tempat ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(ib.tempat) : '');
   return `<section class="hero" aria-label="${esc(ib.jenis || 'Ibadah')}">
+    ${fotoSrc(ib.banner) ? `<button class="pmedia${full ? ' full' : ''}" data-poster="${esc(ib.id)}" aria-label="Lihat poster ${esc(ib.tema || ib.jenis || 'ibadah')}"><img class="pbg" ${fotoAttr(ib.banner, 400)} alt="" aria-hidden="true"><img class="pfg" ${fotoAttr(ib.banner, 1000)} alt=""><span class="pzoom">${ic('expand')}<span>Lihat poster</span></span></button>` : ''}
     <div style="display:flex;justify-content:space-between;gap:10px"><span class="eyebrow">${esc(ib.jenis || 'Ibadah')}</span>${rel ? `<b class="small">${rel}</b>` : ''}</div>
     <h2 class="t"${ib.tema ? ' data-raw' : ''}>${esc(ib.tema || 'Tema menyusul')}</h2>
     <div class="meta">${ic('clock')}<span><b>${esc(dLong(ib.tanggal))}</b>${ib.jam ? ' · ' + esc(jam(ib.jam)) : ''}</span>
       ${ic('pin')}<span style="display:flex;align-items:center;justify-content:space-between;gap:8px">${ib.tempat ? `<span data-raw>${esc(ib.tempat)}</span>` : '<span class="mut">Tempat diumumkan menyusul</span>'}${maps ? `<a href="${esc(maps)}" target="_blank" rel="noopener" class="btn s sm" style="flex:none;min-height:44px;color:var(--gold);border-color:rgba(var(--g),0.333)">Arah</a>` : ''}</span>
       ${ib.pengkhotbah ? `${ic('person')}<span>Firman: ${esc(ib.pengkhotbah)}</span>` : ''}</div>
-    ${fotoSrc(ib.banner) ? `<button class="poster${full ? ' big' : ''}" data-poster="${esc(ib.id)}"><img ${fotoAttr(ib.banner, 400)} alt="" loading="lazy"><span style="display:flex;flex-direction:column;gap:3px;flex:1"><b style="font-size:15px">Poster ibadah</b><span class="xs mut">Ketuk untuk melihat dan menyimpan</span></span>${ic('chev')}</button>` : ''}
     ${ib.catatan && full ? `<p class="small" style="margin:0;color:var(--soft);line-height:1.5">${esc(ib.catatan)}</p>` : ''}
     ${rsvpHtml(ib)}
   </section>`;
@@ -572,16 +880,17 @@ function ultahWarta() {
   return out;
 }
 const autoItem = a => `<article class="row" style="align-items:flex-start"><span class="icb">${ic(a.ic)}</span><span class="grow"><span class="eyebrow">${a.jenis} · otomatis</span><span class="t" style="font-size:15px">${a.judul}</span><span class="s">${a.isiHtml}</span></span></article>`;
+let justAmin = null;
 function doaCard(d) {
   return `<article class="card pad" style="display:flex;flex-direction:column;gap:10px">
     <span class="eyebrow">${esc(d.kategori)}${d.resmi ? ' · dari gembala' : ''}${d.privasi === 'gembala' ? ' · hanya gembala' : ''}</span>
     <p class="serif" style="margin:0;font-style:italic;font-size:21px;line-height:1.35" data-raw>${esc(d.isi)}</p>
     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><span class="small mut">${d.nama && !d.resmi ? esc(d.nama) + ' · ' : ''}${d.amin} orang ikut mendoakan</span>
-    ${token ? `<button class="btn ${d.sudahAmin ? 'p' : 's'} sm" data-amin="${esc(d.id)}" aria-pressed="${d.sudahAmin}">${d.sudahAmin ? ic('check') + 'Didoakan' : 'Saya doakan'}</button>` : ''}</div></article>`;
+    ${token ? `<button class="btn ${d.sudahAmin ? 'p' : 's'} sm" data-amin="${esc(d.id)}" aria-pressed="${d.sudahAmin}">${d.sudahAmin ? (justAmin === d.id ? CHECK : ic('check')) + 'Didoakan' : 'Saya doakan'}</button>` : ''}</div></article>`;
 }
 
 /* ---------- halaman ---------- */
-const V = {};
+const V = {}, P_ = {};
 V.masuk = () => {
   const gReady = CFG.GOOGLE_CLIENT_ID && !/TEMPEL/.test(CFG.GOOGLE_CLIENT_ID);
   setTimeout(initGoogle, 0);
@@ -592,7 +901,7 @@ V.masuk = () => {
   <section id="loginBox" style="display:flex;flex-direction:column;gap:12px;max-width:400px;width:100%;margin:0 auto">
     <div id="gbtn" style="min-height:52px;display:flex;justify-content:center">${gReady ? '' : '<span class="hint">Masuk dengan Google belum disiapkan admin.</span>'}</div>
     <button class="btn s w" data-act="kode">${ic('key')}Pakai kode dari admin</button>
-    <a class="btn w ghost" href="#/beranda" data-act="tamu">Lihat dulu tanpa masuk</a>
+    <a class="btn w ghost" href="#/beranda">Kembali ke Beranda</a>
     <span class="xs dim" style="text-align:center;line-height:1.5">Satu akun untuk satu orang. Data Anda hanya dipakai untuk pelayanan gereja.</span>
     <button class="ghost" data-lang-set="${LANG === 'en' ? 'id' : 'en'}" data-raw style="align-self:center">${LANG === 'en' ? 'Bahasa Indonesia' : 'English'}</button>
   </section>`;
@@ -605,12 +914,13 @@ function initGoogle() {
     catch (e) { toast(e.message); render(); }
   } });
   el.innerHTML = '';
-  google.accounts.id.renderButton(el, { theme: 'filled_black', size: 'large', shape: 'pill', text: 'signin_with', width: Math.min(360, el.offsetWidth || 320), locale: 'id' });
+  const light = document.documentElement.dataset.theme === 'light';
+  google.accounts.id.renderButton(el, { theme: light ? 'outline' : 'filled_black', size: 'large', shape: 'pill', text: 'signin_with', width: Math.min(360, el.offsetWidth || 320), locale: LANG === 'en' ? 'en' : 'id' });
 }
 let gsiLoading = false;
 function loadGsi() { if (gsiLoading) return; gsiLoading = true; const s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.async = true; s.onload = initGoogle; document.head.append(s); }
 async function afterLogin(t) {
-  token = t; store.set('bh_token', t); guest = false; store.set('bh_guest', null);
+  token = t; store.set('bh_token', t); guest = false; store.set('bh_guest', null); setTimeout(hadirTertunda, 1500);
   const j = await api('data'); setData(j);
   go(j.me && !j.me.lengkap ? '#/profil' : '#/beranda');
 }
@@ -636,19 +946,18 @@ V.beranda = () => {
   const m = me();
   const items = (D.warta || []).slice(0, 3);
   const auto = ultahWarta();
-  const greet = m ? `<section style="display:flex;flex-direction:column;gap:4px;margin-bottom:-8px"><span class="small mut">${esc(dLong(todayStr()))}</span><h1 style="font-size:26px">${salam()}, ${esc(m.panggilan || m.nama)}</h1></section>`
-    : `<section style="display:flex;flex-direction:column;gap:6px;margin-bottom:-8px"><h1 style="font-size:26px">Selamat datang</h1><span class="mut" style="font-size:15px;line-height:1.5">Kami senang Anda di sini. Ini jadwal dan kabar terbaru jemaat GPIA Blessings.</span></section>`;
-  const right = m ? `<a href="#/pengaturan" aria-label="Pengaturan akun">${avatar(44)}</a>` : `<a class="btn p sm" href="#/masuk">Masuk</a>`;
+  const greet = m ? `<section style="display:flex;flex-direction:column;gap:4px;margin-bottom:-8px"><span class="small mut">${esc(dLong(todayStr()))}</span><h1 style="font-size:36px">${salam()}, ${esc(m.panggilan || m.nama)}</h1></section>`
+    : `<section style="display:flex;flex-direction:column;gap:6px;margin-bottom:-8px"><h1 style="font-size:36px">Selamat datang</h1><span class="mut" style="font-size:15px;line-height:1.5">Kami senang Anda di sini. Ini jadwal dan kabar terbaru jemaat GPIA Blessings.</span></section>`;
+  const right = m ? `<a class="mepill" href="#/pengaturan" aria-label="Pengaturan akun">${avatar(34)}<span class="nm" data-raw>${esc(m.panggilan || String(m.nama || '').split(' ')[0])}</span></a>` : `<a class="mepill guest" href="#/masuk">${ic('person')}<span>Masuk</span></a>`;
   const next = (D.ibadah || []).slice(1, 3);
-  const left = `${ibadahHero(ib, false)}
-    ${next.length ? `<section class="sec"><div class="sech"><h2>Ibadah berikutnya</h2><a href="#/ibadah">Semua jadwal</a></div><div class="card list">${next.map(x => `<div class="row">${dateBox(x.tanggal)}<span class="grow"><span class="t">${esc(x.tema || x.jenis || 'Ibadah')}</span><span class="s">${esc([jam(x.jam), x.tempat || 'tempat diumumkan menyusul'].filter(Boolean).join(' · '))}</span></span></div>`).join('')}</div></section>` : ''}
+  const left = `${pengingatKartu()}${ibadahHero(ib, false)}
     ${!m && fotoSrc((D.info || {}).foto_sampul) ? `<a class="card" href="#/tentang" style="display:flex;flex-direction:column;overflow:hidden"><img ${fotoAttr(D.info.foto_sampul, 900)} alt="" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block"><span style="display:flex;align-items:center;gap:14px;padding:16px"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><b>Kenali GPIA Blessings</b><span class="small mut">Visi, gembala, ibadah rutin, dan kontak</span></span>${ic('chev')}</span></a>` : ''}
     ${!m && !fotoSrc((D.info || {}).foto_sampul) ? `<a class="card pad" href="#/tentang" style="display:flex;align-items:center;gap:14px"><span class="icb gold">${ic('church')}</span><span style="flex:1;display:flex;flex-direction:column;gap:2px"><b>Kenali GPIA Blessings</b><span class="small mut">Visi, gembala, ibadah rutin, dan kontak</span></span>${ic('chev')}</a>` : ''}`;
   const rightCol = `${!m ? langkahPertama(D.info || {}) : ''}<section class="sec"><div class="sech"><h2>Info sepekan</h2><a href="#/warta">Semua warta</a></div>
       ${items.length || auto.length ? `<div class="card list">${items.map(w => wartaItem(w)).join('')}${auto.map(autoItem).join('')}</div>` : '<div class="card empty">Belum ada warta minggu ini.</div>'}</section>
     ${m && (D.doa || []).length ? `<section class="sec"><div class="sech"><h2>Pokok doa</h2><a href="#/doa">Semua</a></div>${doaCard(D.doa[0])}</section>` : ''}
     ${anyStaff() ? `<a class="card pad" href="#/p/ringkasan" style="display:flex;align-items:center;gap:14px;border-style:dashed;border-color:rgba(var(--g),0.251)"><span class="icb gold">${ic('swap')}</span><span style="flex:1;display:flex;flex-direction:column"><span class="small mut">Untuk Anda yang melayani</span><b>Buka mode pelayanan</b></span>${ic('chev')}</a>` : ''}`;
-  return `${brandHead(right)}${greet}<div class="wide"><div>${left}</div><div>${rightCol}</div></div>`;
+  return `${brandHead(right)}${greet}<div class="wide"><div>${left}</div><div>${rightCol}</div></div>${railsBeranda()}${kaki()}`;
 };
 V.ibadah = () => {
   if (!D) return '<div class="skel"></div>';
@@ -704,7 +1013,7 @@ V.lainnya = () => {
     ${anyStaff() ? `<section class="sec"><h2>Pelayanan saya</h2><div class="card list">${mrow('#/p/ringkasan', 'swap', 'Buka mode pelayanan', PMENU.filter(x => x[3] && can(x[3])).map(x => x[2]).join(', '))}</div></section>` : ''}
     <section class="sec"><h2>Pengaturan</h2><div class="card list">${mrow('#/pengaturan', 'person', 'Pengaturan akun', 'Foto, data diri, tanggal lahir, alamat')}
       <button class="row" data-act="share"><span class="icb">${ic('share')}</span><span class="grow"><span class="t">Ajak teman pakai aplikasi</span><span class="s">Bagikan link lewat WhatsApp</span></span>${ic('chev')}</button>
-      ${deferredInstall ? `<button class="row" data-act="install"><span class="icb">${ic('download')}</span><span class="grow"><span class="t">Pasang aplikasi</span><span class="s">Ikon Blessings Hub di layar HP</span></span>${ic('chev')}</button>` : ''}</div></section>
+      ${(deferredInstall || isMobile) && !standalone() ? `<button class="row" data-act="install"><span class="icb">${ic('download')}</span><span class="grow"><span class="t">Pasang aplikasi</span><span class="s">Ikon Blessings Hub di layar HP</span></span>${ic('chev')}</button>` : ''}</div></section>
     <button class="btn s w" data-act="keluar" style="color:var(--danger)">${ic('door')}Keluar dari akun</button>
     <span class="xs dim" style="text-align:center">Blessings Hub ${VERSION}</span>`;
 };
@@ -712,12 +1021,12 @@ V.akun = () => {
   if (!D) return '<div class="skel"></div>';
   const m = me(); if (!m) { go('#/masuk'); return ''; }
   const r = D.riwayat || [];
-  const ikut = r.filter(x => x.status === 'ikut').length;
+  const ikut = r.filter(x => x.hadir || x.status === 'ikut').length;
   return `${topbar('Akun saya', '#/lainnya')}
     <section style="display:flex;align-items:center;gap:16px">${avatar(72)}<span style="display:flex;flex-direction:column;gap:4px"><b style="font-size:22px">${esc(m.nama)}</b><span class="small mut">${esc(m.panggilan)}${m.email ? ' · ' + esc(m.email) : ''}</span></span></section>
     <section class="sec"><div class="sech"><h2>Beribadah bersama</h2><span class="small mut">${r.length} ibadah terakhir</span></div>
       ${r.length ? `<span style="font-size:15px;color:var(--soft);padding:0 2px">Anda beribadah bersama <b class="gold">${ikut} kali</b>.</span>
-      <div class="card list">${r.map(x => `<div class="row">${dateBox(x.tanggal)}<span class="grow"><span class="t">${esc(x.jenis || 'Ibadah')}</span></span>${x.status === 'ikut' ? '<span class="pill">Ikut</span>' : x.status === 'tidak' ? '<span class="pill mute">Tidak ikut</span>' : '<span class="pill mute" style="background:none;border:1px dashed rgba(var(--o),0.165)">Tidak konfirmasi</span>'}</div>`).join('')}</div>` : '<div class="card empty">Riwayat muncul setelah Anda mengikuti ibadah.</div>'}</section>
+      <div class="card list">${r.map(x => `<div class="row">${dateBox(x.tanggal)}<span class="grow"><span class="t">${esc(x.jenis || 'Ibadah')}</span></span>${x.hadir ? '<span class="pill ok">Hadir</span>' : x.status === 'ikut' ? '<span class="pill">Konfirmasi ikut</span>' : x.status === 'tidak' ? '<span class="pill mute">Tidak ikut</span>' : '<span class="pill mute" style="background:none;border:1px dashed rgba(var(--o),0.165)">Tidak konfirmasi</span>'}</div>`).join('')}</div>` : '<div class="card empty">Riwayat muncul setelah Anda mengikuti ibadah.</div>'}</section>
     <a class="btn s w" href="#/pengaturan">${ic('person')}Pengaturan akun</a>`;
 };
 let fotoBaru = null;
@@ -739,11 +1048,26 @@ function profilForm(first) {
       <div class="card" style="padding:4px 16px">
         <button type="button" class="sw" role="switch" aria-checked="${m.tampil_ultah !== false}" data-sw="tampil_ultah"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><b style="font-size:15px">Tampilkan ulang tahun saya di Warta</b><span class="xs mut">Nama dan tanggal saja</span></span><span class="k"></span></button>
         <button type="button" class="sw" role="switch" aria-checked="${!!m.tampil_nikah}" data-sw="tampil_nikah"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><b style="font-size:15px">Tampilkan ulang tahun pernikahan</b><span class="xs mut">Jika tanggal pernikahan diisi</span></span><span class="k"></span></button></div>
+      ${first ? '' : notifSection()}
       ${first ? '' : `<h2 style="margin-top:8px">Tampilan</h2>
       <div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:13px;font-weight:600;color:var(--soft)">Tema</span><div class="seg" role="group" aria-label="Tema">${[['dark', 'Malam'], ['light', 'Terang'], ['auto', 'Ikuti HP']].map(([k, l]) => `<button type="button" data-theme-set="${k}" aria-pressed="${(store.get('bh_theme') || 'dark') === k}">${l}</button>`).join('')}</div></div>
       <div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:13px;font-weight:600;color:var(--soft)">Bahasa</span><div class="seg" role="group" aria-label="Bahasa"><button type="button" data-lang-set="id" aria-pressed="${LANG === 'id'}" data-raw>Indonesia</button><button type="button" data-lang-set="en" aria-pressed="${LANG === 'en'}" data-raw>English</button></div><span class="hint">Tersimpan di HP ini.</span></div>`}
       <button type="button" class="btn p w" data-act="simpanprofil" data-first="${first ? 1 : ''}">${first ? 'Selesai, masuk ke Beranda' : 'Simpan perubahan'}</button>
     </form>`;
+}
+
+const NOTIF_OPSI = [['layanan', 'Permohonan layanan', 'Kabar tentang permohonan Anda'], ['ibadah', 'Pengingat ibadah', 'Sehari sebelumnya, pukul 18.00'], ['warta', 'Warta dan pengumuman', 'Saat warta baru terbit'], ['doa', 'Pokok doa', 'Pokok doa dari gembala'], ['ultah', 'Ulang tahun', 'Ucapan di hari ulang tahun Anda']];
+function notifSection() {
+  const st = pushState(), pil = (me() && me().notif) || NOTIF_OPSI.map(x => x[0]);
+  const status = {
+    on: `<div style="display:flex;align-items:center;gap:12px"><span class="pill ok">Aktif di HP ini</span><span style="flex:1"></span><button type="button" class="btn s sm" data-act="pushtes">Kirim tes</button><button type="button" class="ghost" data-act="pushoff" style="color:var(--mut)">Matikan</button></div>`,
+    off: `<button type="button" class="btn p w" data-act="pushon">${ic('bell')}Nyalakan notifikasi di HP ini</button>`,
+    blocked: `<span class="hint">Notifikasi diblokir. Buka pengaturan HP atau browser, cari Blessings Hub, lalu izinkan notifikasi.</span>`,
+    install: `<span class="hint">Di iPhone, notifikasi bisa dinyalakan setelah aplikasi dipasang ke layar utama.</span><button type="button" class="btn s w" data-act="install">${ic('download')}Cara pasang aplikasi</button>`,
+    none: `<span class="hint">Browser ini belum mendukung notifikasi. Coba buka lewat Chrome atau Safari.</span>`
+  }[st];
+  return `<h2 style="margin-top:8px">Notifikasi HP</h2><div class="card pad" style="display:flex;flex-direction:column;gap:12px">${status}</div>
+    <div class="card" style="padding:4px 16px">${NOTIF_OPSI.map(([k, l, h]) => `<button type="button" class="sw" role="switch" aria-checked="${pil.indexOf(k) >= 0}" data-nsw="${k}"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><b style="font-size:15px">${l}</b><span class="xs mut">${h}</span></span><span class="k"></span></button>`).join('')}</div>`;
 }
 V.profil = () => { if (!D) return '<div class="skel"></div>'; if (!me()) { go('#/masuk'); return ''; } fotoBaru = null; return `<header style="display:flex;flex-direction:column;gap:8px"><span class="eyebrow">Langkah terakhir</span><h1>Kenalan dulu, ya</h1><span class="small mut">Cukup diisi sekali. Bisa diubah kapan saja di Pengaturan akun.</span></header>${profilForm(true)}`; };
 V.pengaturan = () => { if (!D) return '<div class="skel"></div>'; if (!me()) { go('#/masuk'); return ''; } fotoBaru = null; return `${topbar('Pengaturan akun', '#/lainnya')}${profilForm(false)}`; };
@@ -762,6 +1086,7 @@ const isFid = v => /^[\w-]{20,}$/.test(String(v || ''));
 const fotoSrc = (v, w) => isFid(v) ? `https://drive.google.com/thumbnail?id=${v}&sz=w${w || 1600}` : safeUrl(v);
 const fotoAttr = (v, w) => `src="${esc(fotoSrc(v, w))}"${isFid(v) ? ` data-fid="${esc(v)}" data-w="${w || 1600}"` : ''}`;
 const fotoAsli = v => isFid(v) ? `https://drive.google.com/file/d/${v}/view` : safeUrl(v);
+document.addEventListener('load', e => { const t = e.target; if (t.tagName === 'IMG' && t.classList.contains('fi')) t.classList.add('ok'); }, true);
 document.addEventListener('error', e => { const t = e.target; if (t.tagName === 'IMG' && t.dataset.fid && !t.dataset.fb) { t.dataset.fb = '1'; t.src = `https://lh3.googleusercontent.com/d/${t.dataset.fid}=w${t.dataset.w || 1600}`; } }, true);
 // Penampil foto layar penuh: geser, panah kiri/kanan, Esc untuk tutup
 function lightbox(list, i) {
@@ -784,7 +1109,9 @@ function lightbox(list, i) {
   el.addEventListener('click', e => { const d = e.target.closest('[data-d]'); if (d) step(+d.dataset.d); else if (e.target.closest('[data-x]') || e.target === el) close(); });
   let sx = null; el.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
   el.addEventListener('touchend', e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); sx = null; });
+  const a0 = asal();
   document.body.append(el); draw(); document.addEventListener('keydown', key); requestAnimationFrame(() => el.classList.add('on'));
+  if (a0) { const im = el.querySelector('img'); im.style.animation = 'none'; dariAsal(im, a0, 420); }
 }
 // Perkecil foto sebelum diunggah (sisi terpanjang maks 1600 px)
 async function kecilkan(file, max) {
@@ -833,17 +1160,362 @@ V.tentang = () => {
     ${i.bank_nomor ? `<div style="display:flex;align-items:center;gap:12px"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span class="small mut" data-raw>${esc(i.bank_nama || 'Bank')}</span><b data-raw style="font-size:22px;letter-spacing:.04em;font-variant-numeric:tabular-nums">${esc(i.bank_nomor)}</b><span class="small mut">a.n. <span data-raw>${esc(i.bank_atas_nama || '')}</span></span></span>${copy(i.bank_nomor, 'nomor rekening')}</div>` : ''}
     ${safeUrl(i.qris_url) ? `<img src="${esc(i.qris_url)}" alt="QRIS persembahan" loading="lazy" style="width:220px;max-width:100%;align-self:center;border-radius:16px;background:#fff;padding:10px">` : ''}
     <span class="hint">Persembahan dikirim langsung ke rekening resmi gereja. Aplikasi ini tidak memegang uang.</span></div></section>` : ''}
-  <section class="sec"><h2>Hubungi kami</h2><div class="card list">
-    ${i.wa_sekretariat ? `<a class="row" href="${esc(waLink(i.wa_sekretariat))}" target="_blank" rel="noopener"><span class="icb">${ic('wa')}</span><span class="grow"><span class="t">Sekretariat gereja</span><span class="s">WhatsApp</span></span><span class="link">Chat</span></a>` : ''}
-    ${i.email ? `<a class="row" href="mailto:${esc(i.email)}"><span class="icb">${ic('news')}</span><span class="grow"><span class="t">Email</span><span class="s" data-raw>${esc(i.email)}</span></span></a>` : ''}
-    ${i.alamat_sekretariat ? `<div class="row"><span class="icb">${ic('pin')}</span><span class="grow"><span class="t">Alamat sekretariat</span><span class="s" data-raw>${esc(i.alamat_sekretariat)}</span></span></div>` : ''}
-    ${!i.wa_sekretariat && !i.email && !i.alamat_sekretariat ? '<div class="empty">Kontak gereja akan segera diisi.</div>' : ''}</div>
-    ${soc.length ? `<div style="display:flex;gap:8px;flex-wrap:wrap">${soc.map(([k, l]) => `<a class="chip" href="${esc(safeUrl(i[k]))}" target="_blank" rel="noopener">${l}</a>`).join('')}</div>` : ''}</section>
-  ${token ? '' : langkahPertama(i)}`;
+  ${token ? '' : langkahPertama(i)}${kaki()}`;
 };
 
+
+/* ---------- ulang tahun: sapaan sekali setahun saat membuka aplikasi ---------- */
+// Ayat menurut usia (TB untuk Indonesia, WEB untuk Inggris). Perlu persetujuan gembala.
+const AYAT_ULTAH = [
+  { maks: 29, ref: 'Yeremia 29:11', refEn: 'Jeremiah 29:11',
+    id: 'Sebab Aku ini mengetahui rancangan-rancangan apa yang ada pada-Ku mengenai kamu, demikianlah firman TUHAN, yaitu rancangan damai sejahtera dan bukan rancangan kecelakaan, untuk memberikan kepadamu hari depan yang penuh harapan.',
+    en: '“For I know the thoughts that I think toward you,” says Yahweh, “thoughts of peace, and not of evil, to give you hope and a future.”' },
+  { maks: 59, ref: 'Mazmur 90:12', refEn: 'Psalm 90:12',
+    id: 'Ajarlah kami menghitung hari-hari kami sedemikian, hingga kami beroleh hati yang bijaksana.',
+    en: 'So teach us to count our days, that we may gain a heart of wisdom.' },
+  { maks: 999, ref: 'Yesaya 46:4', refEn: 'Isaiah 46:4',
+    id: 'Sampai masa tuamu Aku tetap Dia dan sampai masa putih rambutmu Aku menggendong kamu. Aku telah melakukannya dan mau menanggung kamu selanjutnya; Aku mau memikul kamu dan menyelamatkan kamu.',
+    en: 'Even to old age I am he, and even to gray hairs I will carry you. I have made, and I will bear. Yes, I will carry, and will deliver.' }
+];
+let ultahTampil = false;
+function ultahCek() {
+  const m = D && D.me, r = route()[0];
+  if (ultahTampil || !token || !m || !m.lahir || r === 'masuk' || r === 'profil') return;
+  const today = todayStr();
+  if (m.lahir.slice(5, 10) !== today.slice(5, 10)) return;
+  const kunci = 'bh_ultah_' + today.slice(0, 4) + '_' + m.id;
+  if (store.get(kunci)) return;
+  ultahTampil = true; store.set(kunci, '1');
+  const umur = +today.slice(0, 4) - +m.lahir.slice(0, 4);
+  const a = AYAT_ULTAH.filter(x => umur <= x.maks)[0];
+  const en = LANG === 'en';
+  const star = (x, y, s, d) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" style="left:${x}px;top:${y}px;animation-delay:${d}ms" aria-hidden="true"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z" fill="currentColor"/></svg>`;
+  const dots = [8, 24, 40, 58, 74, 92, 106].map((x, i) => `<span class="dot" style="left:${x}px;animation-delay:${200 + i * 90}ms;width:${i % 2 ? 4 : 6}px;height:${i % 2 ? 4 : 6}px"></span>`).join('');
+  const el = document.createElement('div'); el.className = 'bd'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'bdT');
+  el.innerHTML = `<div class="card"><div class="orn">${star(44, 4, 34, 0)}${star(8, 34, 18, 160)}${star(92, 30, 22, 280)}${dots}</div>
+    <h2 id="bdT" class="serif" style="font-size:30px;line-height:1.1;font-weight:600;margin:0">Selamat ulang tahun, <span data-raw>${esc(m.panggilan || m.nama)}</span></h2>
+    <p class="small mut" style="margin:0">Keluarga GPIA Blessings bersyukur untuk hidup Anda.</p>
+    <blockquote data-raw style="margin:6px 0 0;padding:16px;border-radius:18px;background:rgba(var(--g),0.08);border:1px solid rgba(var(--g),0.2)"><p class="serif" style="margin:0;font-style:italic;font-size:17px;line-height:1.5">${esc(en ? a.en : a.id)}</p><span class="small" style="display:block;margin-top:8px;color:var(--gold);font-weight:700">${esc(en ? a.refEn + ' (WEB)' : a.ref + ' (TB)')}</span></blockquote>
+    <button class="btn p w" data-x>Amin, terima kasih</button></div>`;
+  const prev = document.activeElement;
+  const close = () => { el.classList.remove('on'); document.removeEventListener('keydown', key); setTimeout(() => { el.remove(); prev && prev.focus && prev.focus(); }, 300); };
+  const key = e => { if (e.key === 'Escape') close(); if (e.key === 'Tab') { e.preventDefault(); el.querySelector('[data-x]').focus(); } };
+  el.addEventListener('click', e => { if (e.target === el || e.target.closest('[data-x]')) close(); });
+  document.body.append(el); trDom(el); document.addEventListener('keydown', key);
+  setTimeout(() => { el.classList.add('on'); el.querySelector('[data-x]').focus({ preventScroll: true }); }, 400);
+}
+
+
+/* ---------- pasang aplikasi & notifikasi HP ---------- */
+const UA = navigator.userAgent;
+const isIOS = /iphone|ipad|ipod/i.test(UA) || (/macintosh/i.test(UA) && navigator.maxTouchPoints > 1);
+const isAndroid = /android/i.test(UA), isMobile = isIOS || isAndroid;
+const inApp = /FBAN|FBAV|Instagram|Line\/|; wv\)|WhatsApp/i.test(UA);
+const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const pushOK = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const DEVNAME = isIOS ? 'iPhone' : isAndroid ? 'Android' : /Windows/.test(UA) ? 'Windows' : /Mac/.test(UA) ? 'Mac' : 'Lainnya';
+// on | off | blocked | install (iPhone belum dipasang) | none (tidak didukung)
+const pushState = () => isIOS && !standalone() ? 'install' : !pushOK() ? 'none' : Notification.permission === 'denied' ? 'blocked' : Notification.permission === 'granted' && store.get('bh_push') ? 'on' : 'off';
+const u8 = b => { const r = atob((b + '='.repeat((4 - b.length % 4) % 4)).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(r, c => c.charCodeAt(0)); };
+async function pushSub() { const r = await navigator.serviceWorker.getRegistration(); return r ? r.pushManager.getSubscription() : null; }
+async function enablePush() {
+  if (pushState() === 'install') throw new Error('Pasang aplikasinya dulu ke layar utama, lalu buka dari ikon itu.');
+  if (!pushOK()) throw new Error('HP atau browser ini belum mendukung notifikasi.');
+  if (!D || !D.vapid) throw new Error('Server belum siap untuk notifikasi. Coba lagi nanti.');
+  const perm = await Notification.requestPermission();
+  if (perm !== 'granted') throw new Error('Izin notifikasi tidak diberikan. Bisa diizinkan lewat pengaturan HP.');
+  const reg = await Promise.race([navigator.serviceWorker.ready, new Promise((_, no) => setTimeout(() => no(new Error('Aplikasi belum siap. Tutup lalu buka lagi, kemudian coba sekali lagi.')), 8000))]), key = u8(D.vapid);
+  let sub = await reg.pushManager.getSubscription();
+  if (sub) { const k = sub.options && sub.options.applicationServerKey; if (k && new Uint8Array(k).join() !== key.join()) { await sub.unsubscribe(); sub = null; } }
+  if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+  await api('push_langganan', { sub: sub.toJSON(), dev: DEVNAME });
+  store.set('bh_push', '1'); store.set('bh_push_t', String(Date.now()));
+}
+async function disablePush() { const sub = await pushSub(); if (sub) { try { await api('push_berhenti', { ep: sub.endpoint }); } catch (e) {} await sub.unsubscribe(); } store.set('bh_push', null); }
+// Langganan diperbarui diam-diam (HP kadang mengganti alamat notifikasinya)
+async function refreshPush() {
+  try {
+    if (!token || pushState() !== 'on' || !D || !D.vapid) return;
+    const sub = await pushSub(); if (!sub) { await enablePush(); return; }
+    if (Date.now() - (+store.get('bh_push_t') || 0) > 3 * 864e5) { await api('push_langganan', { sub: sub.toJSON(), dev: DEVNAME }); store.set('bh_push_t', String(Date.now())); }
+  } catch (e) {}
+}
+const nanti = k => { const t = +store.get(k) || 0; return Date.now() - t < 7 * 864e5; };
+// Kartu pengingat di Beranda: satu saja, yang paling penting dulu
+function pengingatKartu() {
+  const card = (key, icn, t, sub, btn, act) => `<section class="card pad" style="display:flex;flex-direction:column;gap:14px" data-remind="${key}">
+    <div style="display:flex;gap:14px;align-items:flex-start"><span class="icb gold">${ic(icn)}</span><span style="display:flex;flex-direction:column;gap:3px"><b style="font-size:16px">${t}</b><span class="small mut" style="line-height:1.5">${sub}</span></span></div>
+    <div style="display:flex;gap:10px"><button class="btn p sm" style="flex:1" data-act="${act}">${btn}</button><button class="btn s sm" data-later="${key}">Nanti saja</button></div></section>`;
+  if (isMobile && !standalone() && !nanti('bh_ins_later'))
+    return card('bh_ins_later', 'download', 'Pasang Blessings Hub di HP', isIOS ? 'Buka lebih cepat dari layar utama, dan bisa menerima notifikasi.' : 'Buka lebih cepat dari layar utama, seperti aplikasi biasa.', 'Pasang', 'install');
+  if (token && pushState() === 'off' && !nanti('bh_notif_later'))
+    return card('bh_notif_later', 'bell', 'Nyalakan notifikasi', 'Pengingat ibadah, warta baru, dan pokok doa langsung muncul di HP Anda.', 'Nyalakan', 'pushon');
+  return '';
+}
+function installSheet() {
+  // Android / laptop: langsung muncul jendela pasang dari Chrome
+  if (deferredInstall) { const d = deferredInstall; deferredInstall = null; d.prompt(); d.userChoice.then(c => { if (c.outcome === 'accepted') toast('Blessings Hub terpasang', true); render(); }); return; }
+  // iPhone tidak mengizinkan aplikasi web memasang dirinya sendiri: tunjukkan satu langkah saja
+  if (isIOS) {
+    const el = document.createElement('div'); el.className = 'iosh'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
+    el.innerHTML = `<div class="iosc"><button class="x" data-x aria-label="Tutup">${ic('x')}</button>
+      ${inApp ? `<b>Buka di Safari dulu</b><span>Ketuk <b>•••</b> di pojok layar, pilih <b>Buka di Safari</b>, lalu ketuk Pasang lagi.</span>`
+        : `<b>Ketuk ${ic('ishare')} di bawah, lalu pilih <span style="white-space:nowrap">“Tambah ke Layar Utama”</span></b><span>Hanya sekali. Setelah itu Blessings Hub ada di layar HP seperti aplikasi biasa.</span>`}</div>
+      ${inApp ? '' : `<div class="iosa" aria-hidden="true">${ic('down')}</div>`}`;
+    const close = () => { el.classList.remove('on'); setTimeout(() => el.remove(), 250); };
+    el.addEventListener('click', e => { if (e.target === el || e.target.closest('[data-x]')) close(); });
+    document.body.append(el); trDom(el); requestAnimationFrame(() => el.classList.add('on'));
+    return;
+  }
+  // Android tanpa jendela pasang (misalnya dibuka dari WhatsApp)
+  sheet(`<h2>Pasang aplikasi</h2><p style="margin:0;line-height:1.6">Ketuk <b>⋮</b> di kanan atas Chrome, lalu pilih <b>Instal aplikasi</b>.${inApp ? ' Kalau sedang dibuka dari WhatsApp, pilih dulu <b>Buka di Chrome</b>.' : ''}</p><button class="btn s w" data-close>Mengerti</button>`);
+}
+if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => { const d = e.data || {}; if (d.go) go('#' + d.go); if (d.refresh) refresh(true); });
+
+
+/* ---------- layanan jemaat (kotak foto) ---------- */
+const LAY = [
+  { k: 'baptis', t: 'Baptisan air', s: 'Daftar untuk dibaptis', ic: 'drop', f: [['nama', 'Nama yang akan dibaptis', 'text', '', m => m.nama], ['lahir', 'Tanggal lahir', 'date', '', m => m.lahir], ['percaya', 'Sejak kapan percaya Tuhan Yesus?', 'text', 'Boleh perkiraan, misalnya 2024'], ['catatan', 'Ada yang ingin disampaikan?', 'ta']] },
+  { k: 'anak', t: 'Penyerahan anak', s: 'Doakan dan serahkan si kecil', ic: 'baby', f: [['anak', 'Nama anak', 'text'], ['lahir_anak', 'Tanggal lahir anak', 'date'], ['ayah', 'Nama ayah', 'text'], ['ibu', 'Nama ibu', 'text'], ['catatan', 'Catatan', 'ta']] },
+  { k: 'nikah', t: 'Pernikahan', s: 'Bimbingan dan pemberkatan', ic: 'ring', f: [['pasangan', 'Nama calon pasangan', 'text'], ['tanggal', 'Rencana tanggal pernikahan', 'date', 'Boleh dikosongkan kalau belum pasti'], ['tempat', 'Rencana tempat', 'text'], ['catatan', 'Catatan', 'ta']] },
+  { k: 'konseling', t: 'Konseling', s: 'Bicara pribadi dengan gembala', ic: 'chat', rahasia: 1, f: [['topik', 'Topik singkat (boleh dikosongkan)', 'text'], ['cara', 'Cara bertemu', 'sel', '', null, ['Bertemu langsung', 'Telepon', 'Video call']], ['waktu', 'Waktu yang cocok untuk Anda', 'text', 'Misalnya: Selasa malam atau Sabtu pagi'], ['catatan', 'Ceritakan sedikit (opsional)', 'ta']] },
+  { k: 'doa', t: 'Pokok doa', s: 'Kami ikut mendoakan', ic: 'hands', go: '#/doa' },
+  { k: 'duka', t: 'Kedukaan', s: 'Kami ingin mendampingi', ic: 'dove', f: [['almarhum', 'Nama almarhum/almarhumah', 'text'], ['hubungan', 'Hubungan dengan Anda', 'text', 'Misalnya: ayah, nenek'], ['tanggal', 'Tanggal meninggal', 'date'], ['rumah_duka', 'Alamat rumah duka', 'ta'], ['catatan', 'Rencana ibadah penghiburan atau catatan lain', 'ta']] },
+  { k: 'pelayan', t: 'Daftar pelayanan', s: 'Ambil bagian melayani', ic: 'people', f: [['bidang', 'Mau melayani di bagian', 'sel', '', null, ['Usher (penyambut)', 'Musik', 'Multimedia (LCD)', 'Sound system', 'Perlengkapan', 'Sekolah minggu', 'Tim doa', 'Belum tahu, ingin ngobrol dulu']], ['pengalaman', 'Pengalaman melayani (kalau ada)', 'ta'], ['catatan', 'Catatan', 'ta']] },
+  { k: 'kunjungan', t: 'Kunjungan', s: 'Minta dikunjungi di rumah', ic: 'home', f: [['alamat', 'Alamat', 'ta', '', m => m.alamat], ['waktu', 'Waktu yang cocok', 'text', 'Misalnya: Kamis sore'], ['alasan', 'Keperluan kunjungan', 'ta', 'Misalnya: anggota keluarga sakit, rumah baru']] }
+];
+const LSTAT = { baru: ['Terkirim', 'mute'], proses: ['Sedang diproses', ''], selesai: ['Selesai', 'ok'] };
+const layTile = (x, i) => { const v = i['foto_l_' + x.k];
+  return `<button class="ltile" data-lay="${x.k}" aria-label="${esc(x.t)}">${fotoSrc(v) ? `<img ${fotoAttr(v, 700)} alt="" loading="lazy">` : `<span class="lph" aria-hidden="true">${ic(x.ic)}</span>`}<span class="lt"><b>${esc(x.t)}</b><span>${esc(x.s)}</span></span></button>`; };
+V.layanan = () => {
+  if (!D) return '<div class="skel"></div>';
+  const i = D.info || {}, mine = D.layananSaya || [];
+  return `<header style="display:flex;flex-direction:column;gap:6px"><h1>Layanan</h1><span class="small mut">Pendaftaran dan permohonan kepada gembala</span></header>
+    <div class="lgrid">${LAY.map(x => layTile(x, i)).join('')}</div>
+    ${mine.length ? `<section class="sec"><h2>Permohonan saya</h2><div class="card list">${mine.map(r => `<div class="row"><span class="icb">${ic((LAY.filter(x => x.k === r.jenis)[0] || {}).ic || 'news')}</span><span class="grow"><span class="t">${esc(r.judul)}</span><span class="s">${esc(dShort(r.waktu.slice(0, 10)))}${r.catatan ? ' · <span data-raw>' + esc(r.catatan) + '</span>' : ''}</span></span><span class="pill ${LSTAT[r.status][1]}">${LSTAT[r.status][0]}</span></div>`).join('')}</div></section>` : ''}`;
+};
+function laySheet(k) {
+  const x = LAY.filter(y => y.k === k)[0]; if (!x) return;
+  if (x.go) { go(x.go); return; }
+  if (!token) { toast('Masuk dulu untuk mengirim permohonan'); go('#/masuk'); return; }
+  const m = me() || {};
+  const fld = ([n, l, t, h, pre, opts]) => { const v = pre ? pre(m) || '' : '';
+    const inp = t === 'ta' ? `<textarea class="in" name="${n}" maxlength="600">${esc(v)}</textarea>` : t === 'sel' ? `<select class="in" name="${n}">${opts.map(o => `<option>${esc(o)}</option>`).join('')}</select>` : `<input class="in" name="${n}" type="${t}" value="${esc(v)}" maxlength="200">`;
+    return `<label class="f"><span>${l}</span>${inp}${h ? `<span class="hint">${h}</span>` : ''}</label>`; };
+  sheet(`<h2>${esc(x.t)}</h2>${x.rahasia ? `<span class="pill" style="align-self:flex-start">${ic('lock')}Rahasia · hanya dibaca gembala</span>` : ''}
+    ${x.f.map(fld).join('')}
+    <span class="hint">Gembala atau admin akan menghubungi Anda lewat WhatsApp ${m.wa ? '(' + esc(m.wa) + ')' : ''}.</span>
+    <button class="btn p w" data-send>Kirim permohonan</button>`, (sh, close) => {
+    sh.querySelector('[data-send]').addEventListener('click', e => busy(e.currentTarget, async () => {
+      const isi = {}; x.f.forEach(([n]) => { isi[n] = sh.querySelector(`[name=${n}]`).value.trim(); });
+      if (!Object.values(isi).some(Boolean)) throw new Error('Isi dulu formulirnya.');
+      setData(await api('layanan_kirim', { jenis: k, isi })); setTimeout(() => { close(); render(); toast('Permohonan terkirim', true); }, 700);
+    }, 'Terkirim'));
+  });
+}
+/* permohonan masuk (gembala & admin) */
+let layFilter = 'baru';
+P_.layanan = () => {
+  if (!can('layanan')) return noAccess();
+  const all = D.layananSemua || [], list = all.filter(r => layFilter === 'semua' || r.status === layFilter);
+  const n = st => all.filter(r => r.status === st).length;
+  return `<header style="display:flex;flex-direction:column;gap:6px"><h1>Permohonan layanan</h1><span class="small mut">Baptisan, penyerahan anak, pernikahan, konseling, kedukaan, pelayanan, kunjungan</span></header>
+    <div class="chips" role="group" aria-label="Status">${[['baru', 'Baru'], ['proses', 'Diproses'], ['selesai', 'Selesai'], ['semua', 'Semua']].map(([k, l]) => `<button class="chip" data-lf="${k}" aria-pressed="${layFilter === k}">${l}${k !== 'semua' && n(k) ? ' · ' + n(k) : ''}</button>`).join('')}</div>
+    ${list.length ? `<div class="card list">${list.map(r => `<button class="row" data-lr="${esc(r.id)}"><span class="icb">${ic((LAY.filter(x => x.k === r.jenis)[0] || {}).ic || 'news')}</span><span class="grow"><span class="t">${esc(r.judul)}</span><span class="s"><span data-raw>${esc(r.dari ? r.dari.nama || r.dari.panggilan : '')}</span> · ${esc(dShort(r.waktu.slice(0, 10)))}</span></span><span class="pill ${LSTAT[r.status][1]}">${LSTAT[r.status][0]}</span></button>`).join('')}</div>` : '<div class="card empty">Tidak ada permohonan di bagian ini.</div>'}`;
+};
+function layDetail(id) {
+  const r = (D.layananSemua || []).filter(x => x.id === id)[0]; if (!r) return;
+  const x = LAY.filter(y => y.k === r.jenis)[0] || { f: [] }, d = r.dari || {};
+  const lbl = n => (x.f.filter(f => f[0] === n)[0] || [n, n])[1];
+  sheet(`<h2>${esc(r.judul)}</h2><span class="small mut">${esc(dLong(r.waktu.slice(0, 10)))} · ${esc(r.waktu.slice(11, 16))}</span>
+    <div class="card pad" style="display:flex;flex-direction:column;gap:4px"><b data-raw style="font-size:17px">${esc(d.nama || d.panggilan || '')}</b><span class="small mut" data-raw>${esc([d.wa, d.email].filter(Boolean).join(' · '))}</span>
+      ${d.wa ? `<a class="btn s sm" style="align-self:flex-start;margin-top:8px" href="${esc(waLink(d.wa, 'Shalom ' + (d.panggilan || d.nama || '') + ', saya dari GPIA Blessings tentang permohonan ' + r.judul.toLowerCase() + ' Anda.'))}" target="_blank" rel="noopener">${ic('wa')}Hubungi lewat WhatsApp</a>` : ''}</div>
+    <dl class="ldl">${Object.keys(r.isi).filter(k => r.isi[k]).map(k => `<dt>${esc(lbl(k))}</dt><dd data-raw>${esc(r.isi[k])}</dd>`).join('')}</dl>
+    <div class="f"><span>Status</span><div class="seg" role="group" aria-label="Status">${[['baru', 'Baru'], ['proses', 'Diproses'], ['selesai', 'Selesai']].map(([k, l]) => `<button type="button" data-st="${k}" aria-pressed="${r.status === k}">${l}</button>`).join('')}</div></div>
+    <label class="f"><span>Pesan untuk ${esc(d.panggilan || 'jemaat')} (opsional)</span><textarea class="in" id="lcat" maxlength="500" placeholder="Muncul di aplikasi dan notifikasi HP-nya">${esc(r.catatan)}</textarea></label>
+    <button class="btn p w" data-save>Simpan</button>`, (sh, close) => {
+    let st = r.status;
+    segSync(sh);
+    sh.querySelectorAll('[data-st]').forEach(b => b.addEventListener('click', () => { st = b.dataset.st; sh.querySelectorAll('[data-st]').forEach(y => y.setAttribute('aria-pressed', y === b)); segSync(sh); }));
+    sh.querySelector('[data-save]').addEventListener('click', e => busy(e.currentTarget, async () => { setData(await api('layanan_status', { id, status: st, catatan: sh.querySelector('#lcat').value.trim() })); setTimeout(() => { close(); render(); }, 700); }));
+  });
+}
+
+
+/* ---------- deretan geser di Beranda: jadwal ibadah, acara, rekaman khotbah ---------- */
+const rail = (judul, sub, more, items) => items.length ? `<section class="sec rail"><div class="sech"><span style="display:flex;flex-direction:column;gap:2px"><h2>${judul}</h2><span class="small mut">${sub}</span></span>${more || ''}</div><div class="rails">${items.join('')}</div></section>` : '';
+const media = (v, alt, fb) => fotoSrc(v) ? `<span class="rmed"><img class="pbg" ${fotoAttr(v, 300)} alt="" aria-hidden="true"><img class="pfg" ${fotoAttr(v, 700)} alt="${esc(alt)}" loading="lazy"></span>` : `<span class="rmed rph">${fb}</span>`;
+const tglBesar = t => { const d = pd(t); return `<b class="serif" style="font-size:52px;line-height:1;color:var(--gold)">${d.getDate()}</b><span style="font-size:13px;font-weight:700;letter-spacing:.06em;color:rgba(255,255,255,.8)">${esc(B_()[d.getMonth()].slice(0, 3))}</span>`; };
+function railsBeranda() {
+  const ib = (D.ibadah || []).map(x => `<a class="rcard" href="#/ibadah">${media(x.banner, 'Poster ' + (x.tema || x.jenis || ''), tglBesar(x.tanggal))}<span class="rt"><b data-raw>${esc(x.tema || x.jenis || 'Ibadah')}</b><span>${esc(dShort(x.tanggal))}${x.jam ? ' · ' + esc(jam(x.jam)) : ''}${x.tempat ? ' · <span data-raw>' + esc(x.tempat) + '</span>' : ''}</span></span></a>`);
+  const ac = (D.acara || []).map(x => `<a class="rcard" href="#/acara/${esc(x.id)}">${media(x.poster, 'Poster ' + x.judul, tglBesar(x.tanggal))}${x.daftar ? `<span class="rbadge">${x.saya ? 'Terdaftar' : 'Daftar'}</span>` : ''}<span class="rt"><b data-raw>${esc(x.judul)}</b><span>${esc(dShort(x.tanggal))}${x.tempat ? ' · <span data-raw>' + esc(x.tempat) + '</span>' : ''}</span></span></a>`);
+  const kh = (D.khotbah || []).map(x => `<a class="rcard lebar" href="${esc(safeUrl(x.link))}" target="_blank" rel="noopener">${media(x.gambar, x.judul, ic('play'))}<span class="rplay" aria-hidden="true">${ic('play')}</span><span class="rt"><b data-raw>${esc(x.judul)}</b><span data-raw>${esc([x.pengkhotbah, x.tanggal ? dShort(x.tanggal) : ''].filter(Boolean).join(' · '))}</span></span></a>`);
+  return rail('Jadwal ibadah', 'Ibadah dan tempatnya minggu-minggu ini.', '<a href="#/ibadah">Semua</a>', ib)
+    + rail('Acara', 'Informasi dan pendaftaran acara gereja.', '', ac)
+    + rail('Rekaman khotbah', 'Dengarkan lagi firman yang sudah disampaikan.', '', kh);
+}
+/* ---------- kaki halaman: info gereja ---------- */
+function kaki() {
+  const i = (D && D.info) || {};
+  const soc = [['instagram', 'ig', 'Instagram'], ['youtube', 'yt', 'YouTube'], ['facebook', 'fb', 'Facebook']].filter(([k]) => safeUrl(i[k]));
+  const bantu = i.wa_sekretariat ? `<section class="help">${fotoSrc(i.foto_sampul) ? `<img ${fotoAttr(i.foto_sampul, 1200)} alt="" aria-hidden="true">` : ''}<span class="hin"><h2 class="serif">Ada yang bisa kami bantu?</h2><p>Hubungi kami. Dengan senang hati kami membantu Anda mengenal GPIA Blessings dan bertumbuh dalam iman.</p><a class="btn p sm" href="${esc(waLink(i.wa_sekretariat, LANG === 'en' ? 'Hello, I would like to ask about GPIA Blessings.' : 'Shalom, saya ingin bertanya tentang GPIA Blessings.'))}" target="_blank" rel="noopener">${ic('wa')}Chat sekretariat</a></span></section>` : '';
+  return `${bantu}<footer class="kaki">
+    ${soc.length ? `<div class="ksoc">${soc.map(([k, icn, l]) => `<a href="${esc(safeUrl(i[k]))}" target="_blank" rel="noopener" aria-label="${l}">${ic(icn)}</a>`).join('')}</div>` : ''}
+    ${i.alamat_sekretariat || i.wa_sekretariat || i.email ? `<div class="kblk"><span class="klbl">Sekretariat</span>${i.alamat_sekretariat ? `<span style="display:flex;gap:10px"><span class="gold">${ic('pin')}</span><span data-raw>${esc(i.alamat_sekretariat)}</span></span>` : ''}${i.wa_sekretariat ? `<a href="${esc(waLink(i.wa_sekretariat))}" target="_blank" rel="noopener" data-raw>WhatsApp ${esc(i.wa_sekretariat)}</a>` : ''}${i.email ? `<a href="mailto:${esc(i.email)}" data-raw>${esc(i.email)}</a>` : ''}</div>` : ''}
+    <div class="kblk"><span class="klbl">GPIA Blessings</span><a href="#/tentang">Tentang gereja</a><a href="#/layanan">Layanan jemaat</a><a href="privasi.html">Kebijakan privasi</a></div>
+    <span class="kcp">© ${new Date().getFullYear()} <span data-raw>${esc(i.nama_gereja || 'GPIA Blessings')} ${esc(i.kota || 'Yogyakarta')}</span> · Blessings Hub ${VERSION}</span></footer>`;
+}
+/* ---------- halaman acara ---------- */
+V.acara = () => {
+  if (!D) return '<div class="skel"></div>';
+  const x = (D.acara || []).filter(y => y.id === route()[1])[0];
+  if (!x) return `${topbar('Acara', '#/beranda')}<div class="card empty">Acara ini sudah lewat atau tidak ditemukan.</div>`;
+  const maps = x.maps || (x.tempat ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(x.tempat) : '');
+  const penuh = x.kuota && x.terdaftar >= x.kuota && !x.saya;
+  return `${topbar('Acara', '#/beranda')}
+    <section class="hero" style="gap:14px">${fotoSrc(x.poster) ? `<button class="pmedia full" data-epost="${esc(x.id)}" aria-label="Lihat poster"><img class="pbg" ${fotoAttr(x.poster, 400)} alt="" aria-hidden="true"><img class="pfg" ${fotoAttr(x.poster, 1000)} alt=""><span class="pzoom">${ic('expand')}<span>Lihat poster</span></span></button>` : ''}
+      <h1 class="t serif" data-raw style="font-size:34px">${esc(x.judul)}</h1>
+      <div class="meta">${ic('clock')}<span><b>${esc(dLong(x.tanggal))}</b>${x.jam ? ' · ' + esc(jam(x.jam)) : ''}</span>
+        ${x.tempat ? `${ic('pin')}<span style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span data-raw>${esc(x.tempat)}</span>${maps ? `<a href="${esc(maps)}" target="_blank" rel="noopener" class="btn s sm" style="flex:none;min-height:44px">Arah</a>` : ''}</span>` : ''}
+        ${x.daftar ? `${ic('people')}<span>${x.terdaftar} orang terdaftar${x.kuota ? ' dari ' + x.kuota + ' tempat' : ''}</span>` : ''}</div>
+      ${x.isi ? `<p data-raw style="margin:0;font-size:15px;line-height:1.65;color:var(--soft);white-space:pre-line">${esc(x.isi)}</p>` : ''}
+      ${!x.daftar ? '' : !token ? `<a class="btn p w" href="#/masuk">Masuk untuk mendaftar</a>`
+        : x.saya ? `<div class="pop" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:20px;background:rgba(var(--g),0.12);border:1px solid rgba(var(--g),0.3)"><span style="flex:none;width:32px;height:32px;border-radius:50%;background:var(--goldg);color:var(--onGold);display:flex;align-items:center;justify-content:center">${CHECK}</span><span style="flex:1;display:flex;flex-direction:column"><b>Anda terdaftar</b><span class="xs mut">${x.saya} orang</span></span><button class="ghost" data-edaftar="${esc(x.id)}" data-batal="1">Batalkan</button></div>`
+        : penuh ? `<div class="card empty">Kuota sudah penuh.</div>` : `<button class="btn p w" data-edaftar="${esc(x.id)}">${ic('ticket')}Daftar acara ini</button>`}
+    </section>`;
+};
+function daftarAcara(id, batal) {
+  if (batal) { api('acara_daftar', { id, batal: true }).then(j => { setData(j); render(); toast('Pendaftaran dibatalkan'); }).catch(e => toast(e.message)); return; }
+  sheet(`<h2>Daftar acara</h2><label class="f"><span>Berapa orang (termasuk Anda)?</span><input class="in" id="ejml" type="number" min="1" max="10" value="1" inputmode="numeric"></label><button class="btn p w" data-ok>Daftar</button>`, (sh, close) => {
+    sh.querySelector('[data-ok]').addEventListener('click', e => busy(e.currentTarget, async () => { setData(await api('acara_daftar', { id, jumlah: sh.querySelector('#ejml').value })); setTimeout(() => { close(); render(); }, 700); }, 'Terdaftar'));
+  });
+}
+/* ---------- kelola acara & khotbah ---------- */
+let acTab = 'acara';
+P_.acara = () => {
+  if (!can('kelola_acara')) return noAccess();
+  const ac = D.acara || [], kh = D.khotbah || [];
+  return `<header style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px"><h1>Acara & khotbah</h1><button class="btn p sm" data-act="${acTab === 'acara' ? 'acbaru' : 'khbaru'}">${ic('plus')}Tambah</button></header>
+    <div class="seg" style="max-width:420px"><button data-actab="acara" aria-pressed="${acTab === 'acara'}">Acara</button><button data-actab="khotbah" aria-pressed="${acTab === 'khotbah'}">Rekaman khotbah</button></div>
+    ${acTab === 'acara' ? (ac.length ? `<div class="card list">${ac.map(x => `<button class="row" data-ac="${esc(x.id)}">${dateBox(x.tanggal)}<span class="grow"><span class="t" data-raw>${esc(x.judul)}</span><span class="s" data-raw>${esc([jam(x.jam), x.tempat].filter(Boolean).join(' · '))}</span></span>${x.daftar ? `<span class="pill">${x.terdaftar}${x.kuota ? '/' + x.kuota : ''} daftar</span>` : ''}</button>`).join('')}</div>` : '<div class="card empty">Belum ada acara mendatang. Tekan Tambah.</div>')
+      : (kh.length ? `<div class="card list">${kh.map(x => `<button class="row" data-kh="${esc(x.id)}"><span class="icb">${ic('play')}</span><span class="grow"><span class="t" data-raw>${esc(x.judul)}</span><span class="s" data-raw>${esc([x.pengkhotbah, x.tanggal ? dShort(x.tanggal) : ''].filter(Boolean).join(' · '))}</span></span></button>`).join('')}</div>` : '<div class="card empty">Belum ada rekaman. Tambahkan link YouTube, Spotify, atau Google Drive.</div>')}`;
+};
+function acaraSheet(id) {
+  const x = (D.acara || []).filter(y => y.id === id)[0] || {};
+  const f = (n, l, v, t, h) => `<label class="f"><span>${l}</span><input class="in" name="${n}" type="${t || 'text'}" value="${esc(v || '')}">${h ? `<span class="hint">${h}</span>` : ''}</label>`;
+  sheet(`<h2>${id ? 'Ubah acara' : 'Acara baru'}</h2>
+    ${f('judul', 'Nama acara', x.judul).replace('<input ', '<input data-req="Nama acara belum diisi." ')}
+    <div class="grid2">${f('tanggal', 'Tanggal', x.tanggal, 'date').replace('<input ', '<input data-req="Tanggal belum diisi." ')}${f('jam', 'Jam', x.jam, 'time')}</div>
+    ${f('tempat', 'Tempat', x.tempat)}${f('maps', 'Link Google Maps', x.maps, 'url', 'Untuk tombol Arah (boleh dikosongkan)')}
+    <label class="f"><span>Keterangan</span><textarea class="in" name="isi" maxlength="2000">${esc(x.isi || '')}</textarea></label>
+    <div class="f"><span>Poster</span><div style="display:flex;align-items:center;gap:14px"><span id="posterView" style="flex:none;width:64px;height:80px;border-radius:12px;overflow:hidden;border:1.5px dashed rgba(var(--g),0.4);display:flex;align-items:center;justify-content:center;color:var(--mut)">${fotoSrc(x.poster) ? `<img ${fotoAttr(x.poster, 300)} alt="" style="width:100%;height:100%;object-fit:cover">` : ic('cam')}</span><label class="btn s sm" style="cursor:pointer">${ic('cam')}<span>${fotoSrc(x.poster) ? 'Ganti poster' : 'Pilih poster'}</span><input type="file" accept="image/*" class="sr" id="posterIn"></label></div></div>
+    <div class="card" style="padding:4px 16px"><button type="button" class="sw" role="switch" aria-checked="${!!x.daftar}" data-sw="daftar"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><b style="font-size:15px">Pendaftaran lewat aplikasi</b><span class="xs mut">Jemaat bisa menekan "Daftar"</span></span><span class="k"></span></button>
+      ${id ? '' : `<button type="button" class="sw" role="switch" aria-checked="true" data-sw="kirim"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><b style="font-size:15px">Kirim notifikasi ke HP jemaat</b><span class="xs mut">Saat acara disimpan</span></span><span class="k"></span></button>`}</div>
+    ${f('kuota', 'Kuota (kosongkan kalau tidak dibatasi)', x.kuota || '', 'number')}
+    <button class="btn p w" data-save>Simpan</button>
+    ${id && x.daftar ? `<button class="btn s w" data-peserta>${ic('people')}Lihat pendaftar (${x.terdaftar})</button>` : ''}
+    ${id ? holdBtn('Tahan untuk hapus acara', 'data-del style="width:100%"', 'Hapus acara "' + (x.judul || '') + '"?') : ''}`, (sh, close) => {
+    const v = n => sh.querySelector(`[name=${n}]`).value, on = n => { const b = sh.querySelector(`[data-sw=${n}]`); return b ? b.getAttribute('aria-checked') === 'true' : false; };
+    sh.querySelectorAll('[data-sw]').forEach(b => b.addEventListener('click', () => b.setAttribute('aria-checked', b.getAttribute('aria-checked') !== 'true')));
+    let poster = null;
+    sh.querySelector('#posterIn').addEventListener('change', async e => { const fl = e.target.files[0]; if (!fl) return; try { poster = await kecilkan(fl, 1600); sh.querySelector('#posterView').innerHTML = `<img class="pop" src="${poster}" alt="" style="width:100%;height:100%;object-fit:cover">`; } catch (err) { toast(err.message); } });
+    sh.querySelector('[data-save]').addEventListener('click', e => busy(e.currentTarget, async () => {
+      checkReq(sh);
+      setData(await api('acara_simpan', { kirim: on('kirim'), data: { id, judul: v('judul'), tanggal: v('tanggal'), jam: v('jam'), tempat: v('tempat'), maps: v('maps'), isi: v('isi'), daftar: on('daftar'), kuota: v('kuota'), poster } }));
+      setTimeout(() => { close(); render(); }, 700);
+    }));
+    const ps = sh.querySelector('[data-peserta]');
+    ps && ps.addEventListener('click', async () => { try { const j = await api('acara_peserta', { id }); close(); setTimeout(() => sheet(`<h2>Pendaftar</h2><span class="small mut">${j.peserta.reduce((t, p) => t + p.jumlah, 0)} orang</span>${j.peserta.length ? `<div class="list" style="padding:0">${j.peserta.map(p => `<div class="row"><span class="grow"><span class="t" data-raw>${esc(p.nama || p.panggilan)}</span><span class="s" data-raw>${esc(p.wa || '')}</span></span><span class="pill">${p.jumlah} orang</span></div>`).join('')}</div>` : '<div class="empty">Belum ada pendaftar.</div>'}<button class="btn s w" data-close>Tutup</button>`), 320); } catch (err) { toast(err.message); } });
+    const del = sh.querySelector('[data-del]');
+    del && holdable(del, async () => { try { setData(await api('acara_hapus', { id })); close(); render(); toast('Acara dihapus', true); } catch (err) { toast(err.message); } });
+  });
+}
+function khotbahSheet(id) {
+  const x = (D.khotbah || []).filter(y => y.id === id)[0] || {};
+  const f = (n, l, v, t, h) => `<label class="f"><span>${l}</span><input class="in" name="${n}" type="${t || 'text'}" value="${esc(v || '')}">${h ? `<span class="hint">${h}</span>` : ''}</label>`;
+  sheet(`<h2>${id ? 'Ubah rekaman' : 'Rekaman khotbah'}</h2>
+    ${f('judul', 'Judul khotbah', x.judul).replace('<input ', '<input data-req="Judul belum diisi." ')}${f('pengkhotbah', 'Pengkhotbah', x.pengkhotbah)}${f('tanggal', 'Tanggal', x.tanggal, 'date')}
+    ${f('link', 'Link rekaman', x.link, 'url', 'YouTube, Spotify, atau Google Drive. Gambar YouTube muncul otomatis.').replace('<input ', '<input data-req="Link rekaman belum diisi." ')}
+    <div class="f"><span>Gambar (opsional)</span><div style="display:flex;align-items:center;gap:14px"><span id="posterView" style="flex:none;width:96px;height:54px;border-radius:10px;overflow:hidden;border:1.5px dashed rgba(var(--g),0.4);display:flex;align-items:center;justify-content:center;color:var(--mut)">${fotoSrc(x.gambar) ? `<img ${fotoAttr(x.gambar, 300)} alt="" style="width:100%;height:100%;object-fit:cover">` : ic('cam')}</span><label class="btn s sm" style="cursor:pointer">${ic('cam')}<span>Pilih gambar</span><input type="file" accept="image/*" class="sr" id="posterIn"></label></div></div>
+    <button class="btn p w" data-save>Simpan</button>${id ? holdBtn('Tahan untuk hapus', 'data-del style="width:100%"', 'Hapus rekaman ini?') : ''}`, (sh, close) => {
+    const v = n => sh.querySelector(`[name=${n}]`).value; let gambar = null;
+    sh.querySelector('#posterIn').addEventListener('change', async e => { const fl = e.target.files[0]; if (!fl) return; try { gambar = await kecilkan(fl, 1280); sh.querySelector('#posterView').innerHTML = `<img class="pop" src="${gambar}" alt="" style="width:100%;height:100%;object-fit:cover">`; } catch (err) { toast(err.message); } });
+    sh.querySelector('[data-save]').addEventListener('click', e => busy(e.currentTarget, async () => { checkReq(sh); setData(await api('khotbah_simpan', { data: { id, judul: v('judul'), pengkhotbah: v('pengkhotbah'), tanggal: v('tanggal'), link: v('link'), gambar } })); setTimeout(() => { close(); render(); }, 700); }));
+    const del = sh.querySelector('[data-del]');
+    del && holdable(del, async () => { try { setData(await api('khotbah_hapus', { id })); close(); render(); toast('Rekaman dihapus', true); } catch (err) { toast(err.message); } });
+  });
+}
+
+
+/* ---------- gerak yang tahu asalnya: jendela muncul dari elemen yang diketuk ---------- */
+let tapAsal = null;
+document.addEventListener('pointerdown', e => {
+  const el = e.target.closest('.rcard,.ltile,.card,.hero,.pmedia,.poster,.row,.chip,.btn,.gal button,.galg>*,[data-act],[data-lay],[data-ib],[data-wt],[data-ac],[data-kh],[data-lr]');
+  tapAsal = el ? { el, r: el.getBoundingClientRect(), t: Date.now() } : null;
+}, true);
+const asal = () => tapAsal && Date.now() - tapAsal.t < 1200 && tapAsal.r.width > 0 ? tapAsal : null;
+const EASE = 'cubic-bezier(.23,1,.32,1)';
+// Mengembang dari kotak asal ke posisi akhir (hanya transform & opacity)
+function dariAsal(node, a, dur) {
+  if (!a || reduce.matches || !node.animate) return null;
+  const f = node.getBoundingClientRect(); if (!f.width || !f.height) return null;
+  const base = getComputedStyle(node).transform, b = base === 'none' ? '' : ' ' + base;
+  const sx = a.r.width / f.width, sy = a.r.height / f.height, dx = (a.r.left + a.r.width / 2) - (f.left + f.width / 2), dy = (a.r.top + a.r.height / 2) - (f.top + f.height / 2);
+  return node.animate([{ transform: `translate(${dx}px,${dy}px) scale(${sx},${sy})${b}`, opacity: .35 }, { transform: (b.trim() || 'none'), opacity: 1 }], { duration: dur || 380, easing: EASE });
+}
+function keAsal(node, a, dur) {
+  if (!a || !a.el.isConnected || reduce.matches || !node.animate) return null;
+  const r = a.el.getBoundingClientRect(), f = node.getBoundingClientRect(); if (!r.width || r.bottom < 0 || r.top > innerHeight) return null;
+  const base = getComputedStyle(node).transform, b = base === 'none' ? '' : ' ' + base;
+  return node.animate([{ transform: (b.trim() || 'none'), opacity: 1 }, { transform: `translate(${(r.left + r.width / 2) - (f.left + f.width / 2)}px,${(r.top + r.height / 2) - (f.top + f.height / 2)}px) scale(${r.width / f.width},${r.height / f.height})${b}`, opacity: 0 }], { duration: dur || 280, easing: EASE, fill: 'forwards' });
+}
+// Halaman baru dari kartu: terbuka seperti jendela dari kartu itu
+function bukaDariKartu(a) {
+  if (!a || reduce.matches || !app.animate) return false;
+  const ar = app.getBoundingClientRect(), r = a.r;
+  const t = Math.max(0, r.top - ar.top), l = Math.max(0, r.left - ar.left), rr = Math.max(0, ar.right - r.right), bb = Math.max(0, ar.bottom - r.bottom);
+  app.animate([{ clipPath: `inset(${t}px ${rr}px ${bb}px ${l}px round 22px)`, opacity: .4 }, { clipPath: 'inset(0px 0px 0px 0px round 0px)', opacity: 1 }], { duration: 440, easing: EASE });
+  return true;
+}
+/* ---------- kepala ringkas & menu bawah saat digulir ---------- */
+const JUDUL = { beranda: 'GPIA Blessings', ibadah: 'Ibadah', warta: 'Warta', layanan: 'Layanan', doa: 'Pokok doa', lainnya: 'Lainnya', tentang: 'Tentang gereja', akun: 'Akun saya', pengaturan: 'Pengaturan akun', acara: 'Acara', p: 'Mode pelayanan' };
+const BALIK = { akun: '#/lainnya', pengaturan: '#/lainnya', tentang: '#/lainnya', acara: '#/beranda', doa: '#/layanan' };
+function kepalaRingkas() {
+  const h = $('#chead'); if (!h) return; const r = route();
+  const m = me(), back = depthOf(r) > 0 || r[0] === 'doa' ? (BALIK[r[0]] || '#/beranda') : '';
+  const pj = r[0] === 'p' ? (PMENU.filter(x => x[0] === r[1])[0] || [, , 'Mode pelayanan'])[2] : JUDUL[r[0]] || 'GPIA Blessings';
+  h.innerHTML = `<div class="cbar glass">${back ? `<a class="cb" href="${back}" aria-label="Kembali">${ic('back')}</a>` : ''}<a class="cp" href="#/beranda"><img src="logo-gpia.png" alt=""><b>${esc(trStr(pj))}</b></a>
+    ${token ? `<a class="cb" href="#/pengaturan" aria-label="Pengaturan akun" style="padding:0">${avatar(36)}</a>` : r[0] === 'masuk' ? '' : `<a class="cin" href="#/masuk">${ic('person')}<span>${esc(trStr('Masuk'))}</span></a>`}</div>`;
+}
+let yLalu = 0, navSembunyi = false;
+function aturGulir() {
+  const y = Math.max(0, scrollY), h = $('#chead'), bn = $('#bnav');
+  if (h) h.classList.toggle('on', y > 72 && route()[0] !== 'masuk' && route()[0] !== 'profil');
+  if (bn && !document.querySelector('.sheet.on')) {
+    const dy = y - yLalu, ingin = y < 140 ? false : Math.abs(dy) > 4 ? dy > 0 : navSembunyi;
+    if (ingin !== navSembunyi) {
+      navSembunyi = ingin; bn.classList.toggle('hid', ingin);
+      if (!ingin) { bn.classList.remove('sheen'); void bn.offsetWidth; bn.classList.add('sheen'); }
+    }
+  }
+  yLalu = y;
+}
+window.addEventListener('scroll', aturGulir, { passive: true });
+/* ---------- layar pembuka ---------- */
+function tutupSplash() {
+  const sp = $('#splash'); if (!sp || sp.dataset.go) return; sp.dataset.go = '1';
+  try { sessionStorage.setItem('bh_splash', '1'); } catch (e) {}
+  const logo = sp.querySelector('img');
+  const target = [...document.querySelectorAll('header.mobonly .brand img, #topnav .brand img, #side .brand img, #app img[alt^="Logo GPIA"]')].filter(x => x.getClientRects().length && x.getBoundingClientRect().top < innerHeight)[0];
+  if (!target || reduce.matches || !logo.animate) { sp.style.transition = 'opacity .3s'; sp.style.opacity = '0'; setTimeout(() => sp.remove(), 320); return; }
+  const a = logo.getBoundingClientRect(), b = target.getBoundingClientRect();
+  target.style.visibility = 'hidden';
+  sp.classList.add('out');
+  const anim = logo.animate([{ transform: 'none' }, { transform: `translate(${(b.left + b.width / 2) - (a.left + a.width / 2)}px,${(b.top + b.height / 2) - (a.top + a.height / 2)}px) scale(${b.height / a.height})` }], { duration: 650, easing: 'cubic-bezier(.65,0,.25,1)', fill: 'forwards' });
+  anim.onfinish = () => { target.style.visibility = ''; sp.remove(); };
+}
+
 /* ---------- mode pelayanan ---------- */
-const P_ = {};
 P_.ringkasan = () => {
   const ib = (D.ibadah || [])[0];
   const items = PMENU.filter(m => m[3] && can(m[3]));
@@ -851,7 +1523,7 @@ P_.ringkasan = () => {
     <div class="seg mobonly" style="max-width:420px"><button aria-pressed="false" data-go="#/beranda">Jemaat</button><button aria-pressed="true">Pelayanan</button></div>
     ${ib ? `<section class="card pad" style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2>${esc(ib.jenis || 'Ibadah')}, ${esc(dShort(ib.tanggal))}</h2>${relDay(ib.tanggal) ? `<span class="pill">${relDay(ib.tanggal)}</span>` : ''}</div>
       ${[['Tempat', ib.tempat], ['Tema', ib.tema], ['Pengkhotbah', ib.pengkhotbah], ['Poster', ib.banner]].map(([l, v]) => `<div style="display:flex;align-items:center;gap:12px;min-height:34px">${v ? `<span style="flex:none;width:22px;height:22px;border-radius:50%;background:var(--goldg);color:var(--onGold);display:flex;align-items:center;justify-content:center">${ic('check')}</span>` : '<span style="flex:none;width:22px;height:22px;border-radius:50%;border:1.5px dashed rgba(var(--g),0.467)"></span>'}<span class="${v ? '' : 'mut'}" style="font-size:14px">${l} ${v ? 'sudah diisi' : 'belum diisi'}</span></div>`).join('')}
-      ${ib.jumlahIkut != null ? `<div class="small mut">Konfirmasi hadir: <b class="gold">${ib.jumlahIkut} orang</b></div>` : ''}
+      ${ib.jumlahIkut != null ? `<div class="small mut">Konfirmasi ikut: <b class="gold">${ib.jumlahIkut} orang</b>${ib.jumlahHadir ? ` · Hadir (absen): <b class="gold">${ib.jumlahHadir} orang</b>` : ''}</div>` : ''}
       ${can('kelola_ibadah') ? `<a class="btn s" href="#/p/ibadah" style="min-height:46px">Kelola ibadah</a>` : ''}</section>` : ''}
     <section class="sec"><h2>Menu pelayanan Anda</h2><div class="card list">${items.map(m => `<a class="row" href="#/p/${m[0]}"><span class="icb">${ic(m[1])}</span><span class="grow"><span class="t">${m[2]}</span></span>${ic('chev')}</a>`).join('')}</div></section>`;
 };
@@ -881,6 +1553,7 @@ P_.profil = () => {
     <section class="sec"><h2>Foto gembala</h2><div class="card pad" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
       <span class="av" style="width:80px;height:80px;font-size:24px">${fotoSrc(i.foto_gembala) ? `<img ${fotoAttr(i.foto_gembala, 300)} alt="Foto gembala">` : esc(initials(i.gembala || 'G'))}</span>
       <div style="display:flex;gap:10px;flex-wrap:wrap">${pick('gembala', fotoSrc(i.foto_gembala) ? 'Ganti foto' : 'Pilih foto')}${i.foto_gembala ? holdBtn('Tahan untuk hapus', 'data-fdel="gembala" data-fid2="' + esc(i.foto_gembala) + '"', 'Hapus foto gembala?') : ''}</div></div></section>
+    <section class="sec"><h2>Foto menu Layanan</h2><div class="card pad" style="display:flex;flex-direction:column;gap:12px"><div class="galg">${LAY.map(x => `<label class="upl lup" data-up="l_${x.k}" style="${fotoSrc(i['foto_l_' + x.k]) ? '' : ''}">${fotoSrc(i['foto_l_' + x.k]) ? `<img ${fotoAttr(i['foto_l_' + x.k], 300)} alt="">` : ic(x.ic)}<span>${esc(x.t)}</span><input type="file" accept="image/*" class="sr" data-slot="l_${x.k}"></label>`).join('')}</div><span class="hint">Ketuk kotak untuk memilih atau mengganti foto. Foto tegak atau persegi paling pas.</span></div></section>
     <section class="sec"><div class="sech"><h2>Galeri</h2><span class="small mut">${gal.length} dari 12 foto</span></div><div class="card pad" style="display:flex;flex-direction:column;gap:12px">
       <div class="galg">${gal.map((g, n) => `<button data-galedit="${n}" aria-label="Foto galeri ${n + 1}"><img ${fotoAttr(g, 400)} alt="" loading="lazy"></button>`).join('')}
       ${gal.length < 12 ? `<label class="upl" data-up="galeri">${ic('plus')}<span>Tambah foto</span><input type="file" accept="image/*" class="sr" data-slot="galeri" multiple></label>` : ''}</div>
@@ -891,6 +1564,133 @@ P_.profil = () => {
       <button type="button" class="btn p w" data-act="infosimpan">Simpan perubahan</button></form></section>
     </div></div>`;
 };
+
+/* ---------- absen ibadah dengan QR ---------- */
+const loadLib = (src, name) => window[name] ? Promise.resolve(window[name]) : new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = src; sc.onload = () => ok(window[name]); sc.onerror = () => no(new Error('Gagal memuat. Periksa sinyal internet.')); document.head.append(sc); });
+// Isi QR: alamat aplikasi + ibadah + kode, jadi kamera HP biasa pun bisa membukanya
+const qrIsi = (id, tok) => location.origin + location.pathname + '#/hadir/' + id + '/' + tok;
+function bacaQr(txt) { const m = String(txt || '').match(/#\/hadir\/([\w-]+)\/([0-9a-f]{16})/i); return m ? { id: m[1], token: m[2] } : null; }
+async function checkin(data) {
+  const j = await api('checkin', data); setData(j); render();
+  absenSukses(j.checkin);
+}
+function absenSukses(c) {
+  const el = document.createElement('div'); el.className = 'bd'; el.setAttribute('role', 'alertdialog'); el.setAttribute('aria-label', 'Absen berhasil');
+  el.innerHTML = `<div class="card" style="gap:12px"><span style="width:72px;height:72px;border-radius:50%;background:var(--goldg);color:var(--onGold);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" aria-hidden="true"><path class="draw" d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="animation-delay:.15s"/></svg></span>
+    <h2 class="serif" style="font-size:30px;margin:0">${c && !c.baru ? 'Sudah tercatat' : 'Anda tercatat hadir'}</h2><p class="small mut" style="margin:0">${esc((c && c.ibadah) || 'Ibadah')} · ${esc(dLong(todayStr()))}. Selamat beribadah!</p><button class="btn p w" data-x>Amin</button></div>`;
+  const close = () => { el.classList.remove('on'); setTimeout(() => el.remove(), 300); };
+  el.addEventListener('click', e => { if (e.target === el || e.target.closest('[data-x]')) close(); });
+  document.body.append(el); trDom(el); requestAnimationFrame(() => el.classList.add('on')); setTimeout(() => el.querySelector('[data-x]').focus(), 300);
+}
+// Pemindai: kamera belakang, baca QR dengan BarcodeDetector (Android) atau jsQR (iPhone)
+async function scanQr(ibid) {
+  const el = document.createElement('div'); el.className = 'scn'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Scan QR absen');
+  el.innerHTML = `<video playsinline muted></video><div class="scf" aria-hidden="true"><i></i></div>
+    <div class="sct"><b>Arahkan ke QR di layar gereja</b><span id="scs">Menyalakan kamera…</span></div>
+    <button class="scx" data-x aria-label="Tutup">${ic('x')}</button><button class="btn s sm scK" data-k>Ketik kode saja</button>`;
+  document.body.append(el); trDom(el); requestAnimationFrame(() => el.classList.add('on'));
+  let stream = null, stop = false, busyQ = false;
+  const close = () => { stop = true; if (stream) stream.getTracks().forEach(t => t.stop()); el.classList.remove('on'); setTimeout(() => el.remove(), 250); };
+  el.querySelector('[data-x]').onclick = close;
+  el.querySelector('[data-k]').onclick = () => { close(); kodeAbsen(ibid); };
+  const st = m => { const x = el.querySelector('#scs'); if (x) x.textContent = trStr(m); };
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1280 } }, audio: false });
+  } catch (e) { st('Kamera tidak bisa dibuka. Izinkan kamera di pengaturan HP, atau ketik kode.'); return; }
+  const v = el.querySelector('video'); v.srcObject = stream; await v.play().catch(() => {});
+  st('Mencari QR…');
+  let det = null; try { if ('BarcodeDetector' in window && (await BarcodeDetector.getSupportedFormats()).includes('qr_code')) det = new BarcodeDetector({ formats: ['qr_code'] }); } catch (e) {}
+  if (!det) { try { await loadLib('lib/jsqr.js', 'jsQR'); } catch (e) { st(e.message); return; } }
+  const c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true });
+  const tick = async () => {
+    if (stop) return;
+    if (v.readyState >= 2 && !busyQ) {
+      let txt = '';
+      try {
+        if (det) { const r = await det.detect(v); txt = r[0] && r[0].rawValue; }
+        else { const w = 640, h = Math.round(v.videoHeight * w / v.videoWidth) || 480; c.width = w; c.height = h; x.drawImage(v, 0, 0, w, h); const r = jsQR(x.getImageData(0, 0, w, h).data, w, h, { inversionAttempts: 'dontInvert' }); txt = r && r.data; }
+      } catch (e) {}
+      const q = txt && bacaQr(txt);
+      if (q) {
+        busyQ = true; el.classList.add('got'); st('QR terbaca, mencatat…'); if (navigator.vibrate) navigator.vibrate(30);
+        try { await checkin({ ibadah_id: q.id, qr: q.token }); close(); return; }
+        catch (e) { st(e.message); el.classList.remove('got'); setTimeout(() => { busyQ = false; }, 1800); }
+      } else if (txt) st('Ini bukan QR absen Blessings Hub.');
+    }
+    setTimeout(tick, det ? 150 : 220);
+  };
+  tick();
+}
+function kodeAbsen(ibid) {
+  sheet(`<h2>Ketik kode absen</h2><p class="small mut" style="margin:0">6 angka di bawah QR pada layar gereja.</p>
+    <input class="in" id="kab" inputmode="numeric" maxlength="6" autocomplete="one-time-code" style="font-size:28px;letter-spacing:.3em;text-align:center;font-weight:700" aria-label="Kode absen">
+    <button class="btn p w" data-ok>Catat kehadiran</button>`, (sh, close) => {
+    const inp = sh.querySelector('#kab'); setTimeout(() => inp.focus(), 350);
+    const go = e => busy(sh.querySelector('[data-ok]'), async () => { const k = inp.value.replace(/\D/g, ''); if (k.length !== 6) throw new Error('Kode harus 6 angka.'); await checkin({ ibadah_id: ibid, kode: k }); setTimeout(close, 300); }, 'Tercatat');
+    sh.querySelector('[data-ok]').addEventListener('click', go);
+    inp.addEventListener('input', () => { inp.value = inp.value.replace(/\D/g, '').slice(0, 6); if (inp.value.length === 6) go(); });
+  });
+}
+// Link dari kamera HP biasa: #/hadir/<ibadah>/<kode>
+V.hadir = () => {
+  const r = route(); const q = { id: r[1], token: r[2] };
+  if (!token) { try { sessionStorage.setItem('bh_hadir', JSON.stringify(q)); } catch (e) {} setTimeout(() => go('#/masuk'), 0); return '<div class="skel"></div>'; }
+  setTimeout(async () => { go('#/beranda'); try { await checkin({ ibadah_id: q.id, qr: q.token }); } catch (e) { toast(e.message); } }, 0);
+  return '<div class="skel"></div>';
+};
+function hadirTertunda() { try { const q = JSON.parse(sessionStorage.getItem('bh_hadir') || 'null'); if (q && token) { sessionStorage.removeItem('bh_hadir'); checkin({ ibadah_id: q.id, qr: q.token }).catch(e => toast(e.message)); } } catch (e) {} }
+
+/* layar QR untuk usher / admin */
+let qrState = { pilih: '', data: null, timer: null, cari: '' };
+P_.hadir = () => {
+  if (!can('absensi')) return noAccess();
+  if (!qrState.timer) qrMuat();
+  const d = qrState.data;
+  if (!d) return `<header style="display:flex;flex-direction:column;gap:6px"><h1>Kehadiran</h1></header><div class="skel" style="height:420px"></div>`;
+  if (!d.ibadah.length) return `<header style="display:flex;flex-direction:column;gap:6px"><h1>Kehadiran</h1><span class="small mut">QR absen</span></header><div class="card empty">Hari ini tidak ada jadwal ibadah. Tambahkan dulu di Kelola ibadah.</div>`;
+  const ib = d.ibadah.filter(x => x.id === d.pilih)[0] || d.ibadah[0];
+  return `<header style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap"><span style="display:flex;flex-direction:column;gap:6px"><h1>Kehadiran</h1><span class="small mut">${esc(ib.jenis || 'Ibadah')}${ib.jam ? ' · ' + esc(jam(ib.jam)) : ''}${ib.tempat ? ' · ' + esc(ib.tempat) : ''}</span></span>
+    ${d.ibadah.length > 1 ? `<div class="chips" style="margin:0">${d.ibadah.map(x => `<button class="chip" data-qrib="${esc(x.id)}" aria-pressed="${x.id === d.pilih}">${esc(x.jenis || 'Ibadah')} ${esc(jam(x.jam))}</button>`).join('')}</div>` : ''}</header>
+    <div class="wide"><div>
+    <section class="card pad qrbox" id="qrbox" style="display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">
+      ${d.qr ? `<span class="pill ${d.aktif ? 'ok' : 'mute'}">${d.aktif ? 'Absen sedang dibuka' : 'Absen dibuka pukul ' + esc(d.buka)}</span>
+        <div id="qrimg" class="qrimg" aria-label="QR absen"></div>
+        <span class="small mut">Atau ketik kode</span><b class="qrkode" data-raw>${esc(d.qr.kode.slice(0, 3))} ${esc(d.qr.kode.slice(3))}</b>
+        <span class="xs mut">Berlaku pukul ${esc(d.buka)} sampai ${esc(d.tutup)}. Boleh dicetak atau ditayangkan.</span>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="btn s sm" data-act="qrfull">${ic('expand')}Layar penuh</button><button class="btn s sm" data-act="qrcetak">${ic('download')}Cetak</button></div>` : ''}
+    </section></div><div>
+    <section class="sec"><div class="sech"><h2>Sudah hadir</h2><b class="gold" style="font-size:22px">${d.jumlah}</b></div>
+      <div class="card pad" style="display:flex;flex-direction:column;gap:10px"><label class="f" style="margin:0"><span>Catat manual (tanpa HP)</span><input class="in" id="hq" placeholder="Ketik nama jemaat" value="${esc(qrState.cari)}" autocomplete="off"></label><div id="hres"></div></div>
+      ${d.hadir.length ? `<div class="card list">${d.hadir.map(h => `<div class="row"><span class="av" style="width:36px;height:36px;font-size:13px">${esc(initials(h.lengkap || h.nama))}</span><span class="grow"><span class="t" data-raw>${esc(h.lengkap || h.nama)}</span><span class="s">${esc(h.jam)} · ${h.cara === 'manual' ? 'dicatat usher' : h.cara === 'kode' ? 'kode' : 'scan QR'}</span></span></div>`).join('')}</div>` : '<div class="card empty">Belum ada yang absen.</div>'}
+    </section></div></div>`;
+};
+async function qrMuat(pilih) {
+  clearTimeout(qrState.timer); qrState.timer = 1;
+  if (route()[0] !== 'p' || route()[1] !== 'hadir') { qrState.timer = null; return; }
+  try {
+    const j = await api('qr_layar', { ibadah_id: pilih || qrState.pilih || '' });
+    qrState.data = j; qrState.pilih = j.pilih;
+    const fs = document.fullscreenElement;
+    if (route()[1] === 'hadir' && !fs && !document.querySelector('.sheet') && !(document.activeElement && document.activeElement.id === 'hq')) render();
+    else { const n = document.querySelector('.sech .gold'); if (n) n.textContent = j.jumlah; }
+    qrGambar();
+    qrState.timer = setTimeout(() => qrMuat(), 15000);   // jumlah yang hadir diperbarui tiap 15 detik
+  } catch (e) { toast(e.message); qrState.timer = setTimeout(() => qrMuat(), 15000); }
+}
+function qrCetak() {
+  const d = qrState.data, ib = d && d.ibadah.filter(x => x.id === d.pilih)[0], svg = $('#qrimg') && $('#qrimg').innerHTML; if (!svg) return;
+  const w = window.open('', '_blank'); if (!w) { toast('Izinkan jendela baru untuk mencetak.'); return; }
+  w.document.write(`<!doctype html><meta charset="utf-8"><title>QR absen</title><style>body{font-family:system-ui,sans-serif;text-align:center;padding:40px;color:#0b1533}svg{width:440px;height:440px}h1{font-family:Georgia,serif;font-weight:600;margin:0 0 6px}p{margin:4px 0;font-size:18px}.k{font-size:44px;font-weight:700;letter-spacing:.12em;margin-top:14px}</style>
+    <img src="${location.origin + location.pathname.replace(/[^/]*$/, '')}logo-gpia.png" style="height:80px" alt=""><h1>Absen ibadah</h1><p>${esc(ib ? (ib.jenis || 'Ibadah') + ' · ' + dLong(ib.tanggal) + (ib.jam ? ' · ' + jam(ib.jam) : '') : '')}</p><div>${svg}</div>
+    <p>Buka aplikasi Blessings Hub, tekan <b>Scan QR absen</b>. Atau ketik kode:</p><div class="k">${esc(d.qr.kode.slice(0, 3))} ${esc(d.qr.kode.slice(3))}</div><script>onload=()=>setTimeout(()=>print(),300)<\/script>`);
+  w.document.close();
+}
+async function qrGambar() {
+  const box = document.getElementById('qrimg'), d = qrState.data; if (!box || !d || !d.qr) return;
+  try { await loadLib('lib/qrcode.js', 'qrcode'); } catch (e) { box.textContent = e.message; return; }
+  const q = qrcode(0, 'M'); q.addData(qrIsi(d.pilih, d.qr.token)); q.make();
+  box.innerHTML = q.createSvgTag({ cellSize: 8, margin: 2, scalable: true });
+}
 function ibadahSheet(id) {
   const x = (D.ibadah || []).filter(i => i.id === id)[0] || { jenis: 'Ibadah raya', jam: '10:00' };
   const f = (n, l, v, t, h) => `<label class="f"><span>${l}</span><input class="in" name="${n}" type="${t || 'text'}" value="${esc(v || '')}">${h ? `<span class="hint">${h}</span>` : ''}</label>`;
@@ -931,11 +1731,14 @@ function wartaSheet(id) {
     <label class="f"><span>Judul</span><input class="in" name="judul" data-req="Judul warta belum diisi." maxlength="120" value="${esc(w.judul || '')}"></label>
     <label class="f"><span>Isi</span><textarea class="in" name="isi" maxlength="2000" style="min-height:140px">${esc(w.isi || '')}</textarea></label>
     <label class="f"><span>Tayang</span><input class="in" name="tayang" type="datetime-local" value="${esc((w.tayang || '').slice(0, 16))}"><span class="hint">Kosongkan untuk langsung tayang</span></label>
+    ${id ? '' : `<div class="card" style="padding:4px 16px"><button type="button" class="sw" role="switch" aria-checked="true" data-sw="kirim"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><b style="font-size:15px">Kirim notifikasi ke HP jemaat</b><span class="xs mut">Terkirim saat warta tayang</span></span><span class="k"></span></button></div>`}
     <button class="btn p w" data-save>${id ? 'Simpan' : 'Terbitkan'}</button>${id ? holdBtn('Tahan untuk hapus warta', 'data-del style="width:100%"', 'Hapus warta "' + (w.judul || '') + '"?') : ''}`, (sh, close) => {
+    sh.querySelectorAll('[data-sw]').forEach(b => b.addEventListener('click', () => b.setAttribute('aria-checked', b.getAttribute('aria-checked') !== 'true')));
     const v = n => sh.querySelector(`[name=${n}]`).value;
     sh.querySelector('[data-save]').addEventListener('click', e => busy(e.currentTarget, async () => {
       checkReq(sh);
-      const j = await api('warta_simpan', { data: { id, jenis: v('jenis'), judul: v('judul'), isi: v('isi'), tayang: v('tayang') } });
+      const ks = sh.querySelector('[data-sw=kirim]');
+      const j = await api('warta_simpan', { kirim: ks ? ks.getAttribute('aria-checked') === 'true' : false, data: { id, jenis: v('jenis'), judul: v('judul'), isi: v('isi'), tayang: v('tayang') } });
       setData(j); setTimeout(() => { close(); render(); }, 700);
     }, id ? 'Tersimpan' : 'Terbit'));
     const del = sh.querySelector('[data-del]');
@@ -976,9 +1779,13 @@ P_.akses = () => {
 const noAccess = () => `<div class="card empty">Akun ini tidak punya akses ke menu tersebut.</div>`;
 
 /* ---------- render ---------- */
+// Kedalaman halaman: menu utama 0, halaman di dalamnya 1 (masuk dari kanan, kembali ke kiri)
+const DEPTH = { akun: 1, pengaturan: 1, profil: 1, acara: 1 };
+const depthOf = r => r[0] === 'tentang' && token ? 1 : (DEPTH[r[0]] || 0);
+let lastRoute = null;
 function render() {
   const r = route();
-  if (!token && !guest && r[0] !== 'masuk') { go('#/masuk'); return; }
+  if (r[0] === 'masuk' && !window.google) loadGsi();
   if (r[0] === 'masuk' && token) { go('#/beranda'); return; }
   if (r[0] === 'p' && D && !anyStaff()) { go('#/beranda'); return; }
   chrome(r);
@@ -987,11 +1794,28 @@ function render() {
   else if (r[0] === 'p') html = D ? (P_[r[1]] || P_.ringkasan)() : '<div class="skel"></div>';
   else html = (V[r[0]] || V.beranda)();
   app.innerHTML = html;
+  const key = r.join('/');
+  if (lastRoute !== null && lastRoute.key !== key && !reduce.matches) {
+    const d = depthOf(r) - lastRoute.depth, a = asal();
+    app.classList.remove('in-f', 'in-r', 'in-l'); void app.offsetWidth;
+    const dariKartu = a && (d > 0 || a.el.closest('.rcard')) && a.el.closest('.rcard,.card,.hero,.ltile,.row') && !a.el.closest('#bnav,#topnav,#side,#chead');
+    if (!(dariKartu && bukaDariKartu(a))) app.classList.add(d > 0 ? 'in-r' : d < 0 ? 'in-l' : 'in-f');
+  }
+  lastRoute = { key, depth: depthOf(r) };
+  app.querySelectorAll('img[data-fid]').forEach(im => { im.classList.add('fi'); if (im.complete && im.naturalWidth) im.classList.add('ok'); });
   app.querySelectorAll('[data-fdel]').forEach(b => holdable(b, async () => { try { setData(await api('foto_gereja', { slot: b.dataset.fdel, hapus: b.dataset.fid2 })); render(); toast('Foto dihapus', true); } catch (err) { toast(err.message); } }));
   trDom(app); trDom($('#bnav')); trDom($('#topnav')); trDom($('#side'));
+  slideInd($('#bnav'), 'ind', 'b'); slideInd($('#topnav nav'), 'uline', 't'); segSync();
+  kepalaRingkas(); aturGulir();
+  if (D || r[0] === 'masuk' || loadError) setTimeout(tutupSplash, $('#splash') && !$('#splash').dataset.t ? Math.max(0, 900 - performance.now()) : 0);
+  ultahCek();
   if (r[0] === 'masuk' && window.google) initGoogle();
 }
-window.addEventListener('hashchange', () => { render(); scrollTo(0, 0); });
+app.addEventListener('animationend', e => { if (e.target === app) app.classList.remove('in-f', 'in-r', 'in-l'); });
+window.addEventListener('resize', () => { lastInd = { b: null, t: null }; slideInd($('#bnav'), 'ind', 'b'); slideInd($('#topnav nav'), 'uline', 't'); segSync(); });
+let scr = false;
+window.addEventListener('scroll', () => { const v = scrollY > 8; if (v !== scr) { scr = v; document.body.classList.toggle('scrolled', v); } }, { passive: true });
+window.addEventListener('hashchange', () => { navSembunyi = false; const bn = $('#bnav'); bn && bn.classList.remove('hid'); if (!(route()[0] === 'p' && route()[1] === 'hadir')) { clearTimeout(qrState.timer); qrState.timer = null; } render(); scrollTo(0, 0); });
 
 /* ---------- aksi (satu pendengar untuk semua) ---------- */
 document.addEventListener('click', async e => {
@@ -1003,10 +1827,39 @@ document.addEventListener('click', async e => {
   if (ga) { lightbox(galeri(D.info || {}).map((v, n) => ({ v, alt: 'Galeri ' + (n + 1) })), +ga.dataset.gal); return; }
   const ge = e.target.closest('[data-galedit]');
   if (ge) { const id = galeri(D.info || {})[+ge.dataset.galedit]; sheet(`<h2>Foto galeri</h2><img ${fotoAttr(id, 900)} alt="" style="width:100%;border-radius:16px;max-height:50vh;object-fit:contain;background:rgba(var(--o),0.05)">${holdBtn('Tahan untuk hapus foto', 'data-del style="width:100%"', 'Hapus foto ini dari galeri?')}`, (sh, close) => holdable(sh.querySelector('[data-del]'), async () => { try { setData(await api('foto_gereja', { slot: 'galeri', hapus: id })); close(); render(); toast('Foto dihapus', true); } catch (err) { toast(err.message); } })); return; }
+  const ed = e.target.closest('[data-edaftar]');
+  if (ed) { daftarAcara(ed.dataset.edaftar, !!ed.dataset.batal); return; }
+  const ep = e.target.closest('[data-epost]');
+  if (ep) { const x = (D.acara || []).filter(y => y.id === ep.dataset.epost)[0]; if (x) lightbox([{ v: x.poster, alt: 'Poster ' + x.judul }], 0); return; }
+  const at = e.target.closest('[data-actab]');
+  if (at) { acTab = at.dataset.actab; render(); return; }
+  const acx = e.target.closest('[data-ac]');
+  if (acx) { acaraSheet(acx.dataset.ac); return; }
+  const khx = e.target.closest('[data-kh]');
+  if (khx) { khotbahSheet(khx.dataset.kh); return; }
+  const ly = e.target.closest('[data-lay]');
+  if (ly) { laySheet(ly.dataset.lay); return; }
+  const lf = e.target.closest('[data-lf]');
+  if (lf) { layFilter = lf.dataset.lf; render(); return; }
+  const lr = e.target.closest('[data-lr]');
+  if (lr) { layDetail(lr.dataset.lr); return; }
+  const hm = e.target.closest('[data-hm]');
+  if (hm) { busy(hm, async () => { await api('hadir_manual', { ibadah_id: qrState.pilih, akun_id: hm.dataset.hm, hadir: !!hm.dataset.on }); qrState.cari = ''; const i = $('#hq'); if (i) i.value = ''; $('#hres').innerHTML = ''; qrMuat(); }, hm.dataset.on ? 'Tercatat' : 'Dibatalkan'); return; }
+  const qi = e.target.closest('[data-qrib]');
+  if (qi) { qrState.pilih = qi.dataset.qrib; qrState.data = null; render(); qrMuat(qi.dataset.qrib); return; }
+  const lt = e.target.closest('[data-later]');
+  if (lt) { store.set(lt.dataset.later, String(Date.now())); const c = lt.closest('[data-remind]'); c.style.transition = 'opacity .2s'; c.style.opacity = '0'; setTimeout(render, 200); return; }
+  const ns = e.target.closest('[data-nsw]');
+  if (ns) {
+    const on = ns.getAttribute('aria-checked') !== 'true'; ns.setAttribute('aria-checked', on);
+    const pil = [...document.querySelectorAll('[data-nsw]')].filter(x => x.getAttribute('aria-checked') === 'true').map(x => x.dataset.nsw);
+    try { setData(await api('notif_pilihan', { pilihan: pil })); } catch (err) { ns.setAttribute('aria-checked', !on); toast(err.message); }
+    return;
+  }
   const cp = e.target.closest('[data-copy]');
   if (cp) { try { await navigator.clipboard.writeText(cp.dataset.copy); toast('Nomor disalin', true); } catch (err) { toast(cp.dataset.copy); } return; }
   const ts = e.target.closest('[data-theme-set],[data-lang-set]');
-  if (ts) { if (ts.dataset.themeSet) { store.set('bh_theme', ts.dataset.themeSet); applyTheme(); ts.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === ts)); } else { const keep = fotoBaru; setLang(ts.dataset.langSet); } return; }
+  if (ts) { if (ts.dataset.themeSet) { store.set('bh_theme', ts.dataset.themeSet); applyTheme(); ts.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === ts)); segSync(ts.parentElement.parentElement); } else { const keep = fotoBaru; setLang(ts.dataset.langSet); } return; }
   const t = e.target.closest('[data-act],[data-rsvp],[data-wf],[data-amin],[data-ib],[data-wt],[data-done],[data-akses],[data-go],[data-sw]');
   if (!t || t.closest('.sheet') && !t.matches('[data-akses]')) return;
   if (t.dataset.go) { go(t.dataset.go); return; }
@@ -1016,13 +1869,13 @@ document.addEventListener('click', async e => {
     const id = t.dataset.rsvp, st = t.dataset.st;
     const ib = (D.ibadah || []).filter(x => x.id === id)[0]; const prev = ib.status;
     ib.status = st; render();                          // langsung berubah, lalu disimpan
-    try { setData(await api('konfirmasi', { ibadah_id: id, status: st })); render(); } catch (err) { ib.status = prev; render(); toast(err.message); }
+    try { const snap = JSON.stringify(D.ibadah); setData(await api('konfirmasi', { ibadah_id: id, status: st })); if (JSON.stringify(D.ibadah) !== snap) render(); } catch (err) { ib.status = prev; render(); toast(err.message); }
     return;
   }
   if (t.dataset.amin) {
     const d = (D.doa || []).filter(x => x.id === t.dataset.amin)[0];
-    if (d) { d.sudahAmin = !d.sudahAmin; d.amin += d.sudahAmin ? 1 : -1; render(); }
-    try { setData(await api('doa_amin', { doa_id: t.dataset.amin })); render(); } catch (err) { toast(err.message); refresh(true); }
+    if (d) { d.sudahAmin = !d.sudahAmin; d.amin += d.sudahAmin ? 1 : -1; justAmin = d.sudahAmin ? d.id : null; render(); justAmin = null; }
+    try { const snap = JSON.stringify(D.doa); setData(await api('doa_amin', { doa_id: t.dataset.amin })); if (JSON.stringify(D.doa) !== snap) render(); } catch (err) { toast(err.message); refresh(true); }
     return;
   }
   if ('ib' in t.dataset) { ibadahSheet(t.dataset.ib); return; }
@@ -1041,9 +1894,18 @@ document.addEventListener('click', async e => {
   else if (act === 'tamu') { e.preventDefault(); guest = true; store.set('bh_guest', '1'); go('#/beranda'); refresh(); }
   else if (act === 'doa') doaSheet(false);
   else if (act === 'doaresmi') doaSheet(true);
-  else if (act === 'keluar') { try { await api('keluar'); } catch (err) {} logoutLocal(); guest = false; store.set('bh_guest', null); go('#/masuk'); }
+  else if (act === 'keluar') { try { await api('keluar'); } catch (err) {} logoutLocal(); guest = true; go('#/beranda'); refresh(); }
   else if (act === 'share') { const data = { title: 'Blessings Hub', text: 'Aplikasi jemaat GPIA Blessings Yogyakarta: warta, jadwal ibadah, dan pokok doa.', url: location.origin + location.pathname }; if (navigator.share) navigator.share(data).catch(() => {}); else { navigator.clipboard && navigator.clipboard.writeText(data.url); toast('Link aplikasi disalin', true); } }
-  else if (act === 'install' && deferredInstall) { deferredInstall.prompt(); deferredInstall = null; }
+  else if (act === 'install') installSheet();
+  else if (act === 'acbaru') acaraSheet('');
+  else if (act === 'khbaru') khotbahSheet('');
+  else if (act === 'scan') scanQr(t.dataset.ibid);
+  else if (act === 'kodeabsen') kodeAbsen(t.dataset.ibid);
+  else if (act === 'qrcetak') qrCetak();
+  else if (act === 'qrfull') { const b = $('#qrbox'); if (b.requestFullscreen) b.requestFullscreen().catch(() => {}); else b.classList.toggle('full'); }
+  else if (act === 'pushon') { busy(t, async () => { await enablePush(); toast('Notifikasi menyala', true); store.set('bh_notif_later', null); setTimeout(render, 900); }, 'Menyala'); }
+  else if (act === 'pushoff') { await disablePush(); render(); toast('Notifikasi dimatikan di HP ini'); }
+  else if (act === 'pushtes') { busy(t, async () => { await api('push_tes'); }, 'Terkirim'); }
   else if (act === 'simpanprofil') {
     const fm = $('#pf'); const v = n => { const el = fm.querySelector(`[name=${n}]`); return el ? el.value : undefined; };
     const sw = n => fm.querySelector(`[data-sw=${n}]`).getAttribute('aria-checked') === 'true';
@@ -1089,6 +1951,12 @@ document.addEventListener('change', async e => {
     try { fotoBaru = await resizeFoto(e.target.files[0]); const v = $('#fotoView'); v.innerHTML = `<img class="pop" src="${fotoBaru}" alt="Foto profil">`; toast('Foto siap. Tekan Simpan perubahan.'); } catch (err) { toast(err.message); }
   }
 });
+let hqT;
+document.addEventListener('input', e => {
+  if (e.target.id !== 'hq') return; qrState.cari = e.target.value; clearTimeout(hqT);
+  hqT = setTimeout(async () => { const box = $('#hres'); if (!box) return; if (qrState.cari.trim().length < 2) { box.innerHTML = ''; return; }
+    try { const j = await api('hadir_cari', { ibadah_id: qrState.pilih, q: qrState.cari }); box.innerHTML = j.hasil.length ? `<div class="list" style="padding:0">${j.hasil.map(h => `<div class="row"><span class="grow"><span class="t" data-raw>${esc(h.nama)}</span>${h.panggilan ? `<span class="s" data-raw>${esc(h.panggilan)}</span>` : ''}</span><button class="btn ${h.hadir ? 's' : 'p'} sm" data-hm="${esc(h.id)}" data-on="${h.hadir ? '' : '1'}">${h.hadir ? 'Batalkan' : 'Hadir'}</button></div>`).join('')}</div>` : `<span class="small mut">${trStr('Tidak ada jemaat dengan nama itu.')}</span>`; trDom(box); } catch (err) { toast(err.message); } }, 350);
+});
 document.addEventListener('input', e => { if (e.target.id === 'jq') { jemaatQ = e.target.value; const pos = e.target.selectionStart; render(); const n = $('#jq'); n.focus(); n.setSelectionRange(pos, pos); } });
 
 // Kolom wajib: diperiksa saat ditinggalkan, pesan hilang begitu diisi
@@ -1104,11 +1972,13 @@ function checkReq(root) { let ok = true; root.querySelectorAll('[data-req]').for
 /* ---------- pasang aplikasi & mulai ---------- */
 let deferredInstall = null;
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; });
+window.addEventListener('appinstalled', () => { deferredInstall = null; render(); });
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && (token || guest)) refresh(true); });
-if (route()[0] === 'masuk' || (!token && !guest)) loadGsi();
+if (route()[0] === 'masuk') loadGsi();
 render();
-if (token || guest) refresh(!!D);
+setTimeout(tutupSplash, 3000);
+if (token || guest) refresh(!!D).then(refreshPush);
 </script>
 </body>
 </html>
