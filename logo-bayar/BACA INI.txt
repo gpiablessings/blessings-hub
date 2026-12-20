@@ -1,0 +1,5 @@
+Taruh logo cara memberi di folder ini (opsional).
+Nama file = nama cara memberi, huruf kecil, tanpa spasi, format PNG.
+Contoh: gopay.png, bca.png, qris.png, mandiri.png, dana.png, ovo.png
+Kalau filenya tidak ada, aplikasi memakai ikon bawaan.
+Pakai logo dari situs atau materi resmi masing-masing (kotak, latar putih/transparan, sekitar 200x200 px).
