@@ -53,6 +53,8 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 /* layout */
 #app{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 28px) 18px calc(env(safe-area-inset-bottom) + 120px);display:flex;flex-direction:column;gap:28px}
 .topnav,.side{display:none}
+.inslap{display:none}
+@media (min-width:1024px){.inslap{position:fixed;z-index:39;bottom:22px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 48px);display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:20px;background:var(--surface2);border:1px solid var(--gold);box-shadow:var(--shadow);color:var(--ink);font-size:14px}.inslap .icb{width:32px;height:32px;flex:none}.inslap .t{flex:0 1 auto}}
 .upd{position:fixed;z-index:60;left:14px;right:14px;top:calc(env(safe-area-inset-top) + 10px);max-width:524px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:var(--surface2);border:1px solid var(--gold);box-shadow:var(--shadow);color:var(--ink);font-size:14px}.upd span{flex:1}
 .wbaca{cursor:pointer}.wbaca:active{background:rgba(var(--o),0.045)}
 .bnav{position:fixed;z-index:20;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom) + 16px);max-width:524px;margin:0 auto;height:68px;border-radius:34px;padding:6px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--surface);border:1px solid rgba(var(--o),0.2);box-shadow:0 18px 36px -12px #000c,inset 0 1px 0 rgba(var(--o),0.078)}
@@ -542,7 +544,7 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.05;lett
 <script>
 'use strict';
 const CFG = self.BH_CONFIG || {};
-const VERSION = '0.11.3';
+const VERSION = '0.11.4';
 const $ = s => document.querySelector(s);
 const app = $('#app');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -2721,8 +2723,16 @@ function checkReq(root) { let ok = true; root.querySelectorAll('[data-req]').for
 
 /* ---------- pasang aplikasi & mulai ---------- */
 let deferredInstall = null;
-window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; });
-window.addEventListener('appinstalled', () => { deferredInstall = null; render(); });
+// Laptop: spanduk tipis di atas halaman. Hanya muncul kalau Chrome/Edge memang bisa memasang, belum terpasang, dan belum ditunda.
+function bannerPasangLaptop() {
+  if (isMobile || standalone() || !deferredInstall || nanti('bh_ins_later') || document.getElementById('inslap')) return;
+  const d = document.createElement('div'); d.id = 'inslap'; d.className = 'inslap'; d.setAttribute('role', 'region'); d.setAttribute('aria-label', 'Pasang aplikasi');
+  d.innerHTML = `<span class="icb gold">${ic('download')}</span><span class="t">Pasang Blessings Hub di laptop ini supaya terbuka cepat seperti aplikasi biasa.</span><button class="btn p sm" type="button" data-ip="1">Pasang</button><button class="btn s sm" type="button" data-ip="0">Nanti saja</button>`;
+  d.addEventListener('click', e => { const b = e.target.closest('[data-ip]'); if (!b) return; d.remove(); if (b.dataset.ip === '1') installSheet(); else store.set('bh_ins_later', String(Date.now())); });
+  document.body.appendChild(d);
+}
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; setTimeout(bannerPasangLaptop, 1500); });
+window.addEventListener('appinstalled', () => { deferredInstall = null; const b = document.getElementById('inslap'); if (b) b.remove(); render(); });
 document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[data-wbaca]')) { e.preventDefault(); wartaBaca(e.target.dataset.wbaca); } });
 // Pembaruan aplikasi: saat versi baru siap, tampilkan tombol Perbarui (tidak memuat ulang sendiri supaya isian tidak hilang)
 let updTampil = false, updReg = null;
