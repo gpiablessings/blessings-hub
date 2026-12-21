@@ -79,6 +79,8 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .topnav nav a:hover{color:var(--ink)}
 .topnav nav a[aria-current]{color:var(--gold);box-shadow:inset 0 -2px 0 var(--gold)}
 .side{width:256px;flex:none;height:calc(100vh - 24px);position:sticky;top:12px;margin:12px 0 12px 12px;padding:24px 14px 16px;flex-direction:column;gap:4px;border-radius:24px;border:1px solid rgba(var(--o),0.08);background:rgba(var(--o),0.035)}
+.snav{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:4px;}
+.sacc{flex:none;margin-top:8px;border-top:1px solid rgba(var(--o),.08);border-radius:0 0 14px 14px;padding-top:6px}
 .side a.m{display:flex;align-items:center;gap:12px;min-height:42px;padding:0 14px;border-radius:14px;font-size:14px;font-weight:600;color:var(--nav)}
 .side a.m[aria-current]{background:linear-gradient(160deg,rgba(var(--g),0.149),rgba(var(--g),0.039));box-shadow:inset 0 0 0 1px rgba(var(--g),0.251);color:var(--gold)}
 .brand{display:flex;align-items:center;gap:11px}
@@ -196,8 +198,8 @@ h2{margin:0;font-weight:700;font-size:19px;line-height:1.2;letter-spacing:-.01em
 .hold span{position:relative}
 
 /* forms */
-label.f{display:flex;flex-direction:column;gap:6px}
-label.f>span{font-size:13px;font-weight:600;color:var(--soft)}
+label.f,div.f{display:flex;flex-direction:column;gap:6px}
+label.f>span,div.f>span:first-child{font-size:13px;font-weight:600;color:var(--soft)}
 .in{width:100%;min-height:50px;border-radius:14px;background:rgba(var(--f),0.6);border:1px solid rgba(var(--o),0.141);padding:12px 14px;font-size:16px;color:var(--ink);transition:border-color .2s var(--ease)}
 .in:focus{outline:none;border-color:rgba(var(--g),0.533)}
 .in[readonly]{background:transparent;color:var(--mut);border-style:dashed}
@@ -262,7 +264,10 @@ textarea.in{min-height:96px;resize:vertical;line-height:1.45}
   #cetak h1{font-size:17pt;margin:0 0 4pt}#cetak h2{font-size:13pt;margin:16pt 0 6pt}#cetak table{width:100%;border-collapse:collapse}
   #cetak td,#cetak th{padding:4pt 6pt;border-bottom:1px solid #ccc;text-align:left}#cetak th{background:#eee}#cetak .n{text-align:right;white-space:nowrap}
   #cetak tr.t td{font-weight:700;border-top:1.5px solid #000}#cetak .ttd{display:flex;justify-content:space-between;margin-top:36pt;text-align:center}
-  html,body{background:#fff!important}}
+  html,body{background:#fff!important;background-image:none!important;height:auto!important;min-height:0!important;overflow:visible!important;margin:0!important;padding:0!important}
+  #cetak{font-variant-numeric:lining-nums tabular-nums;padding:0}#cetak *{background:transparent!important;color:#000!important;text-shadow:none!important;box-shadow:none!important;font-variant-numeric:lining-nums tabular-nums}#cetak th{background:#eee!important}
+  #cetak h1,#cetak h2,#cetak table,#cetak .ttd{break-inside:avoid}#cetak p{margin:0 0 10pt}}
+@page{size:A4;margin:16mm}
 .lagu .no{flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--mut);background:rgba(var(--o),.07)}
 .nada{flex:none;min-width:44px;padding:6px 10px;border-radius:10px;text-align:center;font-weight:800;font-size:15px;color:var(--gold);background:rgba(var(--g),.14);font-variant-numeric:tabular-nums}
 .ibtn{flex:none;width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--ink);background:rgba(var(--o),.07);border:0;transition:background .15s var(--ease),transform .15s var(--ease)}
@@ -525,6 +530,10 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.05;lett
 #chead.top .cbar:has(.cb) .ct b{font-size:20px}
 /* layar sempit + sakelar pelayanan: nama disembunyikan, cukup foto */
 @media (max-width:430px){#chead .cbar:has(.mtog) .me .nm{max-width:0;opacity:0;padding-right:0}#chead .cbar:has(.mtog) .me{padding:2px}}
+.bkw~.tbar{display:none!important}
+/* tanpa scroll bar di mana pun; tetap bisa digulir */
+html,*{scrollbar-width:none;-ms-overflow-style:none}
+*::-webkit-scrollbar,html::-webkit-scrollbar{display:none;width:0;height:0}
 @media (max-width:1023px){#app{padding-top:calc(env(safe-area-inset-top,0px) + 92px)}body.bare #app{padding-top:calc(env(safe-area-inset-top,0px) + 28px)}header.mobonly:has(.brand),.tbar{display:none!important}}
 @media (min-width:1024px){#chead{display:none}}
 /* ---------- menu bawah: sembunyi/muncul seperti kaca cair ---------- */
@@ -550,7 +559,7 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.05;lett
 <script>
 'use strict';
 const CFG = self.BH_CONFIG || {};
-const VERSION = '0.15.0';
+const VERSION = '0.17.0';
 const $ = s => document.querySelector(s);
 const app = $('#app');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -765,6 +774,7 @@ const P = {
   share: '<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/>',
   door: '<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 16l-4-4 4-4M6 12h10"/>', swap: '<path d="M7 7h12l-3-3M17 17H5l3 3"/>',
   edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>', people: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.6 3-5.4 6-5.4s5.4 1.8 6 5.4"/><path d="M16 5a3 3 0 0 1 0 6M18 14.8c1.6.6 2.6 2.2 3 5.2"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/>', shield: '<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
   key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>', plus: '<path d="M12 5v14M5 12h14"/>', expand: '<path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/>', download: '<path d="M12 4v11M7 10l5 5 5-5"/><path d="M4 18v1a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1"/>',
   wa: '<path d="M5 19l1.2-3.5A7.5 7.5 0 1 1 9 18.3z"/><path d="M9.5 9.5c.3 2 1.8 3.6 4 4.2l1-1.2 1.6.8"/>', search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
   lock: '<rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>'
@@ -990,8 +1000,8 @@ function chrome(r) {
     bn.innerHTML = mob.map(m => `<a href="${'#/p/' + m[0]}"${r[1] === m[0] ? ' aria-current="page"' : ''}>${ic(m[1])}${m[4]}</a>`).join('');
     sd.innerHTML = `<div class="brand" style="padding:0 10px 22px"><img src="logo-gpia.png" alt=""><span><b>GPIA Blessings</b><small>Mode pelayanan</small></span></div>
       <div class="seg" style="margin:0 4px 14px"><button aria-pressed="false" data-go="#/beranda">Jemaat</button><button aria-pressed="true">Pelayanan</button></div>
-      ${items.map(m => `<a class="m" href="#/p/${m[0]}"${r[1] === m[0] ? ' aria-current="page"' : ''}>${ic(m[1])}${m[2]}</a>`).join('')}
-      <a class="m" href="#/pengaturan" style="margin-top:auto">${avatar(36)}<span style="display:flex;flex-direction:column;line-height:1.25"><span>${esc(me() ? me().nama : '')}</span><span class="xs mut">Pengaturan akun</span></span></a>`;
+      <nav class="snav" aria-label="Menu pelayanan">${items.map(m => `<a class="m" href="#/p/${m[0]}"${r[1] === m[0] ? ' aria-current="page"' : ''}>${ic(m[1])}${m[2]}</a>`).join('')}</nav>
+      <a class="m sacc" href="#/pengaturan">${avatar(36)}<span style="display:flex;flex-direction:column;line-height:1.25"><span>${esc(me() ? me().nama : '')}</span><span class="xs mut">Pengaturan akun</span></span></a>`;
     tn.innerHTML = '';
   } else {
     const nav = token ? NAV_J : NAV_G;
@@ -1067,9 +1077,12 @@ function ibadahHero(ib, full) {
       ${ic('pin')}<span style="display:flex;align-items:center;justify-content:space-between;gap:8px">${ib.tempat ? `<span data-raw>${esc(ib.tempat)}</span>` : '<span class="mut">Tempat diumumkan menyusul</span>'}${maps ? `<a href="${esc(maps)}" target="_blank" rel="noopener" class="btn s sm" style="flex:none;min-height:44px;color:var(--gold);border-color:rgba(var(--g),0.333)">Arah</a>` : ''}</span>
       ${ib.pengkhotbah ? `${ic('person')}<span>Firman: ${esc(ib.pengkhotbah)}</span>` : ''}</div>
     ${ib.catatan && full ? `<p class="small" style="margin:0;color:var(--soft);line-height:1.5">${esc(ib.catatan)}</p>` : ''}
+    ${gabungBtn(ib.link)}
     ${rsvpHtml(ib)}
   </section>`;
 }
+const gabungBtn = (link, teks) => token && safeUrl(link) ? `<a class="btn p w" href="${esc(safeUrl(link))}" target="_blank" rel="noopener">${ic('play')}<span>${teks || 'Gabung ibadah online'}</span></a>` : '';
+const jamS = v => String(v || '').replace(':', '.');
 const JENIS_IC = { 'Pengumuman': 'news', 'Jadwal': 'cal', 'Pendaftaran': 'people', 'Ucapan syukur': 'cake', 'Kabar duka': 'dove', 'Cerita': 'church' };
 function wartaItem(w, open) {
   const fo = w.foto || [];
@@ -1115,6 +1128,9 @@ V.masuk = () => {
     <p style="margin:6px 0 0;max-width:300px;font-size:16px;line-height:1.55;color:var(--soft)">Warta, jadwal ibadah, dan doa bersama jemaat, semuanya di satu tempat.</p></section>
   <section id="loginBox" style="display:flex;flex-direction:column;gap:12px;max-width:400px;width:100%;margin:0 auto">
     <div id="gbtn" style="min-height:52px;display:flex;justify-content:center">${gReady ? '' : '<span class="hint">Masuk dengan Google belum disiapkan admin.</span>'}</div>
+    <div style="display:flex;align-items:center;gap:12px;color:var(--mut);font-size:13px"><span style="flex:1;height:1px;background:rgba(var(--o),.14)"></span>atau<span style="flex:1;height:1px;background:rgba(var(--o),.14)"></span></div>
+    <button class="btn p w" data-act="emailmasuk">${ic('mail')}Masuk dengan email</button>
+    <button class="btn s w" data-act="emaildaftar">${ic('plus')}Daftar dengan email</button>
     <button class="btn s w" data-act="kode">${ic('key')}Pakai kode dari admin</button>
     <a class="btn w ghost" href="#/beranda">Kembali ke Beranda</a>
     <span class="xs dim" style="text-align:center;line-height:1.5">Satu akun untuk satu orang. Data Anda hanya dipakai untuk pelayanan gereja.</span>
@@ -1125,7 +1141,7 @@ function initGoogle() {
   const el = $('#gbtn'); if (!el || !window.google || !google.accounts || !CFG.GOOGLE_CLIENT_ID || /TEMPEL/.test(CFG.GOOGLE_CLIENT_ID)) { if (el && !window.google) loadGsi(); return; }
   google.accounts.id.initialize({ client_id: CFG.GOOGLE_CLIENT_ID, callback: async res => {
     el.innerHTML = `<span class="btn s w">${SPIN}Masuk…</span>`;
-    try { const j = await api('login_google', { credential: res.credential }); await afterLogin(j.token); }
+    try { const j = await api('login_google', { credential: res.credential }); await afterLogin(j.token); if (j.sandiDihapus) setTimeout(() => toast('Email Anda kini terverifikasi lewat Google. Kata sandi lama dihapus. Atur kata sandi baru di Pengaturan akun kalau perlu.'), 800); }
     catch (e) { toast(e.message); render(); }
   } });
   el.innerHTML = '';
@@ -1165,7 +1181,7 @@ V.beranda = () => {
     : `<section style="display:flex;flex-direction:column;gap:6px;margin-bottom:-8px"><h1 style="font-size:36px">Selamat datang</h1><span class="mut" style="font-size:15px;line-height:1.5">Kami senang Anda di sini. Ini jadwal dan kabar terbaru jemaat GPIA Blessings.</span></section>`;
   const right = m ? `<a class="mepill" href="#/pengaturan" aria-label="Pengaturan akun">${avatar(34)}<span class="nm" data-raw>${esc(m.panggilan || String(m.nama || '').split(' ')[0])}</span></a>` : `<a class="mepill guest" href="#/masuk">${ic('person')}<span>Masuk</span></a>`;
   const next = (D.ibadah || []).slice(1, 3);
-  const left = `${pengingatKartu()}${tugasKartu()}${ibadahHero(ib, false)}${renunganKartu()}
+  const left = `${verifKartu()}${pengingatKartu()}${tugasKartu()}${ibadahHero(ib, false)}${renunganKartu()}
     ${bayarList(D.info || {}).length ? `<a class="card pad" href="#/persembahan" style="display:flex;align-items:center;gap:14px"><span class="icb gold">${ic('wallet')}</span><span style="flex:1;display:flex;flex-direction:column;gap:2px"><b style="font-size:16px">Persembahan</b><span class="small mut">Rekening, e-wallet, dan QRIS gereja</span></span>${ic('chev')}</a>` : ''}
     ${!m && fotoSrc((D.info || {}).foto_sampul) ? `<a class="card" href="#/tentang" style="display:flex;flex-direction:column;overflow:hidden"><img ${fotoAttr(D.info.foto_sampul, 900)} alt="" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block"><span style="display:flex;align-items:center;gap:14px;padding:16px"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><b>Kenali GPIA Blessings</b><span class="small mut">Visi, gembala, ibadah rutin, dan kontak</span></span>${ic('chev')}</span></a>` : ''}
     ${!m && !fotoSrc((D.info || {}).foto_sampul) ? `<a class="card pad" href="#/tentang" style="display:flex;align-items:center;gap:14px"><span class="icb gold">${ic('church')}</span><span style="flex:1;display:flex;flex-direction:column;gap:2px"><b>Kenali GPIA Blessings</b><span class="small mut">Visi, gembala, ibadah rutin, dan kontak</span></span>${ic('chev')}</a>` : ''}`;
@@ -1860,9 +1876,71 @@ V.notif = () => {
 };
 
 /* ---------- keamanan akun ---------- */
+function emailSheet(mode) {
+  const daftar = mode === 'daftar';
+  sheet(`<h2>${daftar ? 'Daftar dengan email' : 'Masuk dengan email'}</h2>
+    ${daftar ? '<label class="f"><span>Nama lengkap</span><input class="in" name="nama" autocomplete="name" maxlength="60" data-req="Nama belum diisi."></label>' : ''}
+    <label class="f"><span>Email</span><input class="in" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" data-req="Email belum diisi."></label>
+    <label class="f"><span>Kata sandi</span><input class="in" name="sandi" type="password" autocomplete="${daftar ? 'new-password' : 'current-password'}" data-req="Kata sandi belum diisi."></label>
+    ${daftar ? '<label class="f"><span>Ulangi kata sandi</span><input class="in" name="sandi2" type="password" autocomplete="new-password" data-req="Ulangi kata sandi."><span class="hint">Minimal 8 karakter. Email Anda dibuktikan nanti, saat menautkan akun Google.</span></label>' : ''}
+    <button type="button" class="ghost" data-tampil>Tampilkan kata sandi</button>
+    <button class="btn p w" data-save>${daftar ? 'Daftar' : 'Masuk'}</button>
+    ${daftar ? '<button class="ghost" data-ganti="masuk">Sudah punya akun? Masuk</button>' : '<button class="ghost" data-lupa>Lupa kata sandi?</button><button class="ghost" data-ganti="daftar">Belum punya akun? Daftar</button>'}`, (sh, close) => {
+    const v = n => (sh.querySelector(`[name=${n}]`) || {}).value || '';
+    sh.querySelector('[data-tampil]').addEventListener('click', e => { const sembunyi = sh.querySelector('[name=sandi]').type === 'password'; sh.querySelectorAll('[name=sandi],[name=sandi2]').forEach(i => i.type = sembunyi ? 'text' : 'password'); e.currentTarget.textContent = sembunyi ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'; });
+    sh.querySelector('[data-ganti]').addEventListener('click', e => { const m = e.currentTarget.dataset.ganti; close(); setTimeout(() => emailSheet(m), 250); });
+    const lupa = sh.querySelector('[data-lupa]'); lupa && lupa.addEventListener('click', () => { close(); setTimeout(lupaSheet, 250); });
+    sh.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); sh.querySelector('[data-save]').click(); } });
+    sh.querySelector('[data-save]').addEventListener('click', e => busy(e.currentTarget, async () => {
+      checkReq(sh);
+      const j = daftar ? await api('daftar_sandi', { nama: v('nama'), email: v('email'), sandi: v('sandi'), sandi2: v('sandi2') }) : await api('login_sandi', { email: v('email'), sandi: v('sandi') });
+      close(); await afterLogin(j.token);
+      if (daftar) setTimeout(() => toast('Akun dibuat. Tautkan akun Google untuk memverifikasi email Anda.', true), 900);
+    }));
+  });
+}
+function lupaSheet() {
+  sheet(`<h2>Lupa kata sandi</h2><p class="small" style="margin:0;line-height:1.6;color:var(--soft)">Masuk dengan Google memakai email yang sama dengan akun Anda. Karena email Anda terbukti milik Anda, kata sandi lama dihapus dan Anda bisa mengatur yang baru di Pengaturan akun.</p>
+    <p class="small mut" style="margin:0;line-height:1.6">Kalau tidak punya akun Google untuk email itu, minta kode masuk ke admin gereja lewat WhatsApp.</p>
+    <button class="btn p w" data-close>Mengerti</button>`);
+}
+function tautkanSheet() {
+  sheet(`<h2>Tautkan akun Google</h2><p class="small" style="margin:0;line-height:1.6;color:var(--soft)">Pilih akun Google dengan email <b data-raw>${esc((me() || {}).email || '')}</b>. Ini membuktikan email itu milik Anda.</p>
+    <div id="gtaut" style="min-height:52px;display:flex;justify-content:center"></div><button class="ghost" data-close>Nanti saja</button>`, (sh, close) => {
+    const el = sh.querySelector('#gtaut');
+    const pasang = () => {
+      if (!window.google || !google.accounts) { el.innerHTML = '<span class="hint">Memuat Google…</span>'; if (!gsiLoading) { gsiLoading = true; const sc = document.createElement('script'); sc.src = 'https://accounts.google.com/gsi/client'; sc.async = true; sc.onload = pasang; document.head.append(sc); } else setTimeout(pasang, 600); return; }
+      el.innerHTML = '';
+      google.accounts.id.initialize({ client_id: CFG.GOOGLE_CLIENT_ID, callback: async res => {
+        try { const j = await api('tautkan_google', { credential: res.credential }); setData(j); close(); render(); toast('Email terverifikasi. Terima kasih.', true); }
+        catch (e) { toast(e.message); }
+      } });
+      google.accounts.id.renderButton(el, { theme: document.documentElement.dataset.theme === 'light' ? 'outline' : 'filled_black', size: 'large', shape: 'pill', text: 'continue_with', width: Math.min(340, el.offsetWidth || 300), locale: LANG === 'en' ? 'en' : 'id' });
+    };
+    pasang();
+  });
+}
+function sandiSheet() {
+  const ada = !!(me() || {}).adaSandi;
+  sheet(`<h2>${ada ? 'Ubah kata sandi' : 'Atur kata sandi'}</h2>
+    ${ada ? '<label class="f"><span>Kata sandi lama</span><input class="in" name="lama" type="password" autocomplete="current-password" data-req="Kata sandi lama belum diisi."></label>' : '<p class="hint" style="margin:-8px 0 0">Dengan kata sandi, Anda juga bisa masuk lewat email tanpa Google.</p>'}
+    <label class="f"><span>Kata sandi baru</span><input class="in" name="baru" type="password" autocomplete="new-password" data-req="Kata sandi baru belum diisi."></label>
+    <label class="f"><span>Ulangi kata sandi baru</span><input class="in" name="baru2" type="password" autocomplete="new-password" data-req="Ulangi kata sandi baru."><span class="hint">Minimal 8 karakter.</span></label>
+    <button class="btn p w" data-save>Simpan</button><button class="ghost" data-close>Batal</button>`, (sh, close) => {
+    const v = n => (sh.querySelector(`[name=${n}]`) || {}).value || '';
+    sh.querySelector('[data-save]').addEventListener('click', e => busy(e.currentTarget, async () => {
+      checkReq(sh);
+      const j = await api('sandi_ubah', { lama: v('lama'), baru: v('baru'), baru2: v('baru2') }); setData(j); close(); render(); toast('Kata sandi disimpan', true);
+    }));
+  });
+}
+const verifKartu = () => { const m = me(); return m && m.belumVerif ? `<section class="card pad" style="display:flex;flex-direction:column;gap:10px;border-color:rgba(var(--g),.4)"><b>Email Anda belum terverifikasi</b><span class="small" style="color:var(--soft);line-height:1.55">Tautkan akun Google dengan email yang sama untuk memverifikasinya. Sampai saat itu, menu pelayanan belum bisa dipakai.</span><button class="btn p w" data-act="tautkan">${ic('shield')}Tautkan akun Google</button></section>` : ''; };
 function keamananAkun() {
   const n = Math.max(0, (D && D.sesiLain) || 0);
+  const mm = me() || {};
   return `<section class="sec"><h2>Keamanan akun</h2><div class="card list">
+    <button class="row" data-act="sandiubah"><span class="icb">${ic('key')}</span><span class="grow"><span class="t">${mm.adaSandi ? 'Ubah kata sandi' : 'Atur kata sandi'}</span><span class="s">${mm.adaSandi ? 'Untuk masuk lewat email' : 'Supaya bisa masuk lewat email, tanpa Google'}</span></span>${ic('chev')}</button>
+    ${mm.belumVerif ? `<button class="row" data-act="tautkan"><span class="icb" style="color:var(--gold)">${ic('shield')}</span><span class="grow"><span class="t">Verifikasi email</span><span class="s">Tautkan akun Google dengan email yang sama</span></span>${ic('chev')}</button>` : ''}
     <button class="row" data-act="keluarlain"><span class="icb">${ic('door')}</span><span class="grow"><span class="t">Keluar dari perangkat lain</span><span class="s">${n ? n + ' perangkat lain masih masuk dengan akun ini' : 'Tidak ada perangkat lain yang masuk'}</span></span>${ic('chev')}</button>
     <button class="row" data-act="hapusakun"><span class="icb" style="color:var(--danger)">${ic('x')}</span><span class="grow"><span class="t">Hapus akun saya</span><span class="s">Data diri, foto, dan riwayat Anda dihapus permanen</span></span>${ic('chev')}</button></div></section>`;
 }
@@ -2134,6 +2212,8 @@ V.acara = () => {
         ${x.tempat ? `${ic('pin')}<span style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span data-raw>${esc(x.tempat)}</span>${maps ? `<a href="${esc(maps)}" target="_blank" rel="noopener" class="btn s sm" style="flex:none;min-height:44px">Arah</a>` : ''}</span>` : ''}
         ${x.daftar ? `${ic('people')}<span>${x.terdaftar} orang terdaftar${x.kuota ? ' dari ' + x.kuota + ' tempat' : ''}</span>` : ''}</div>
       ${x.isi ? `<p data-raw style="margin:0;font-size:15px;line-height:1.65;color:var(--soft);white-space:pre-line">${esc(x.isi)}</p>` : ''}
+      ${(x.sesi || []).length ? `<div style="display:flex;flex-direction:column;gap:8px"><span class="eyebrow">Sesi</span>${x.sesi.map((q, n) => `<div style="display:flex;gap:12px;align-items:baseline"><b style="flex:none;min-width:116px;font-variant-numeric:tabular-nums">${esc(jamS(q.mulai))}${q.selesai ? ' – ' + esc(jamS(q.selesai)) : ''}</b><span data-raw>${esc(q.nama || 'Sesi ' + (n + 1))}</span></div>`).join('')}</div>` : ''}
+      ${gabungBtn(x.link)}
       ${!x.daftar ? '' : !token ? `<a class="btn p w" href="#/masuk">Masuk untuk mendaftar</a>`
         : x.saya ? `<div class="pop" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:20px;background:rgba(var(--g),0.12);border:1px solid rgba(var(--g),0.3)"><span style="flex:none;width:32px;height:32px;border-radius:50%;background:var(--goldg);color:var(--onGold);display:flex;align-items:center;justify-content:center">${CHECK}</span><span style="flex:1;display:flex;flex-direction:column"><b>Anda terdaftar</b><span class="xs mut">${x.saya} orang</span></span><button class="ghost" data-edaftar="${esc(x.id)}" data-batal="1">Batalkan</button></div>`
         : penuh ? `<div class="card empty">Kuota sudah penuh.</div>` : `<button class="btn p w" data-edaftar="${esc(x.id)}">${ic('ticket')}Daftar acara ini</button>`}
@@ -2162,7 +2242,9 @@ function acaraSheet(id) {
     ${f('judul', 'Nama acara', x.judul).replace('<input ', '<input data-req="Nama acara belum diisi." ')}
     <div class="grid2">${f('tanggal', 'Tanggal', x.tanggal, 'date').replace('<input ', '<input data-req="Tanggal belum diisi." ')}${f('jam', 'Jam', x.jam, 'time')}</div>
     ${f('tempat', 'Tempat', x.tempat)}${f('maps', 'Link Google Maps', x.maps, 'url', 'Untuk tombol Arah (boleh dikosongkan)')}
+    ${f('link', 'Link acara online (Zoom atau lainnya)', x.link, 'url', 'Boleh dikosongkan. Hanya terlihat oleh jemaat yang sudah masuk. Harus diawali https://')}
     <label class="f"><span>Keterangan</span><textarea class="in" name="isi" maxlength="2000">${esc(x.isi || '')}</textarea></label>
+    <div class="f"><span>Sesi (untuk acara yang terdiri dari beberapa sesi)</span><div id="sesiBox" style="display:flex;flex-direction:column;gap:10px"></div><button type="button" class="btn s sm" id="sesiTambah" style="align-self:flex-start">${ic('plus')}Tambah sesi</button><span class="hint">Contoh: Sesi 1, 21.00 sampai 00.00. Untuk selesai tengah malam isi 00:00.</span></div>
     <div class="f"><span>Poster</span><div style="display:flex;align-items:center;gap:14px"><span id="posterView" style="flex:none;width:64px;height:80px;border-radius:12px;overflow:hidden;border:1.5px dashed rgba(var(--g),0.4);display:flex;align-items:center;justify-content:center;color:var(--mut)">${fotoSrc(x.poster) ? `<img ${fotoAttr(x.poster, 300)} alt="" style="width:100%;height:100%;object-fit:cover">` : ic('cam')}</span><label class="btn s sm" style="cursor:pointer">${ic('cam')}<span>${fotoSrc(x.poster) ? 'Ganti poster' : 'Pilih poster'}</span><input type="file" accept="image/*,.heic,.heif" class="sr" id="posterIn"></label></div></div>
     <div class="card" style="padding:4px 16px"><button type="button" class="sw" role="switch" aria-checked="${!!x.daftar}" data-sw="daftar"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><b style="font-size:15px">Pendaftaran lewat aplikasi</b><span class="xs mut">Jemaat bisa menekan "Daftar"</span></span><span class="k"></span></button>
       ${id ? '' : `<button type="button" class="sw" role="switch" aria-checked="true" data-sw="kirim"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><b style="font-size:15px">Kirim notifikasi ke HP jemaat</b><span class="xs mut">Saat acara disimpan</span></span><span class="k"></span></button>`}</div>
@@ -2172,11 +2254,21 @@ function acaraSheet(id) {
     ${id ? holdBtn('Tahan untuk hapus acara', 'data-del style="width:100%"', 'Hapus acara "' + (x.judul || '') + '"?') : ''}`, (sh, close) => {
     const v = n => sh.querySelector(`[name=${n}]`).value, on = n => { const b = sh.querySelector(`[data-sw=${n}]`); return b ? b.getAttribute('aria-checked') === 'true' : false; };
     sh.querySelectorAll('[data-sw]').forEach(b => b.addEventListener('click', () => b.setAttribute('aria-checked', b.getAttribute('aria-checked') !== 'true')));
+    let sesi = (x.sesi || []).map(q => ({ nama: q.nama, mulai: q.mulai, selesai: q.selesai }));
+    const sesiBox = sh.querySelector('#sesiBox'), sesiTambah = sh.querySelector('#sesiTambah');
+    const sesiGambar = () => {
+      sesiBox.innerHTML = sesi.map((q, n) => `<div class="card pad" style="display:flex;flex-direction:column;gap:8px;padding:12px"><div style="display:flex;gap:8px"><input class="in" data-sn="${n}" placeholder="Nama sesi, misalnya Sesi 1" maxlength="60" value="${esc(q.nama || '')}" style="flex:1;min-width:0"><button type="button" class="btn s sm" data-sx="${n}" aria-label="Hapus sesi ${n + 1}">${ic('x')}</button></div><div class="grid2"><label class="f"><span>Mulai</span><input class="in" type="time" data-sm="${n}" value="${esc(q.mulai || '')}"></label><label class="f"><span>Selesai</span><input class="in" type="time" data-se="${n}" value="${esc(q.selesai || '')}"></label></div></div>`).join('');
+      sesiTambah.style.display = sesi.length >= 6 ? 'none' : '';
+    };
+    const sesiBaca = () => { sesiBox.querySelectorAll('[data-sn]').forEach(e => { sesi[+e.dataset.sn].nama = e.value; }); sesiBox.querySelectorAll('[data-sm]').forEach(e => { sesi[+e.dataset.sm].mulai = e.value; }); sesiBox.querySelectorAll('[data-se]').forEach(e => { sesi[+e.dataset.se].selesai = e.value; }); };
+    sesiTambah.addEventListener('click', () => { sesiBaca(); sesi.push({ nama: 'Sesi ' + (sesi.length + 1), mulai: '', selesai: '' }); sesiGambar(); });
+    sesiBox.addEventListener('click', e => { const b = e.target.closest('[data-sx]'); if (!b) return; sesiBaca(); sesi.splice(+b.dataset.sx, 1); sesiGambar(); });
+    sesiGambar();
     let poster = null;
     sh.querySelector('#posterIn').addEventListener('change', async e => { const fl = e.target.files[0]; if (!fl) return; try { poster = await kecilkan(fl, 1600); sh.querySelector('#posterView').innerHTML = `<img class="pop" src="${poster}" alt="" style="width:100%;height:100%;object-fit:cover">`; } catch (err) { toast(err.message); } });
     sh.querySelector('[data-save]').addEventListener('click', e => busy(e.currentTarget, async () => {
       checkReq(sh);
-      setData(await api('acara_simpan', { kirim: on('kirim'), data: { id, judul: v('judul'), tanggal: v('tanggal'), jam: v('jam'), tempat: v('tempat'), maps: v('maps'), isi: v('isi'), daftar: on('daftar'), kuota: v('kuota'), poster } }));
+      setData(await api('acara_simpan', { kirim: on('kirim'), data: { id, judul: v('judul'), tanggal: v('tanggal'), jam: v('jam'), tempat: v('tempat'), maps: v('maps'), link: v('link'), isi: v('isi'), sesi: (sesiBaca(), sesi.filter(q => q.mulai)), daftar: on('daftar'), kuota: v('kuota'), poster } }));
       setTimeout(() => { close(); render(); }, 700);
     }));
     const ps = sh.querySelector('[data-peserta]');
@@ -2547,6 +2639,7 @@ function ibadahSheet(id) {
     <label class="f"><span>Jenis</span><select class="in" name="jenis">${['Ibadah raya', 'Ibadah doa', 'Ibadah keluarga', 'Youth', 'Sekolah minggu', 'Ibadah khusus'].map(k => `<option value="${k}"${k === x.jenis ? ' selected' : ''}>${k}</option>`).join('')}</select></label>
     <div class="grid2">${f('tanggal', 'Tanggal', x.tanggal, 'date').replace('<input ', '<input data-req="Tanggal ibadah belum diisi." ')}${f('jam', 'Jam', x.jam, 'time')}</div>
     ${f('tempat', 'Tempat', x.tempat, 'text', 'Kosongkan kalau belum ditentukan')}${f('maps', 'Link Google Maps', x.maps, 'url', 'Untuk tombol Arah')}
+    ${f('link', 'Link ibadah online (Zoom atau lainnya)', x.link, 'url', 'Boleh dikosongkan. Hanya terlihat oleh jemaat yang sudah masuk. Harus diawali https://')}
     ${f('tema', 'Tema khotbah', x.tema)}${f('pengkhotbah', 'Pengkhotbah', x.pengkhotbah)}
     <div class="f"><span>Poster</span><div style="display:flex;align-items:center;gap:14px" id="posterBox">
       <span id="posterView" style="flex:none;width:64px;height:114px;border-radius:12px;overflow:hidden;border:1.5px dashed rgba(var(--g),0.4);display:flex;align-items:center;justify-content:center;color:var(--mut)">${fotoSrc(x.banner) ? `<img ${fotoAttr(x.banner, 300)} alt="" style="width:100%;height:100%;object-fit:cover">` : ic('cam')}</span>
@@ -2583,7 +2676,7 @@ function ibadahSheet(id) {
     const pd = sh.querySelector('#posterDel'); pd && pd.addEventListener('click', () => { poster = null; posterHapus = true; sh.querySelector('#posterView').innerHTML = ic('cam'); pd.remove(); toast('Poster akan dihapus saat disimpan'); });
     sh.querySelector('[data-save]').addEventListener('click', e => busy(e.currentTarget, async () => {
       checkReq(sh);
-      const j = await api('ibadah_simpan', { data: { id, jenis: v('jenis'), tanggal: v('tanggal'), jam: v('jam'), tempat: v('tempat'), maps: v('maps'), tema: v('tema'), pengkhotbah: v('pengkhotbah'), catatan: v('catatan'), pengingat: pgNilai(), poster, poster_hapus: posterHapus } });
+      const j = await api('ibadah_simpan', { data: { id, jenis: v('jenis'), tanggal: v('tanggal'), jam: v('jam'), tempat: v('tempat'), maps: v('maps'), link: v('link'), tema: v('tema'), pengkhotbah: v('pengkhotbah'), catatan: v('catatan'), pengingat: pgNilai(), poster, poster_hapus: posterHapus } });
       setData(j); setTimeout(() => { close(); render(); }, 700);
     }));
     const del = sh.querySelector('[data-del]');
@@ -2846,6 +2939,10 @@ document.addEventListener('click', async e => {
   const act = t.dataset.act;
   if (act === 'retry') { loadError = ''; render(); refresh(); }
   else if (act === 'kode') kodeSheet();
+  else if (act === 'emailmasuk') emailSheet('masuk');
+  else if (act === 'emaildaftar') emailSheet('daftar');
+  else if (act === 'tautkan') tautkanSheet();
+  else if (act === 'sandiubah') sandiSheet();
   else if (act === 'tamu') { e.preventDefault(); guest = true; store.set('bh_guest', '1'); go('#/beranda'); refresh(); }
   else if (act === 'doa') doaSheet(false);
   else if (act === 'doaresmi') doaSheet(true);
