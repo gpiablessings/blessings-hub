@@ -142,6 +142,31 @@ h2{margin:0;font-weight:700;font-size:19px;line-height:1.2;letter-spacing:-.01em
 .tl .tlf button{flex:none;width:min(62%,240px);aspect-ratio:4/3;padding:0;border:0;border-radius:14px;overflow:hidden;background:rgba(var(--o),.06);scroll-snap-align:start}
 .tl .tlf.satu button{width:100%;max-width:420px}
 .tl .tlf img{width:100%;height:100%;object-fit:cover;display:block}
+.lipat{padding:0 16px}
+.lipat>summary{cursor:pointer;min-height:56px}
+.lipat>summary h2{margin:0;font-size:17px}
+.lipat-isi{display:flex;flex-direction:column;gap:16px;padding:4px 0 16px}
+.lipat .lipat-isi .card{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:0!important}
+.btn.scanfab{position:fixed;z-index:19;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 96px);min-height:52px;padding:0 24px;white-space:nowrap;transition:bottom .3s var(--ease)}
+.btn.scanfab:active{transform:translateX(-50%) scale(.97)}
+.btn.scanfab[hidden]{display:none}
+body:has(#bnav.hid) .btn.scanfab{bottom:calc(env(safe-area-inset-bottom) + 20px)}
+@media (max-width:1023px){body:has(.scanfab:not([hidden])) .toast{margin-bottom:64px}body:has(.scanfab:not([hidden])) #app{padding-bottom:180px}}
+@media (min-width:1024px){.btn.scanfab{display:none}}
+.vid{position:relative;width:100%;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#000}
+.vid.tegak{--th:calc(100svh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 112px);aspect-ratio:9/16;width:min(100%,calc(var(--th)*9/16));margin:0 auto}
+body.nonton .bnav{display:none}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+@media (min-width:1024px){.wide.khw{grid-template-columns:auto minmax(0,1fr);gap:40px}.khw .vid.tegak{width:calc((100vh - 230px)*9/16);min-width:260px}.wide.khw.datar{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}}
+.chips.sjt{display:none}
+@media (max-width:899px){
+.chips.sjt{display:flex;flex:none}
+.tl{flex-direction:row;align-items:flex-start;gap:12px;margin:0 -18px;padding:0 18px 4px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;scrollbar-width:none}
+.tl::before,.tl>article::before{display:none}
+.tl>article{flex:none;width:86%;scroll-snap-align:start;padding:16px;border-radius:24px;background:rgba(var(--f),.4);border:1px solid rgba(var(--o),.102)}
+.tl .tlf{order:-1;margin-bottom:4px}
+.tl .tlf.satu button{max-width:none}
+}
 .poster{display:flex;align-items:center;gap:14px;width:100%;padding:10px;border-radius:20px;background:rgba(var(--f),0.4);border:1px solid rgba(var(--o),0.102);text-align:left;color:inherit;transition:transform .15s var(--ease)}
 .poster:active{transform:scale(.98)}
 .poster img{flex:none;width:56px;height:100px;object-fit:cover;border-radius:12px;background:rgba(var(--o),0.06)}
@@ -604,6 +629,24 @@ html,*{scrollbar-width:none;-ms-overflow-style:none}
 .bnav::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.28) 48%,transparent 66%);background-size:250% 100%;background-position:120% 0;opacity:0}
 @keyframes sheen{0%{opacity:1;background-position:120% 0}100%{opacity:0;background-position:-30% 0}}
 @media (prefers-reduced-motion:reduce){.bnav.hid{animation:none;opacity:0}.bnav.muncul{animation:none}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.spin{animation:spin 1.6s linear infinite!important}}
+
+/* v0.21: kartu Layanan lebih pendek di HP */
+@media (max-width:899px){.ltile{aspect-ratio:4/3}.ltile .lt b{font-size:17px}.ltile .lph{top:12px;left:14px}.ltile .lph svg.i{width:26px;height:26px}}
+/* v0.21: penjelasan dibuka lewat tombol i */
+details.inf>summary{list-style:none;cursor:pointer;position:relative;width:24px;height:24px;border-radius:50%;border:1px solid rgba(var(--o),.34);display:inline-flex;align-items:center;justify-content:center;font:italic 700 14px/1 var(--serif);color:var(--gold)}
+details.inf>summary::-webkit-details-marker{display:none}
+details.inf>summary::after{content:'';position:absolute;inset:-10px;width:auto;height:auto;border:0;transform:none}
+details.inf[open]>summary::after{transform:none}
+details.inf[open]>summary{background:rgba(var(--g),.16);border-color:rgba(var(--g),.5)}
+details.inf>summary~*{display:block;margin-top:8px}
+/* v0.21: di laptop, deretan yang isinya sedikit memakai seluruh lebar */
+@media (min-width:900px){
+.rails:not(:has(>:nth-child(5))){grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
+.rails:not(:has(>:nth-child(5)))>.rcard{display:flex;flex-direction:row;align-items:center;gap:16px;grid-column:auto}
+.rails:not(:has(>:nth-child(5)))>.rcard>.rmed{flex:none;width:132px}
+.rails:not(:has(>:nth-child(5)))>.rcard.lebar>.rmed{width:200px}
+.rails:not(:has(>:nth-child(5)))>.rcard>.rt{flex:1;min-width:0}
+}
 </style>
 </head>
 <body class="jemaat">
@@ -615,11 +658,12 @@ html,*{scrollbar-width:none;-ms-overflow-style:none}
 <aside class="side" id="side"></aside>
 <main id="app" aria-live="polite"><div class="skel"></div><div class="skel" style="height:200px"></div></main>
 <nav class="bnav" id="bnav" aria-label="Menu utama"></nav></div>
+<button type="button" class="btn p scanfab" id="scanfab" data-act="scan" hidden></button>
 <div class="toast" id="toast" role="status"></div>
 <script>
 'use strict';
 const CFG = self.BH_CONFIG || {};
-const VERSION = '0.20.1';
+const VERSION = '0.22.0';
 const $ = s => document.querySelector(s);
 const app = $('#app');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -633,7 +677,7 @@ const EN = {
   'Tim musik': 'Music team', 'Daftar lagu': 'Song list', 'Atur lagu': 'Edit songs', 'Petugas': 'Team on duty', 'Atur petugas': 'Assign team', 'Latihan': 'Rehearsal', 'Tugas Anda': 'Your role', 'Kirim ke tim': 'Send to team', 'Saya tidak bisa melayani': "I can't serve", 'Batalkan izin': 'Cancel leave', 'Tambah lagu': 'Add song', 'Simpan daftar lagu': 'Save song list', 'Simpan petugas': 'Save team', 'Tambah posisi': 'Add position', 'Kirim izin': 'Send leave', 'Tugas pelayanan': 'Ministry duties', 'Belum ada jadwal latihan.': 'No rehearsal scheduled.', 'Petugas belum diatur.': 'Team not assigned yet.', 'Izin tidak bisa melayani': 'Leave requests', 'Jadwal latihan': 'Rehearsal schedule', 'Petugas musik': 'Music team on duty',
   'Pindah ke mode jemaat': 'Switch to member mode', 'Pindah ke mode pelayanan': 'Switch to ministry mode', 'Menu akun': 'Account menu', 'Akun saya': 'My account',
   'Jadwal ibadah': 'Service schedule', 'Ibadah dan tempatnya minggu-minggu ini.': 'Services and venues for the coming weeks.', 'Semua': 'All', 'Acara': 'Events', 'Informasi dan pendaftaran acara gereja.': 'Church events and registration.',
-  'Rekaman khotbah': 'Sermon recordings', 'Dengarkan lagi firman yang sudah disampaikan.': 'Listen again to past sermons.', 'Terdaftar': 'Registered', 'Daftar': 'Register', 'Ada yang bisa kami bantu?': 'How can we help you?',
+  'Rekaman khotbah': 'Sermon recordings', 'Rekaman lain': 'More recordings', 'Tonton khotbah': 'Watch the sermon', 'Tonton lagi firman yang sudah disampaikan': 'Watch past sermons again', 'Belum ada rekaman khotbah.': 'No sermon recordings yet.', 'Ada rekaman': 'Recording available', 'Bentuk video': 'Video shape', 'Tegak': 'Vertical', 'Mendatar': 'Horizontal', 'Dengarkan lagi firman yang sudah disampaikan.': 'Listen again to past sermons.', 'Terdaftar': 'Registered', 'Daftar': 'Register', 'Ada yang bisa kami bantu?': 'How can we help you?',
   'Hubungi kami. Dengan senang hati kami membantu Anda mengenal GPIA Blessings dan bertumbuh dalam iman.': 'Get in touch. We would love to help you get to know GPIA Blessings and grow in faith.', 'Chat sekretariat': 'Chat with the office',
   'Sekretariat': 'Church office', 'Tentang gereja': 'About the church', 'Layanan jemaat': 'Member services', 'Kebijakan privasi': 'Privacy policy', 'Acara ini sudah lewat atau tidak ditemukan.': 'This event has passed or was not found.',
   'Masuk untuk mendaftar': 'Sign in to register', 'Anda terdaftar': 'You are registered', 'Kuota sudah penuh.': 'This event is full.', 'Daftar acara ini': 'Register for this event', 'Daftar acara': 'Register', 'Berapa orang (termasuk Anda)?': 'How many people (including you)?',
@@ -649,13 +693,13 @@ const EN = {
   'Sedang diproses': 'In progress', 'Selesai': 'Done', 'Masuk dulu untuk mengirim permohonan': 'Sign in first to send a request', 'Rahasia · hanya dibaca gembala': 'Private · only the pastor reads this',
   'Kirim permohonan': 'Send request', 'Permohonan terkirim': 'Request sent', 'Isi dulu formulirnya.': 'Fill in the form first.', 'Permohonan layanan': 'Service requests', 'Kabar tentang permohonan Anda': 'Updates on your requests',
   'Diproses': 'In progress', 'Baru': 'New', 'Tidak ada permohonan di bagian ini.': 'No requests here.', 'Hubungi lewat WhatsApp': 'Contact on WhatsApp', 'Status': 'Status', 'Foto menu Layanan': 'Services menu photos',
-  'Ketuk kotak untuk memilih atau mengganti foto. Foto tegak atau persegi paling pas.': 'Tap a tile to choose or change its photo. Portrait or square photos fit best.',
+  'Ketuk kotak untuk memilih atau mengganti foto. Foto persegi paling pas, objek utama di tengah, tanpa tulisan.': 'Tap a tile to choose or change its photo. Portrait or square photos fit best.',
   'Nama yang akan dibaptis': 'Name of the person to be baptised', 'Sejak kapan percaya Tuhan Yesus?': 'Since when have you believed in Jesus?', 'Ada yang ingin disampaikan?': 'Anything you would like to share?',
   'Nama anak': 'Child’s name', 'Tanggal lahir anak': 'Child’s date of birth', 'Nama ayah': 'Father’s name', 'Nama ibu': 'Mother’s name', 'Nama calon pasangan': 'Partner’s name', 'Rencana tanggal pernikahan': 'Planned wedding date',
   'Rencana tempat': 'Planned venue', 'Cara bertemu': 'How to meet', 'Waktu yang cocok untuk Anda': 'A time that suits you', 'Ceritakan sedikit (opsional)': 'Tell us a little (optional)',
   'Nama almarhum/almarhumah': 'Name of the deceased', 'Hubungan dengan Anda': 'Relationship to you', 'Tanggal meninggal': 'Date of passing', 'Alamat rumah duka': 'Address of the funeral home',
   'Mau melayani di bagian': 'Ministry you would like to join', 'Pengalaman melayani (kalau ada)': 'Ministry experience (if any)', 'Waktu yang cocok': 'A good time', 'Keperluan kunjungan': 'Reason for the visit',
-  'Scan QR absen': 'Scan attendance QR', 'Ketik kode': 'Enter code', 'Anda tercatat hadir': 'You are checked in', 'Selamat beribadah, Tuhan memberkati.': 'Enjoy the service. God bless you.',
+  'Scan QR absen': 'Scan attendance QR', 'Scan hadir': 'Scan to check in', 'Ketik kode': 'Enter code', 'Anda tercatat hadir': 'You are checked in', 'Selamat beribadah, Tuhan memberkati.': 'Enjoy the service. God bless you.',
   'Konfirmasi hadir dibuka Kamis, ditutup 30 menit sebelum ibadah.': 'Attendance confirmation opens on Thursday and closes 30 minutes before the service.',
   'Konfirmasi sudah ditutup. Tetap datang ya, absen dengan scan QR di lokasi.': 'Confirmation has closed. Do still come, and check in by scanning the QR there.',
   'Sudah tercatat': 'Already checked in', 'Amin': 'Amen', 'Arahkan ke QR di layar gereja': 'Point at the QR on the church screen', 'Menyalakan kamera…': 'Starting camera…', 'Mencari QR…': 'Looking for the QR…',
@@ -675,7 +719,7 @@ const EN = {
   'Di iPhone, notifikasi bisa dinyalakan setelah aplikasi dipasang ke layar utama.': 'On iPhone, notifications can be turned on after the app is added to your home screen.', 'Cara pasang aplikasi': 'How to install the app',
   'Browser ini belum mendukung notifikasi. Coba buka lewat Chrome atau Safari.': 'This browser does not support notifications yet. Try Chrome or Safari.',
   'Pengingat ibadah': 'Service reminders', 'Sehari sebelumnya, pukul 18.00': 'The day before, at 6 PM', 'Warta dan pengumuman': 'News and announcements', 'Saat warta baru terbit': 'When new news is published',
-  'Pokok doa dari gembala': 'Prayer requests from the pastor', 'Ucapan di hari ulang tahun Anda': 'A greeting on your birthday', 'Notifikasi menyala': 'Notifications on', 'Menyala': 'On',
+  'Pokok doa dari gembala': 'Prayer requests from the pastor', 'Gembala & Pengerja': 'Pastor & workers', 'Mari doakan mereka bersama.': 'Let us pray for them together.', 'Saya ikut mendoakan': 'I will pray too', 'Ikut mendoakan': 'Praying', 'Penjelasan': 'Explanation', 'Isi jam seperti 17:00': 'Enter the time like 17:00', 'Ucapan di hari ulang tahun Anda': 'A greeting on your birthday', 'Notifikasi menyala': 'Notifications on', 'Menyala': 'On',
   'Notifikasi dimatikan di HP ini': 'Notifications turned off on this phone', 'Terkirim': 'Sent', 'Kirim notifikasi ke HP jemaat': 'Send a notification to members’ phones', 'Terkirim saat warta tayang': 'Sent when the news goes live',
   'Selamat ulang tahun, ': 'Happy birthday, ', 'Selamat ulang tahun,': 'Happy birthday,', 'Keluarga GPIA Blessings bersyukur untuk hidup Anda.': 'Your GPIA Blessings family thanks God for your life.', 'Amin, terima kasih': 'Amen, thank you',
   'Poster ibadah': 'Service poster', 'Lihat poster': 'View poster', 'Ketuk untuk melihat dan menyimpan': 'Tap to view and save', 'Ukuran asli': 'Full size', 'Sebelumnya': 'Previous', 'Berikutnya': 'Next', 'Foto': 'Photo',
@@ -926,6 +970,17 @@ function holdable(btn, onDone) {
 const holdBtn = (label, attrs, what) => `<button class="btn s sm danger hold" data-label="${esc(label)}" data-confirm="${esc(what || 'Hapus item ini?')}" ${attrs || ''}><span class="fill" aria-hidden="true"></span><span>${esc(label)}</span></button>`;
 
 // Lembar bawah (HP) / dialog (laptop)
+// Jam selalu 24 jam, sama di semua HP
+function tipe(t) { return t === 'time' ? 'type="text" inputmode="numeric" maxlength="5" placeholder="17:00" autocomplete="off" data-jam' : `type="${t || 'text'}"`; }
+function rapikanJam(v) {
+  const t = String(v || '').replace(/[.,]/g, ':').trim(); if (!t) return '';
+  let h, m; if (t.includes(':')) [h, m] = t.split(':'); else { const d = t.replace(/\D/g, ''); h = d.length > 2 ? d.slice(0, -2) : d; m = d.length > 2 ? d.slice(-2) : '0'; }
+  h = +h; m = +(m || 0); if (!(h >= 0 && h < 24 && m >= 0 && m < 60)) return null;
+  return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+}
+document.addEventListener('input', e => { const x = e.target; if (!x.matches || !x.matches('[data-jam]')) return; let v = x.value.replace(/[^\d:.]/g, ''); if (/^\d{4}$/.test(v)) v = v.slice(0, 2) + ':' + v.slice(2); x.value = v; }, true);
+document.addEventListener('change', e => { const x = e.target; if (!x.matches || !x.matches('[data-jam]')) return; const v = rapikanJam(x.value); if (v === null) toast('Isi jam seperti 17:00'); x.value = v || ''; }, true);
+
 function sheet(html, onMount, opt) {
   const sc = document.createElement('div'); sc.className = 'scrim';
   const sh = document.createElement('div'); sh.className = 'sheet'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true');
@@ -1066,7 +1121,7 @@ const topKanan = pel => `<div class="tkanan">${anyStaff() ? modeSeg(pel) : ''}${
 function chrome(r) {
   const pel = r[0] === 'p';
   const bare = ['masuk', 'profil'].indexOf(r[0]) >= 0;
-  const narrow = !pel && ['akun', 'pengaturan', 'profil', 'lainnya', 'tentang', 'persembahan', 'riwayat', 'renungan', 'jenis', 'sejarah', 'masuk'].indexOf(r[0]) >= 0;
+  const narrow = !pel && ['akun', 'pengaturan', 'profil', 'lainnya', 'tentang', 'persembahan', 'riwayat', 'renungan', 'jenis', 'sejarah', 'masuk'].indexOf(r[0]) >= 0 || !pel && r[0] === 'khotbah' && !r[1];
   document.body.className = (pel ? 'pel' : 'jemaat') + (bare ? ' bare' : '') + (narrow ? ' narrow' : '') + (scrollY > 8 ? ' scrolled' : '');
   const bn = $('#bnav'), tn = $('#topnav'), sd = $('#side');
   bn.style.display = bare ? 'none' : '';
@@ -1082,7 +1137,7 @@ function chrome(r) {
     tn.innerHTML = topKanan(true);
   } else {
     const nav = token ? NAV_J : NAV_G;
-    const cur = r[0] === 'akun' || r[0] === 'pengaturan' || (r[0] === 'tentang' || r[0] === 'persembahan') && token ? 'lainnya' : r[0] === 'persembahan' ? 'tentang' : r[0] === 'riwayat' ? 'ibadah' : r[0] === 'jenis' ? (token ? 'lainnya' : 'beranda') : r[0] === 'renungan' || r[0] === 'sejarah' ? (token ? 'lainnya' : 'beranda') : r[0] === 'doa' ? 'layanan' : r[0];
+    const cur = r[0] === 'akun' || r[0] === 'pengaturan' || (r[0] === 'tentang' || r[0] === 'persembahan') && token ? 'lainnya' : r[0] === 'persembahan' ? 'tentang' : r[0] === 'riwayat' || r[0] === 'khotbah' ? 'ibadah' : r[0] === 'jenis' ? (token ? 'lainnya' : 'beranda') : r[0] === 'renungan' || r[0] === 'sejarah' ? (token ? 'lainnya' : 'beranda') : r[0] === 'doa' ? 'layanan' : r[0];
     bn.innerHTML = nav.map(m => `<a href="#/${m[0]}"${cur === m[0] ? ' aria-current="page"' : ''}>${ic(m[1])}${m[2]}</a>`).join('');
     tn.innerHTML = `<a class="brand" href="#/beranda"><img src="logo-gpia.png" alt=""><b>GPIA Blessings</b></a>
       <nav aria-label="Menu utama">${nav.filter(m => m[0] !== 'masuk').map(m => `<a href="#/${m[0]}"${cur === m[0] ? ' aria-current="page"' : ''}>${m[2]}</a>`).join('')}</nav>
@@ -1091,14 +1146,15 @@ function chrome(r) {
 }
 // Penunjuk menu yang bergeser dari posisi lama ke posisi baru
 let lastInd = { b: null, t: null };
+// Posisi tombol di dalam wadahnya. offset* tidak ikut mengecil saat halaman diskala (menu samping terbuka), berbeda dengan getBoundingClientRect
+const posDi = (el, wrap) => ({ x: el.offsetLeft - (el.offsetParent === wrap ? 0 : wrap.offsetLeft + wrap.clientLeft), w: el.offsetWidth });
 function slideInd(wrap, cls, key) {
   if (!wrap) return;
   const cur = wrap.querySelector('a[aria-current],button[aria-current]');
   let ind = wrap.querySelector(':scope > .' + cls);
   if (!cur || !wrap.getClientRects().length) { if (ind) ind.remove(); lastInd[key] = null; return; }
   if (!ind) { ind = document.createElement('span'); ind.className = cls; ind.setAttribute('aria-hidden', 'true'); wrap.prepend(ind); }
-  const wr = wrap.getBoundingClientRect(), cr = cur.getBoundingClientRect();
-  const to = { x: cr.left - wr.left - wrap.clientLeft, w: cr.width }, from = lastInd[key] || to;
+  const to = posDi(cur, wrap), from = lastInd[key] || to;
   ind.style.transition = 'none'; ind.style.width = to.w + 'px'; ind.style.transform = `translateX(${to.x}px)`;
   // Penanda mengalir: ujung depan bergerak dulu (memanjang), lalu ujung belakang menyusul
   if (from.x !== to.x && !reduce.matches && ind.animate) {
@@ -1114,8 +1170,7 @@ function segSync(root) {
     const on = seg.querySelector('button[aria-pressed=true]'); if (!on || !seg.getClientRects().length) return;
     let th = seg.querySelector(':scope > .thumb'), first = !th;
     if (!th) { th = document.createElement('span'); th.className = 'thumb'; th.setAttribute('aria-hidden', 'true'); seg.prepend(th); }
-    const sr = seg.getBoundingClientRect(), br = on.getBoundingClientRect(), key = seg.dataset.key;
-    const to = { x: br.left - sr.left - seg.clientLeft, w: br.width };
+    const key = seg.dataset.key, to = posDi(on, seg);
     if (first) {   // tombol dibuat ulang: mulai dari posisi lama supaya terlihat bergeser, bukan muncul
       const f = key && segLast[key] && !reduce.matches ? segLast[key] : to;
       th.style.transition = 'none'; th.style.width = f.w + 'px'; th.style.transform = `translateX(${f.x}px)`; th.getBoundingClientRect(); th.style.transition = '';
@@ -1190,6 +1245,15 @@ function ultahWarta() {
 }
 const autoItem = a => `<article class="row" style="align-items:flex-start"><span class="icb">${ic(a.ic)}</span><span class="grow"><span class="eyebrow">${a.jenis} · otomatis</span><span class="t" style="font-size:15px">${a.judul}</span><span class="s">${a.isiHtml}</span></span></article>`;
 let justAmin = null;
+function ultahBulanKartu() {
+  const u = (token && D && D.ultahBulan) || []; if (!u.length) return '';
+  const d = D.ultahDoa || { n: 0, saya: false }, bln = B_()[new Date().getMonth()];
+  return `<section class="sec"><h2>Ulang tahun bulan ${bln}</h2><div class="card pad" style="display:flex;flex-direction:column;gap:14px">
+    <div data-raw style="display:flex;flex-wrap:wrap;gap:6px 18px">${u.map(x => `<span><b style="font-size:15px">${esc(x.nama)}</b> <span class="small mut">${+x.md.slice(3)} ${bln.slice(0, 3)}</span></span>`).join('')}</div>
+    <span class="small mut">Mari doakan mereka bersama.</span>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><span class="small mut">${d.n} orang ikut mendoakan</span>
+    <button class="btn ${d.saya ? 'p' : 's'} sm" data-act="doaUltah" aria-pressed="${d.saya}">${d.saya ? ic('check') + 'Ikut mendoakan' : 'Saya ikut mendoakan'}</button></div></div></section>`;
+}
 function doaCard(d) {
   return `<article class="card pad" style="display:flex;flex-direction:column;gap:10px">
     <span class="eyebrow">${esc(d.kategori)}${d.resmi ? ' · dari gembala' : ''}${d.privasi === 'gembala' ? ' · hanya gembala' : ''}</span>
@@ -1262,7 +1326,7 @@ V.beranda = () => {
     : `<section style="display:flex;flex-direction:column;gap:6px;margin-bottom:-8px"><h1 style="font-size:36px">Selamat datang</h1><span class="mut" style="font-size:15px;line-height:1.5">Kami senang Anda di sini. Ini jadwal dan kabar terbaru jemaat GPIA Blessings.</span></section>`;
   const right = m ? `<a class="mepill" href="#/pengaturan" aria-label="Pengaturan akun">${avatar(34)}<span class="nm" data-raw>${esc(m.panggilan || String(m.nama || '').split(' ')[0])}</span></a>` : `<a class="mepill guest" href="#/masuk">${ic('person')}<span>Masuk</span></a>`;
   const next = (D.ibadah || []).slice(1, 3);
-  const left = `${verifKartu()}${pengingatKartu()}${tugasKartu()}${ibadahHero(ib, false)}${renunganKartu()}
+  const left = `${verifKartu()}${pengingatKartu()}${tugasKartu()}${ibadahHero(ib, false)}${renunganKartu()}${ultahBulanKartu()}
     ${!m && fotoSrc((D.info || {}).foto_sampul) ? `<a class="card" href="#/tentang" style="display:flex;flex-direction:column;overflow:hidden"><img ${fotoAttr(D.info.foto_sampul, 900)} alt="" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block"><span style="display:flex;align-items:center;gap:14px;padding:16px"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><b>Kenali GPIA Blessings</b><span class="small mut">Visi, gembala, ibadah rutin, dan kontak</span></span>${ic('chev')}</span></a>` : ''}
     ${!m && !fotoSrc((D.info || {}).foto_sampul) ? `<a class="card pad" href="#/tentang" style="display:flex;align-items:center;gap:14px"><span class="icb gold">${ic('church')}</span><span style="flex:1;display:flex;flex-direction:column;gap:2px"><b>Kenali GPIA Blessings</b><span class="small mut">Visi, gembala, ibadah rutin, dan kontak</span></span>${ic('chev')}</a>` : ''}`;
   const rightCol = `${!m ? langkahPertama(D.info || {}) : ''}<section class="sec"><div class="sech"><h2>Info sepekan</h2><a href="#/warta">Semua warta</a></div>
@@ -1271,13 +1335,39 @@ V.beranda = () => {
     ${anyStaff() ? `<a class="card pad" href="#/p/ringkasan" style="display:flex;align-items:center;gap:14px;border-style:dashed;border-color:rgba(var(--g),0.251)"><span class="icb gold">${ic('swap')}</span><span style="flex:1;display:flex;flex-direction:column"><span class="small mut">Untuk Anda yang melayani</span><b>Buka mode pelayanan</b></span>${ic('chev')}</a>` : ''}`;
   return `${brandHead(right)}${greet}<div class="wide"><div>${left}</div><div>${rightCol}</div></div>${railsBeranda()}${kaki()}`;
 };
-const riwayatKartu = () => (D.riwayat || []).length ? `<a class="card pad" href="#/riwayat" style="display:flex;align-items:center;gap:14px"><span class="icb">${ic('cal')}</span><span style="flex:1;display:flex;flex-direction:column;gap:2px"><b>Riwayat ibadah</b><span class="small mut">Ibadah yang sudah lewat</span></span>${ic('chev')}</a>` : '';
+// Rekaman khotbah: diputar di dalam aplikasi (YouTube atau Google Drive). Bentuk video tegak ditandai #tegak di ujung link.
+const khTegak = x => /#tegak$/.test(x.link || '') || /\/shorts\//.test(x.link || '');
+const khPutar = x => { const l = String(x.link || ''), y = ytIdC(l), g = (l.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]{20,})/) || [])[1]; return y ? `https://www.youtube-nocookie.com/embed/${y}?rel=0&playsinline=1` : g ? `https://drive.google.com/file/d/${g}/preview` : ''; };
+const khHref = x => khPutar(x) ? `href="#/khotbah/${esc(x.id)}"` : `href="${esc(safeUrl(x.link))}" target="_blank" rel="noopener"`;
+const khBaris = x => `<a class="row" ${khHref(x)}>${x.tanggal ? dateBox(x.tanggal) : `<span class="icb">${ic('play')}</span>`}<span class="grow"><span class="t" data-raw>${esc(x.judul)}</span><span class="s" data-raw>${esc([x.pengkhotbah, x.tanggal ? dShort(x.tanggal) : ''].filter(Boolean).join(' · '))}</span></span><span class="gold">${ic('play')}</span></a>`;
+const khTanggal = t => (D.khotbah || []).filter(k => t && k.tanggal === t)[0];
+V.khotbah = () => {
+  if (!D) return '<div class="skel"></div>';
+  const r = route(), l = D.khotbah || [], x = r[1] ? l.filter(k => k.id === r[1])[0] : null;
+  if (x && khPutar(x)) {
+    const lain = l.filter(k => k !== x).slice(0, 5), tg = khTegak(x);
+    return `${topbar('Rekaman khotbah', '#/khotbah')}
+      <div class="wide khw${tg ? '' : ' datar'}"><div><div class="vid${tg ? ' tegak' : ''}"><iframe src="${esc(khPutar(x))}" title="${esc(x.judul)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div>
+      <div><header style="display:flex;flex-direction:column;gap:8px">${x.tanggal ? `<span class="small mut">${esc(dLong(x.tanggal))}</span>` : ''}<h1 data-raw>${esc(x.judul)}</h1>${x.pengkhotbah ? `<span class="mut" data-raw>${esc(x.pengkhotbah)}</span>` : ''}</header>
+      <button class="btn s w" data-bagi="khotbah" data-id="${esc(x.id)}">${ic('share')}<span>Bagikan</span></button>
+      ${lain.length ? `<section class="sec"><div class="sech"><h2>Rekaman lain</h2>${l.length > 6 ? '<a href="#/khotbah">Semua</a>' : ''}</div><div class="card list">${lain.map(khBaris).join('')}</div></section>` : ''}</div></div>`;
+  }
+  return `${topbar('Rekaman khotbah', '#/ibadah')}
+    <header style="display:flex;flex-direction:column;gap:6px"><h1>Rekaman khotbah</h1><span class="small mut">Dengarkan lagi firman yang sudah disampaikan.</span></header>
+    ${l.length ? `<div class="card list">${l.map(khBaris).join('')}</div>` : '<div class="card empty">Belum ada rekaman khotbah.</div>'}
+    ${token ? '' : kaki()}`;
+};
+const riwayatKartu = () => {
+  const baris = (href, judul, ket, ikon) => `<a class="row" href="${href}"><span class="icb">${ic(ikon || 'cal')}</span><span class="grow"><span class="t">${judul}</span><span class="s">${ket}</span></span>${ic('chev')}</a>`;
+  const isi = ((D.khotbah || []).length ? baris('#/khotbah', 'Rekaman khotbah', 'Tonton lagi firman yang sudah disampaikan', 'play') : '') + ((D.riwayat || []).length ? baris('#/riwayat', 'Riwayat ibadah', 'Ibadah yang sudah lewat') : '') + (token ? baris('#/akun', 'Riwayat ibadah saya', 'Ibadah yang Anda ikuti') : '');
+  return isi ? `<div class="card list">${isi}</div>` : '';
+};
 V.riwayat = () => {
   if (!D) return '<div class="skel"></div>';
   const l = D.riwayat || [];
   return `${token ? topbar('Riwayat ibadah', '#/ibadah') : ''}
   <header style="display:flex;flex-direction:column;gap:6px"><h1>Riwayat ibadah</h1><span class="small mut">Ibadah yang sudah lewat, terbaru di atas</span></header>
-  ${l.length ? `<div class="card list">${l.map(x => `<button class="row" data-rw="${esc(x.id)}">${dateBox(x.tanggal)}<span class="grow"><span class="t" data-raw>${esc(ibJudul(x))}</span><span class="s">${esc(dLong(x.tanggal))}${x.jam ? ' · ' + esc(jam(x.jam)) : ''}</span></span>${ic('chev')}</button>`).join('')}</div>` : '<div class="card empty">Belum ada ibadah yang lewat.</div>'}
+  ${l.length ? `<div class="card list">${l.map(x => `<button class="row" data-rw="${esc(x.id)}">${dateBox(x.tanggal)}<span class="grow"><span class="t" data-raw>${esc(ibJudul(x))}</span><span class="s">${esc(dLong(x.tanggal))}${x.jam ? ' · ' + esc(jam(x.jam)) : ''}</span></span>${khTanggal(x.tanggal) ? `<span class="gold" role="img" aria-label="Ada rekaman">${ic('play')}</span>` : ''}${ic('chev')}</button>`).join('')}</div>` : '<div class="card empty">Belum ada ibadah yang lewat.</div>'}
   ${token ? '' : kaki()}`;
 };
 function riwayatBuka(id) {
@@ -1288,7 +1378,7 @@ function riwayatBuka(id) {
       ${x.tema ? `<div><span class="small mut">Tema</span><div data-raw style="font-size:17px;font-weight:600">${esc(x.tema)}</div></div>` : ''}
       ${x.pengkhotbah ? `<div><span class="small mut">Pembicara</span><div data-raw>${esc(x.pengkhotbah)}</div></div>` : ''}
       ${x.tempat ? `<div><span class="small mut">Tempat</span><div data-raw>${esc(x.tempat)}</div></div>` : ''}
-    </div>`, () => {});
+    </div>${khTanggal(x.tanggal) ? `<a class="btn p w" data-tonton ${khHref(khTanggal(x.tanggal))}>${ic('play')}Tonton khotbah</a>` : ''}`, (sh, close) => { const t = sh.querySelector('[data-tonton]'); t && t.addEventListener('click', close); });
 }
 V.ibadah = () => {
   if (!D) return '<div class="skel"></div>';
@@ -1297,7 +1387,6 @@ V.ibadah = () => {
     <div class="wide"><div>${ibadahHero(list[0], true)}</div><div>
     ${list.length > 1 ? `<section class="sec"><h2>Berikutnya</h2><div class="card list">${list.slice(1).map(x => `<div class="row">${dateBox(x.tanggal)}<span class="grow"><span class="t">${esc(x.jenis || 'Ibadah')}</span><span class="s">${esc([jam(x.jam), x.tempat || 'tempat diumumkan menyusul'].filter(Boolean).join(' · '))}</span></span>${x.status === 'ikut' ? '<span class="pill ok">Ikut</span>' : ''}</div>`).join('')}</div></section>` : ''}
     ${riwayatKartu()}
-    ${token ? `<a class="card pad" href="#/akun" style="display:flex;align-items:center;gap:14px"><span class="icb">${ic('cal')}</span><span style="flex:1;display:flex;flex-direction:column;gap:2px"><b>Riwayat ibadah saya</b><span class="small mut">Ibadah yang Anda ikuti</span></span>${ic('chev')}</a>` : ''}
     </div></div>`;
 };
 let wartaFilter = 'Semua', tautanDibuka = '';
@@ -1398,7 +1487,7 @@ V.akun = () => {
 let fotoBaru = null;
 function profilForm(first) {
   const m = me() || {};
-  const f = (n, l, v, t, h, ro) => `<label class="f"><span>${l}</span><input class="in" name="${n}" type="${t || 'text'}" value="${esc(v || '')}"${ro ? ' readonly' : ''}${['nama', 'panggilan', 'wa', 'lahir'].indexOf(n) >= 0 ? ` data-req="${l} belum diisi."` : ''}>${h ? `<span class="hint">${h}</span>` : ''}</label>`;
+  const f = (n, l, v, t, h, ro) => `<label class="f"><span>${l}</span><input class="in" name="${n}" ${tipe(t)} value="${esc(v || '')}"${ro ? ' readonly' : ''}${['nama', 'panggilan', 'wa', 'lahir'].indexOf(n) >= 0 ? ` data-req="${l} belum diisi."` : ''}>${h ? `<span class="hint">${h}</span>` : ''}</label>`;
   const foto = fotoBaru !== null ? fotoBaru : m.foto;
   return `<section style="display:flex;flex-direction:column;align-items:center;gap:12px">
       <span class="av" id="fotoView" style="width:96px;height:96px;font-size:30px">${foto ? `<img src="${esc(foto)}" alt="Foto profil">` : esc(initials(m.panggilan || m.nama))}</span>
@@ -1435,7 +1524,7 @@ function notifSection() {
   return `<h2 style="margin-top:8px">Notifikasi HP</h2><div class="card pad" style="display:flex;flex-direction:column;gap:12px">${status}</div>
     <div class="card" style="padding:4px 16px">${NOTIF_OPSI.filter(([k]) => k !== 'pelayanan' || anyStaff()).map(([k, l, h]) => `<button type="button" class="sw" role="switch" aria-checked="${pil.indexOf(k) >= 0}" data-nsw="${k}"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><b style="font-size:15px">${l}</b><span class="xs mut">${h}</span></span><span class="k"></span></button>`).join('')}</div>`;
 }
-V.profil = () => { if (!D) return '<div class="skel"></div>'; if (!me()) { go('#/masuk'); return ''; } fotoBaru = null; return `<header style="display:flex;flex-direction:column;gap:8px"><span class="eyebrow">Langkah terakhir</span><h1>Kenalan dulu, ya</h1><span class="small mut">Cukup diisi sekali. Bisa diubah kapan saja di Pengaturan akun.</span></header>${profilForm(true)}`; };
+V.profil = () => { if (!D) return '<div class="skel"></div>'; if (!me()) { go('#/masuk'); return ''; } fotoBaru = null; return `<header style="display:flex;flex-direction:column;gap:8px"><span class="eyebrow">Langkah terakhir</span><h1>Kenalan dulu, ya</h1><details class="inf"><summary aria-label="Penjelasan">i</summary><span class="small mut">Cukup diisi sekali. Bisa diubah kapan saja di Pengaturan akun.</span></details></header>${profilForm(true)}`; };
 V.pengaturan = () => { if (!D) return '<div class="skel"></div>'; if (!me()) { go('#/masuk'); return ''; } fotoBaru = null; return `${topbar('Pengaturan akun', '#/lainnya')}${profilForm(false)}${keamananAkun()}`; };
 async function resizeFoto(file) {
   const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('Foto tidak bisa dibaca.')); i.src = URL.createObjectURL(file); });
@@ -1545,7 +1634,7 @@ V.persembahan = () => {
   const atur = can('profil_gereja') ? `<a class="btn s sm" href="#/p/profil" style="align-self:flex-start">Isi di Profil gereja</a>` : '';
   return `${token ? topbar('Persembahan', '#/lainnya') : ''}
   <header style="display:flex;flex-direction:column;gap:6px"><h1>Persembahan</h1><span class="small mut" style="line-height:1.5">Memberi dengan sukacita adalah bagian dari ibadah. Persembahan dikirim langsung ke rekening resmi gereja.</span></header>
-  ${l.length ? `<section class="sec"><h2>Cara memberi</h2><div style="display:flex;flex-direction:column;gap:12px">${l.map(bayarKartu).join('')}</div><span class="hint">Tulis jenis persembahan di berita transfer, misalnya "Perpuluhan", supaya bendahara mudah mencatat.</span></section>`
+  ${l.length ? `<section class="sec"><h2>Cara memberi</h2><div style="display:flex;flex-direction:column;gap:12px">${l.map(bayarKartu).join('')}</div><details class="inf"><summary aria-label="Penjelasan">i</summary><span class="hint">Tulis jenis persembahan di berita transfer, misalnya "Perpuluhan", supaya bendahara mudah mencatat.</span></details></section>`
     : `<div class="card empty" style="display:flex;flex-direction:column;gap:12px;align-items:center">Informasi cara memberi belum diisi gereja.${atur}</div>`}
   <section class="sec"><h2>Jenis persembahan</h2><div class="card list">${JENIS_PERSEMBAHAN.map(x => `<div class="row" style="align-items:flex-start"><span class="icb">${ic('wallet')}</span><span class="grow"><span class="t">${x[0]}</span><span class="s">${x[1]}</span></span></div>`).join('')}</div></section>
   <span class="hint" style="text-align:center">Aplikasi ini tidak memegang uang dan tidak menyimpan data rekening Anda.</span>
@@ -1573,6 +1662,7 @@ V.sejarah = () => {
   const list = D.sejarah || [], i = D.info || {};
   return `${topbar('Sejarah kami', '#/tentang')}
     <header style="display:flex;flex-direction:column;gap:8px"><h1 class="serif" style="font-weight:600">Sejarah kami</h1><span class="small mut" data-raw>Perjalanan ${esc(i.nama_gereja || 'GPIA Blessings')} ${esc(i.kota || 'Yogyakarta')}</span></header>
+    ${list.length > 1 ? `<div class="chips sjt" role="group" aria-label="Pilih tahun">${list.map((x, n) => `<button class="chip" data-act="sjke" data-n="${n}" aria-pressed="${n === 0}">${esc(x.tahun || n + 1)}</button>`).join('')}</div>` : ''}
     ${list.length ? `<div class="tl" data-raw>${list.map(x => `<article>${x.tahun ? `<span class="thn">${esc(x.tahun)}</span>` : ''}<h3>${esc(x.judul)}</h3>${x.isi ? `<p>${esc(x.isi)}</p>` : ''}${x.foto.length ? `<div class="tlf${x.foto.length === 1 ? ' satu' : ''}">${x.foto.map((f, n) => `<button data-act="sjfoto" data-id="${esc(x.id)}" data-n="${n}" aria-label="Foto ${n + 1} dari ${x.foto.length}: ${esc(x.judul)}"><img ${fotoAttr(f, 700)} alt="" loading="lazy"></button>`).join('')}</div>` : ''}</article>`).join('')}</div>` : '<div class="card empty">Sejarah gereja belum ditulis.</div>'}
     <a class="btn s w" href="#/tentang">Kembali ke Tentang kami</a>${token ? '' : kaki()}`;
 };
@@ -1596,7 +1686,7 @@ V.tentang = () => {
     ${misi.length ? `${i.visi ? '<hr style="border:0;height:1px;background:var(--hair);margin:4px 0">' : ''}<span class="eyebrow">Misi</span><ul data-raw style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.5;color:var(--soft)">${misi.map(m => `<li>${esc(m)}</li>`).join('')}</ul>` : ''}</section>` : ''}
   ${i.gembala ? `<section class="sec"><h2>Gembala</h2><div class="card pad" style="display:flex;gap:14px;align-items:flex-start">${fotoSrc(i.foto_gembala) ? `<button data-foto="gembala" class="av" style="width:72px;height:72px;padding:0;overflow:hidden"><img ${fotoAttr(i.foto_gembala, 300)} alt="Foto ${esc(i.gembala)}"></button>` : `<span class="av" style="width:56px;height:56px;font-size:17px">${esc(initials(i.gembala))}</span>`}<span style="display:flex;flex-direction:column;gap:4px"><b data-raw style="font-size:17px">${esc(i.gembala)}</b><span class="small mut">Gembala sidang</span>${i.gembala_info ? `<span data-raw class="small" style="color:var(--soft);line-height:1.55;white-space:pre-line">${esc(i.gembala_info)}</span>` : ''}</span></div></section>` : ''}
   <section class="sec"><h2>Jenis ibadah</h2><div class="card pad" style="display:flex;flex-wrap:wrap;gap:8px">${JENIS_IBADAH.map(j => `<a class="btn s sm" href="#/jenis/${encodeURIComponent(j)}">${esc(j)}</a>`).join('')}</div></section>
-  ${pengurusList(i).length ? `<section class="sec"><h2>Pengurus</h2><div class="card pad" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px">${pengurusList(i).map(x => `<div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px"><span class="av" style="width:64px;height:64px;font-size:20px">${esc(initials(x.nama))}</span><b data-raw style="font-size:15px">${esc(x.nama)}</b>${x.jabatan ? `<span class="small mut" data-raw>${esc(x.jabatan)}</span>` : ''}</div>`).join('')}</div></section>` : ''}
+  ${pengurusList(i).length ? `<section class="sec"><h2>Gembala & Pengerja</h2><div class="card pad" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px">${pengurusList(i).map(x => `<div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px"><span class="av" style="width:64px;height:64px;font-size:20px">${esc(initials(x.nama))}</span><b data-raw style="font-size:15px">${esc(x.nama)}</b>${x.jabatan ? `<span class="small mut" data-raw>${esc(x.jabatan)}</span>` : ''}</div>`).join('')}</div></section>` : ''}
   <section class="sec"><div class="sech"><h2>Ibadah rutin</h2><a href="#/ibadah">Jadwal terdekat</a></div><div class="card pad" style="display:flex;flex-direction:column;gap:12px">
     ${rutin.map(l => `<div style="display:flex;gap:12px;align-items:flex-start"><span class="gold">${ic('cross')}</span><span data-raw>${esc(l)}</span></div>`).join('')}
     <div style="display:flex;gap:12px;align-items:flex-start"><span class="gold">${ic('pin')}</span><span class="small mut">Tempat ibadah bisa berpindah. Lokasi setiap Minggu diumumkan di aplikasi.</span></div></div></section>
@@ -1607,15 +1697,15 @@ V.tentang = () => {
 
 
 /* ---------- ulang tahun: sapaan sekali setahun saat membuka aplikasi ---------- */
-// Ayat menurut usia (TB untuk Indonesia, WEB untuk Inggris). Perlu persetujuan gembala.
+// Ayat bawaan (TB untuk Indonesia, WEB untuk Inggris). Daftar tambahan diisi gembala/admin di Profil gereja.
 const AYAT_ULTAH = [
-  { maks: 29, ref: 'Yeremia 29:11', refEn: 'Jeremiah 29:11',
+  { ref: 'Yeremia 29:11', refEn: 'Jeremiah 29:11',
     id: 'Sebab Aku ini mengetahui rancangan-rancangan apa yang ada pada-Ku mengenai kamu, demikianlah firman TUHAN, yaitu rancangan damai sejahtera dan bukan rancangan kecelakaan, untuk memberikan kepadamu hari depan yang penuh harapan.',
     en: '“For I know the thoughts that I think toward you,” says Yahweh, “thoughts of peace, and not of evil, to give you hope and a future.”' },
-  { maks: 59, ref: 'Mazmur 90:12', refEn: 'Psalm 90:12',
+  { ref: 'Mazmur 90:12', refEn: 'Psalm 90:12',
     id: 'Ajarlah kami menghitung hari-hari kami sedemikian, hingga kami beroleh hati yang bijaksana.',
     en: 'So teach us to count our days, that we may gain a heart of wisdom.' },
-  { maks: 999, ref: 'Yesaya 46:4', refEn: 'Isaiah 46:4',
+  { ref: 'Yesaya 46:4', refEn: 'Isaiah 46:4',
     id: 'Sampai masa tuamu Aku tetap Dia dan sampai masa putih rambutmu Aku menggendong kamu. Aku telah melakukannya dan mau menanggung kamu selanjutnya; Aku mau memikul kamu dan menyelamatkan kamu.',
     en: 'Even to old age I am he, and even to gray hairs I will carry you. I have made, and I will bear. Yes, I will carry, and will deliver.' }
 ];
@@ -1629,15 +1719,18 @@ function ultahCek() {
   if (store.get(kunci)) return;
   ultahTampil = true; store.set(kunci, '1');
   const umur = +today.slice(0, 4) - +m.lahir.slice(0, 4);
-  const a = AYAT_ULTAH.filter(x => umur <= x.maks)[0];
   const en = LANG === 'en';
+  const sendiri = String((D.info || {}).ayat_ultah || '').split('\n').map(l => l.split('|')).filter(x => x.length > 1 && x[0].trim() && x[1].trim()).map(x => ({ ref: x[0].trim(), id: x.slice(1).join('|').trim() }));
+  const daftar = !en && sendiri.length ? sendiri : AYAT_ULTAH;
+  // tiap tahun ayatnya maju satu, tiap orang mulai dari ayat yang berbeda
+  const a = daftar[(+today.slice(0, 4) + [...String(m.id)].reduce((n, c) => n + c.charCodeAt(0), 0)) % daftar.length];
   const star = (x, y, s, d) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" style="left:${x}px;top:${y}px;animation-delay:${d}ms" aria-hidden="true"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z" fill="currentColor"/></svg>`;
   const dots = [8, 24, 40, 58, 74, 92, 106].map((x, i) => `<span class="dot" style="left:${x}px;animation-delay:${200 + i * 90}ms;width:${i % 2 ? 4 : 6}px;height:${i % 2 ? 4 : 6}px"></span>`).join('');
   const el = document.createElement('div'); el.className = 'bd'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'bdT');
   el.innerHTML = `<div class="card"><div class="orn">${star(44, 4, 34, 0)}${star(8, 34, 18, 160)}${star(92, 30, 22, 280)}${dots}</div>
     <h2 id="bdT" class="serif" style="font-size:30px;line-height:1.1;font-weight:600;margin:0">Selamat ulang tahun, <span data-raw>${esc(m.panggilan || m.nama)}</span></h2>
     <p class="small mut" style="margin:0">Keluarga GPIA Blessings bersyukur untuk hidup Anda.</p>
-    <blockquote data-raw style="margin:6px 0 0;padding:16px;border-radius:18px;background:rgba(var(--g),0.08);border:1px solid rgba(var(--g),0.2)"><p class="serif" style="margin:0;font-style:italic;font-size:17px;line-height:1.5">${esc(en ? a.en : a.id)}</p><span class="small" style="display:block;margin-top:8px;color:var(--gold);font-weight:700">${esc(en ? a.refEn + ' (WEB)' : a.ref + ' (TB)')}</span></blockquote>
+    <blockquote data-raw style="margin:6px 0 0;padding:16px;border-radius:18px;background:rgba(var(--g),0.08);border:1px solid rgba(var(--g),0.2)"><p class="serif" style="margin:0;font-style:italic;font-size:17px;line-height:1.5">${esc(en ? a.en : a.id)}</p><span class="small" style="display:block;margin-top:8px;color:var(--gold);font-weight:700">${esc(en ? a.refEn + ' (WEB)' : a.ref + ' (TB)')}</span></blockquote>${en ? '' : '<span class="small mut">Dikutip dari ALKITAB (TB) © LAI 1974</span>'}
     <button class="btn p w" data-x>Amin, terima kasih</button></div>`;
   const prev = document.activeElement;
   const close = () => { el.classList.remove('on'); document.removeEventListener('keydown', key); setTimeout(() => { el.remove(); prev && prev.focus && prev.focus(); }, 300); };
@@ -1904,7 +1997,7 @@ function petugasSheet(tid, id) {
 function latihanSheet(tid, id, latId) {
   const T = tdat(tid), x = tib(tid, id); if (!x) return;
   const l = x.latihan.filter(y => y.id === latId)[0] || {};
-  const f = (n, lb, v, t) => `<label class="f"><span>${lb}</span><input class="in" name="${n}" type="${t || 'text'}" value="${esc(v || '')}"></label>`;
+  const f = (n, lb, v, t) => `<label class="f"><span>${lb}</span><input class="in" name="${n}" ${tipe(t)} value="${esc(v || '')}"></label>`;
   sheet(`<h2>${latId ? 'Ubah jadwal' : 'Jadwal ' + esc(T.latihan.toLowerCase())}</h2><span class="small mut" data-raw>${esc(T.nama)}, untuk ${esc(x.jenis || 'ibadah')} ${esc(dLong(x.tanggal))}</span>
     <div class="grid2">${f('tanggal', 'Tanggal', l.tanggal, 'date').replace('<input ', '<input data-req="Tanggal belum diisi." ')}${f('jam', 'Jam', l.jam, 'time')}</div>
     ${f('tempat', 'Tempat', l.tempat)}
@@ -1960,7 +2053,7 @@ V.notif = () => {
   if (!D) return '<div class="skel"></div>'; if (!me()) { go('#/masuk'); return ''; }
   const L = D.notif || [], lama = nSeen();
   setTimeout(() => { if (L[0] && L[0].waktu > nSeen()) { store.set('bh_nseen', L[0].waktu); kepalaRingkas(); } }, 400);
-  return `${topbar('Notifikasi', '#/beranda')}<header style="display:flex;flex-direction:column;gap:6px"><h1>Notifikasi</h1><span class="small mut">Notifikasi 60 hari terakhir, juga yang terlewat saat HP mati.</span></header>
+  return `${topbar('Notifikasi', '#/beranda')}<header style="display:flex;flex-direction:column;gap:6px"><h1>Notifikasi</h1><details class="inf"><summary aria-label="Penjelasan">i</summary><span class="small mut">Notifikasi 60 hari terakhir, juga yang terlewat saat HP mati.</span></details></header>
     ${L.length ? `<div class="card list">${L.map(n => `<a class="row notif${n.waktu > lama ? ' baru' : ''}" href="${/^\/[\w\/-]*$/.test(n.go || '') ? '#' + esc(n.go) : '#/beranda'}"><span class="icb">${ic(NIKON[n.jenis] || 'bell')}</span><span class="grow"><span class="t" data-raw>${esc(n.judul)}</span>${n.isi ? `<span class="s" data-raw>${esc(n.isi)}</span>` : ''}<span class="xs dim">${esc(waktuRel(n.waktu))}</span></span>${n.waktu > lama ? '<span class="ndot" aria-label="Baru"></span>' : ''}</a>`).join('')}</div>`
       : '<div class="card empty">Belum ada notifikasi. Warta baru, pengingat ibadah, dan tugas pelayanan akan muncul di sini.</div>'}`;
 };
@@ -2106,7 +2199,7 @@ function kasRingkas(K) {
     <section class="sec"><h2>Menunggu persetujuan</h2>${K.menunggu.length ? `<div class="card list">${K.menunggu.map(g => `<button class="row" data-hg="${esc(g.grup)}">${dateBox(g.tanggal)}<span class="grow"><span class="t">${esc(ibNama(g.ibadah_id) || 'Persembahan')} · ${rp(g.total)}</span><span class="s">Dihitung <span data-raw>${esc(g.olehNama || '?')}</span>${g.saksi ? ` bersama <span data-raw>${esc(g.saksi)}</span>` : ''}</span></span>${ic('chev')}</button>`).join('')}</div>` : '<div class="card empty">Tidak ada pengajuan yang menunggu.</div>'}</section>`;
 }
 function kasPenghitung(K) {
-  return `<header style="display:flex;flex-direction:column;gap:6px"><h1>Hitung persembahan</h1><span class="small mut">Masukkan hasil hitung persembahan ibadah. Bendahara akan memeriksa dan menyetujui.</span></header>
+  return `<header style="display:flex;flex-direction:column;gap:6px"><h1>Hitung persembahan</h1><details class="inf"><summary aria-label="Penjelasan">i</summary><span class="small mut">Masukkan hasil hitung persembahan ibadah. Bendahara akan memeriksa dan menyetujui.</span></details></header>
     <button class="btn p w" data-act="hitungbaru">${ic('plus')}Input hasil hitung</button>
     <section class="sec"><h2>Pengajuan saya</h2>${K.hitungSaya.length ? `<div class="card list">${K.hitungSaya.map(g => `<button class="row" data-hg="${esc(g.grup)}">${dateBox(g.tanggal)}<span class="grow"><span class="t">${esc(ibNama(g.ibadah_id) || 'Persembahan')} · ${rp(g.total)}</span>${g.status === 'dikembalikan' && g.catatan ? `<span class="s" data-raw>Catatan bendahara: ${esc(g.catatan)}</span>` : `<span class="s">${g.rincian.length} jenis persembahan</span>`}</span>${statusPill(g.status)}</button>`).join('')}</div>` : '<div class="card empty">Belum ada pengajuan.</div>'}</section>`;
 }
@@ -2138,7 +2231,7 @@ function kasLaporan(K, c, p) {
     ${L.perIbadah.length ? `<section class="sec"><h2>Persembahan per ibadah</h2><div class="card list">${L.perIbadah.map(g => `<div class="row">${dateBox(g.tanggal)}<span class="grow"><span class="t">${esc(g.jenis || 'Ibadah')}</span></span><b>${rp(g.total)}</b></div>`).join('')}</div></section>` : ''}
     ${L.atasNama.jumlah ? `<p class="hint">Termasuk ${L.atasNama.jumlah} persembahan atas nama, total ${rp(L.atasNama.total)}${K.nama ? '' : '. Rinciannya hanya bisa dilihat bendahara dan gembala'}.</p>` : ''}
     <div class="grid2"><button class="btn s" data-act="kascsv">${ic('download')}Unduh Excel</button><button class="btn s" data-act="kascetak">${ic('news')}Cetak / PDF</button></div>
-    ${kasMode === 'minggu' ? `<section class="card pad" style="display:flex;flex-direction:column;gap:10px"><b>Total minggu ini untuk warta</b><span class="small mut">Jemaat melihat satu angka saja: total pemasukan minggu ini (${esc(p.label)}), tanpa rincian dan tanpa nama.</span>
+    ${kasMode === 'minggu' ? `<section class="card pad" style="display:flex;flex-direction:column;gap:10px"><b>Total minggu ini untuk warta</b><details class="inf"><summary aria-label="Penjelasan">i</summary><span class="small mut">Jemaat melihat satu angka saja: total pemasukan minggu ini (${esc(p.label)}), tanpa rincian dan tanpa nama.</span></details>
       ${umum ? `<span class="small">Sedang tampil di warta: <b>${rp(umum.total)}</b> (${esc(dShort(umum.dari))} – ${esc(dShort(umum.sampai))})</span>` : ''}
       <div class="grid2"><button class="btn p" data-act="kasumum" data-m="${esc(p.sampai)}">Umumkan ${rp(L.masuk)}</button>${umum ? '<button class="btn s" data-act="kasumumtarik">Tarik dari warta</button>' : ''}</div></section>` : `<p class="hint">Untuk mengumumkan total mingguan di warta, pilih periode Minggu.</p>`}`;
 }
@@ -2268,6 +2361,41 @@ const rail = (judul, sub, more, items) => items.length ? `<section class="sec ra
 const media = (v, alt, fb) => fotoSrc(v) ? `<span class="rmed"><img class="pbg" ${fotoAttr(v, 300)} alt="" aria-hidden="true"><img class="pfg" ${fotoAttr(v, 700)} alt="${esc(alt)}" loading="lazy"></span>` : `<span class="rmed rph">${fb}</span>`;
 const tglBesar = t => { const d = pd(t); return `<b class="serif" style="font-size:52px;line-height:1;color:var(--gold)">${d.getDate()}</b><span style="font-size:13px;font-weight:700;letter-spacing:.06em;color:rgba(255,255,255,.8)">${esc(B_()[d.getMonth()].slice(0, 3))}</span>`; };
 // Scroll reveal ke samping: kartu di kanan masih redup dan kecil, lalu terbuka mengikuti geseran jari
+const lipatBuka = new Set();
+function lipatPengaturan() {
+  const pf = $('#pf'), simpan = pf && pf.querySelector('[data-act=simpanprofil]');
+  if (!simpan || simpan.dataset.first || pf.querySelector('.lipat')) return;
+  // saklar ulang tahun ikut bagian Tanggal penting
+  const sw = pf.querySelector('[data-sw]'), h2 = [...pf.querySelectorAll(':scope>h2')];
+  if (sw && h2[2]) pf.insertBefore(sw.parentElement, h2[2]);
+  const buat = (h, isi) => {
+    const d = document.createElement('details'), sm = document.createElement('summary'), w = document.createElement('div'), k = h.textContent;
+    d.className = 'card lipat'; w.className = 'lipat-isi'; d.open = lipatBuka.has(k);
+    d.addEventListener('toggle', () => d.open ? lipatBuka.add(k) : lipatBuka.delete(k));
+    h.before(d); h.removeAttribute('style'); sm.append(h); w.append(...isi); d.append(sm, w);
+  };
+  [...pf.querySelectorAll(':scope>h2')].forEach(h => { const isi = []; for (let n = h.nextElementSibling; n && n.tagName !== 'H2' && n !== simpan && !n.classList.contains('lipat'); n = n.nextElementSibling) isi.push(n); buat(h, isi); });
+  const aman = [...app.querySelectorAll('section.sec>h2')].pop();
+  if (aman) buat(aman, [aman.nextElementSibling]);
+}
+// tombol scan melayang (HP): hanya selama jam absen, hilang setelah tercatat hadir
+function tombolScan(r0) {
+  const b = $('#scanfab'), ib = token && D && r0 !== 'p' && r0 !== 'masuk' && r0 !== 'profil' && !(r0 === 'khotbah' && route()[1]) && (D.ibadah || []).find(x => x.absen && !x.hadir);
+  b.hidden = !ib; if (!ib) return;
+  b.dataset.ibid = ib.id; b.innerHTML = `${ic('scan')}<span>Scan hadir</span>`; trDom(b);
+}
+function pasangSejarah() {
+  const g = $('.tl'), c = $('.sjt'); if (!g || !c) return;
+  let aktif = 0;
+  g.addEventListener('scroll', () => {
+    const kiri = g.scrollLeft, kartu = [...g.children];
+    let n = kiri >= g.scrollWidth - g.clientWidth - 2 ? kartu.length - 1 : 0;
+    if (!n) kartu.forEach((k, j) => { if (k.offsetLeft - g.offsetLeft - 18 <= kiri + k.offsetWidth / 2) n = j; });
+    if (n === aktif) return; aktif = n;
+    [...c.children].forEach((b, j) => b.setAttribute('aria-pressed', j === n));
+    const b = c.children[n]; c.scrollTo({ left: b.offsetLeft - c.offsetLeft - (c.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' });
+  }, { passive: true });
+}
 function pasangGeser() {
   app.querySelectorAll('.rails').forEach(baris => {
     const kartu = [...baris.children];
@@ -2278,8 +2406,8 @@ function pasangGeser() {
       kartu.forEach(k => {
         const r = k.getBoundingClientRect(), tampak = Math.max(0, Math.min(1, (kanan - r.left) / r.width));
         const p = geser ? Math.max(0, Math.min(1, (tampak - .5) / .5)) : 1;
-        k.style.setProperty('--rs', (.9 + .1 * p).toFixed(3)); k.style.setProperty('--ro', (.45 + .55 * p).toFixed(3));
-        k.style.setProperty('--rz', (1.18 - .18 * p).toFixed(3)); k.style.setProperty('--rtx', (.3 + .7 * p).toFixed(3));
+        k.style.setProperty('--rs', (.95 + .05 * p).toFixed(3)); k.style.setProperty('--ro', (.6 + .4 * p).toFixed(3));
+        k.style.setProperty('--rz', (1.1 - .1 * p).toFixed(3)); k.style.setProperty('--rtx', (.5 + .5 * p).toFixed(3));
       });
     };
     baris.onscroll = () => { if (!tunggu) { tunggu = true; requestAnimationFrame(hitung); } };
@@ -2289,10 +2417,10 @@ function pasangGeser() {
 function railsBeranda() {
   const ib = (D.ibadah || []).map(x => `<a class="rcard" href="#/ibadah">${media(x.banner, 'Poster ' + (x.tema || x.jenis || ''), tglBesar(x.tanggal))}<span class="rt"><b data-raw>${esc(x.tema || x.jenis || 'Ibadah')}</b><span>${esc(dShort(x.tanggal))}${x.jam ? ' · ' + esc(jam(x.jam)) : ''}${x.tempat ? ' · <span data-raw>' + esc(x.tempat) + '</span>' : ''}</span></span></a>`);
   const ac = (D.acara || []).map(x => `<a class="rcard" href="#/acara/${esc(x.id)}">${media(x.poster, 'Poster ' + x.judul, tglBesar(x.tanggal))}${x.daftar ? `<span class="rbadge">${x.saya ? 'Terdaftar' : 'Daftar'}</span>` : ''}<span class="rt"><b data-raw>${esc(x.judul)}</b><span>${esc(dShort(x.tanggal))}${x.tempat ? ' · <span data-raw>' + esc(x.tempat) + '</span>' : ''}</span></span></a>`);
-  const kh = (D.khotbah || []).map(x => `<a class="rcard lebar" href="${esc(safeUrl(x.link))}" target="_blank" rel="noopener">${media(x.gambar, x.judul, ic('play'))}<span class="rplay" aria-hidden="true">${ic('play')}</span><span class="rt"><b data-raw>${esc(x.judul)}</b><span data-raw>${esc([x.pengkhotbah, x.tanggal ? dShort(x.tanggal) : ''].filter(Boolean).join(' · '))}</span></span></a>`);
+  const kh = (D.khotbah || []).slice(0, 6).map(x => `<a class="rcard lebar" ${khHref(x)}>${media(x.gambar, x.judul, ic('play'))}<span class="rplay" aria-hidden="true">${ic('play')}</span><span class="rt"><b data-raw>${esc(x.judul)}</b><span data-raw>${esc([x.pengkhotbah, x.tanggal ? dShort(x.tanggal) : ''].filter(Boolean).join(' · '))}</span></span></a>`);
   return rail('Jadwal ibadah', 'Ibadah dan tempatnya minggu-minggu ini.', '<a href="#/ibadah">Semua</a>', ib)
     + rail('Acara', 'Informasi dan pendaftaran acara gereja.', '', ac)
-    + rail('Rekaman khotbah', 'Dengarkan lagi firman yang sudah disampaikan.', '', kh);
+    + rail('Rekaman khotbah', 'Dengarkan lagi firman yang sudah disampaikan.', '<a href="#/khotbah">Semua</a>', kh);
 }
 /* ---------- kaki halaman: info gereja ---------- */
 function kaki() {
@@ -2346,14 +2474,14 @@ P_.acara = () => {
 };
 function acaraSheet(id) {
   const x = (D.acara || []).filter(y => y.id === id)[0] || {};
-  const f = (n, l, v, t, h) => `<label class="f"><span>${l}</span><input class="in" name="${n}" type="${t || 'text'}" value="${esc(v || '')}">${h ? `<span class="hint">${h}</span>` : ''}</label>`;
+  const f = (n, l, v, t, h) => `<label class="f"><span>${l}</span><input class="in" name="${n}" ${tipe(t)} value="${esc(v || '')}">${h ? `<span class="hint">${h}</span>` : ''}</label>`;
   sheet(`<h2>${id ? 'Ubah acara' : 'Acara baru'}</h2>
     ${f('judul', 'Nama acara', x.judul).replace('<input ', '<input data-req="Nama acara belum diisi." ')}
     <div class="grid2">${f('tanggal', 'Tanggal', x.tanggal, 'date').replace('<input ', '<input data-req="Tanggal belum diisi." ')}${f('jam', 'Jam', x.jam, 'time')}</div>
     ${f('tempat', 'Tempat', x.tempat)}${f('maps', 'Link Google Maps', x.maps, 'url', 'Untuk tombol Arah (boleh dikosongkan)')}
     ${f('link', 'Link acara online (Zoom atau lainnya)', x.link, 'url', 'Boleh dikosongkan. Hanya terlihat oleh jemaat yang sudah masuk. Harus diawali https://')}
     <label class="f"><span>Keterangan</span><textarea class="in" name="isi" maxlength="2000">${esc(x.isi || '')}</textarea></label>
-    <div class="f"><span>Sesi (untuk acara yang terdiri dari beberapa sesi)</span><div id="sesiBox" style="display:flex;flex-direction:column;gap:10px"></div><button type="button" class="btn s sm" id="sesiTambah" style="align-self:flex-start">${ic('plus')}Tambah sesi</button><span class="hint">Contoh: Sesi 1, 21.00 sampai 00.00. Untuk selesai tengah malam isi 00:00.</span></div>
+    <div class="f"><span>Sesi (untuk acara yang terdiri dari beberapa sesi)</span><div id="sesiBox" style="display:flex;flex-direction:column;gap:10px"></div><button type="button" class="btn s sm" id="sesiTambah" style="align-self:flex-start">${ic('plus')}Tambah sesi</button><details class="inf"><summary aria-label="Penjelasan">i</summary><span class="hint">Contoh: Sesi 1, 21.00 sampai 00.00. Untuk selesai tengah malam isi 00:00.</span></details></div>
     <div class="f"><span>Poster</span><div style="display:flex;align-items:center;gap:14px"><span id="posterView" style="flex:none;width:64px;height:80px;border-radius:12px;overflow:hidden;border:1.5px dashed rgba(var(--g),0.4);display:flex;align-items:center;justify-content:center;color:var(--mut)">${fotoSrc(x.poster) ? `<img ${fotoAttr(x.poster, 300)} alt="" style="width:100%;height:100%;object-fit:cover">` : ic('cam')}</span><label class="btn s sm" style="cursor:pointer">${ic('cam')}<span>${fotoSrc(x.poster) ? 'Ganti poster' : 'Pilih poster'}</span><input type="file" accept="image/*,.heic,.heif" class="sr" id="posterIn"></label></div></div>
     <div class="card" style="padding:4px 16px"><button type="button" class="sw" role="switch" aria-checked="${!!x.daftar}" data-sw="daftar"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><b style="font-size:15px">Pendaftaran lewat aplikasi</b><span class="xs mut">Jemaat bisa menekan "Daftar"</span></span><span class="k"></span></button>
       ${id ? '' : `<button type="button" class="sw" role="switch" aria-checked="true" data-sw="kirim"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><b style="font-size:15px">Kirim notifikasi ke HP jemaat</b><span class="xs mut">Saat acara disimpan</span></span><span class="k"></span></button>`}</div>
@@ -2366,7 +2494,7 @@ function acaraSheet(id) {
     let sesi = (x.sesi || []).map(q => ({ nama: q.nama, mulai: q.mulai, selesai: q.selesai }));
     const sesiBox = sh.querySelector('#sesiBox'), sesiTambah = sh.querySelector('#sesiTambah');
     const sesiGambar = () => {
-      sesiBox.innerHTML = sesi.map((q, n) => `<div class="card pad" style="display:flex;flex-direction:column;gap:8px;padding:12px"><div style="display:flex;gap:8px"><input class="in" data-sn="${n}" placeholder="Nama sesi, misalnya Sesi 1" maxlength="60" value="${esc(q.nama || '')}" style="flex:1;min-width:0"><button type="button" class="btn s sm" data-sx="${n}" aria-label="Hapus sesi ${n + 1}">${ic('x')}</button></div><div class="grid2"><label class="f"><span>Mulai</span><input class="in" type="time" data-sm="${n}" value="${esc(q.mulai || '')}"></label><label class="f"><span>Selesai</span><input class="in" type="time" data-se="${n}" value="${esc(q.selesai || '')}"></label></div></div>`).join('');
+      sesiBox.innerHTML = sesi.map((q, n) => `<div class="card pad" style="display:flex;flex-direction:column;gap:8px;padding:12px"><div style="display:flex;gap:8px"><input class="in" data-sn="${n}" placeholder="Nama sesi, misalnya Sesi 1" maxlength="60" value="${esc(q.nama || '')}" style="flex:1;min-width:0"><button type="button" class="btn s sm" data-sx="${n}" aria-label="Hapus sesi ${n + 1}">${ic('x')}</button></div><div class="grid2"><label class="f"><span>Mulai</span><input class="in" type="text" inputmode="numeric" maxlength="5" placeholder="17:00" autocomplete="off" data-jam data-sm="${n}" value="${esc(q.mulai || '')}"></label><label class="f"><span>Selesai</span><input class="in" type="text" inputmode="numeric" maxlength="5" placeholder="17:00" autocomplete="off" data-jam data-se="${n}" value="${esc(q.selesai || '')}"></label></div></div>`).join('');
       sesiTambah.style.display = sesi.length >= 6 ? 'none' : '';
     };
     const sesiBaca = () => { sesiBox.querySelectorAll('[data-sn]').forEach(e => { sesi[+e.dataset.sn].nama = e.value; }); sesiBox.querySelectorAll('[data-sm]').forEach(e => { sesi[+e.dataset.sm].mulai = e.value; }); sesiBox.querySelectorAll('[data-se]').forEach(e => { sesi[+e.dataset.se].selesai = e.value; }); };
@@ -2388,15 +2516,16 @@ function acaraSheet(id) {
 }
 function khotbahSheet(id) {
   const x = (D.khotbah || []).filter(y => y.id === id)[0] || {};
-  const f = (n, l, v, t, h) => `<label class="f"><span>${l}</span><input class="in" name="${n}" type="${t || 'text'}" value="${esc(v || '')}">${h ? `<span class="hint">${h}</span>` : ''}</label>`;
+  const f = (n, l, v, t, h) => `<label class="f"><span>${l}</span><input class="in" name="${n}" ${tipe(t)} value="${esc(v || '')}">${h ? `<span class="hint">${h}</span>` : ''}</label>`;
   sheet(`<h2>${id ? 'Ubah rekaman' : 'Rekaman khotbah'}</h2>
     ${f('judul', 'Judul khotbah', x.judul).replace('<input ', '<input data-req="Judul belum diisi." ')}${f('pengkhotbah', 'Pengkhotbah', x.pengkhotbah)}${f('tanggal', 'Tanggal', x.tanggal, 'date')}
-    ${f('link', 'Link rekaman', x.link, 'url', 'YouTube, Spotify, atau Google Drive. Gambar YouTube muncul otomatis.').replace('<input ', '<input data-req="Link rekaman belum diisi." ')}
+    ${f('link', 'Link rekaman', String(x.link || '').replace(/#tegak$/, ''), 'url', 'YouTube, Spotify, atau Google Drive. Gambar YouTube muncul otomatis.').replace('<input ', '<input data-req="Link rekaman belum diisi." ')}
+    <label class="f"><span>Bentuk video</span><select class="in" name="bentuk"><option value="tegak"${!id || khTegak(x) ? ' selected' : ''}>Tegak</option><option value="datar"${id && !khTegak(x) ? ' selected' : ''}>Mendatar</option></select></label>
     <div class="f"><span>Gambar (opsional)</span><div style="display:flex;align-items:center;gap:14px"><span id="posterView" style="flex:none;width:96px;height:54px;border-radius:10px;overflow:hidden;border:1.5px dashed rgba(var(--g),0.4);display:flex;align-items:center;justify-content:center;color:var(--mut)">${fotoSrc(x.gambar) ? `<img ${fotoAttr(x.gambar, 300)} alt="" style="width:100%;height:100%;object-fit:cover">` : ic('cam')}</span><label class="btn s sm" style="cursor:pointer">${ic('cam')}<span>Pilih gambar</span><input type="file" accept="image/*,.heic,.heif" class="sr" id="posterIn"></label></div></div>
     <button class="btn p w" data-save>Simpan</button>${id ? holdBtn('Tahan untuk hapus', 'data-del style="width:100%"', 'Hapus rekaman ini?') : ''}`, (sh, close) => {
     const v = n => sh.querySelector(`[name=${n}]`).value; let gambar = null;
     sh.querySelector('#posterIn').addEventListener('change', async e => { const fl = e.target.files[0]; if (!fl) return; try { gambar = await kecilkan(fl, 1280); sh.querySelector('#posterView').innerHTML = `<img class="pop" src="${gambar}" alt="" style="width:100%;height:100%;object-fit:cover">`; } catch (err) { toast(err.message); } });
-    sh.querySelector('[data-save]').addEventListener('click', e => busy(e.currentTarget, async () => { checkReq(sh); setData(await api('khotbah_simpan', { data: { id, judul: v('judul'), pengkhotbah: v('pengkhotbah'), tanggal: v('tanggal'), link: v('link'), gambar } })); setTimeout(() => { close(); render(); }, 700); }));
+    sh.querySelector('[data-save]').addEventListener('click', e => busy(e.currentTarget, async () => { checkReq(sh); setData(await api('khotbah_simpan', { data: { id, judul: v('judul'), pengkhotbah: v('pengkhotbah'), tanggal: v('tanggal'), link: v('link').trim().replace(/#.*$/, '') + (v('bentuk') === 'tegak' ? '#tegak' : ''), gambar } })); setTimeout(() => { close(); render(); }, 700); }));
     const del = sh.querySelector('[data-del]');
     del && holdable(del, async () => { try { setData(await api('khotbah_hapus', { id })); close(); render(); toast('Rekaman dihapus', true); } catch (err) { toast(err.message); } });
   });
@@ -2484,7 +2613,7 @@ function akunMenu() {
 }
 /* ---------- kepala ringkas & menu bawah saat digulir ---------- */
 const JUDUL = { notif: 'Notifikasi', tugas: 'Tugas saya', beranda: 'GPIA Blessings', ibadah: 'Ibadah', warta: 'Warta', layanan: 'Layanan', doa: 'Pokok doa', lainnya: 'Lainnya', tentang: 'Tentang gereja', persembahan: 'Persembahan', riwayat: 'Riwayat ibadah', akun: 'Akun saya', pengaturan: 'Pengaturan akun', acara: 'Acara', jenis: 'Jenis ibadah', sejarah: 'Sejarah kami', renungan: 'Renungan harian', p: 'Mode pelayanan' };
-const BALIK = { jenis: '#/tentang', sejarah: '#/tentang', renungan: '#/beranda', notif: '#/beranda', tugas: '#/lainnya', akun: '#/lainnya', pengaturan: '#/lainnya', tentang: '#/lainnya', persembahan: '#/lainnya', riwayat: '#/ibadah', acara: '#/beranda', doa: '#/layanan' };
+const BALIK = { jenis: '#/tentang', sejarah: '#/tentang', renungan: '#/beranda', notif: '#/beranda', tugas: '#/lainnya', akun: '#/lainnya', pengaturan: '#/lainnya', tentang: '#/lainnya', persembahan: '#/lainnya', riwayat: '#/ibadah', khotbah: '#/ibadah', acara: '#/beranda', doa: '#/layanan' };
 function kepalaRingkas() {
   const h = $('#chead'); if (!h) return; const r = route(); h.dataset.s = String(scrollY > 56);
   const m = me(), back = r[0] === 'p' && r[2] ? '#/p/' + r.slice(1, -1).join('/') : depthOf(r) > 0 || r[0] === 'doa' ? balikKe(BALIK[r[0]] || '#/beranda') : '';
@@ -2556,7 +2685,7 @@ P_.ibadah = () => {
   if (!can('kelola_ibadah')) return noAccess();
   const list = D.ibadah || [];
   return `<header style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px"><h1>Kelola ibadah</h1><button class="btn p sm" data-ib="">${ic('plus')}Tambah</button></header>
-    <p class="hint" style="margin:-14px 0 0">Bagian yang kosong tampil "menyusul" di aplikasi jemaat. Konfirmasi hadir dibuka otomatis setiap Kamis sebelum ibadah.</p>
+    <details class="inf" style="margin:-14px 0 0"><summary aria-label="Penjelasan">i</summary><p class="hint" style="margin:8px 0 0">Bagian yang kosong tampil "menyusul" di aplikasi jemaat. Konfirmasi hadir dibuka otomatis setiap Kamis sebelum ibadah.</p></details>
     ${list.length ? `<div class="card list">${list.map(x => `<button class="row" data-ib="${esc(x.id)}">${dateBox(x.tanggal)}<span class="grow"><span class="t">${esc(x.tema || x.jenis || 'Ibadah')}</span><span class="s">${esc([x.jenis, jam(x.jam), x.tempat || 'tempat belum diisi'].filter(Boolean).join(' · '))}</span></span>${x.jumlahIkut != null ? `<span class="meta">${x.jumlahIkut} ikut</span>` : ''}</button>`).join('')}</div>` : '<div class="card empty">Belum ada jadwal ibadah. Tekan Tambah.</div>'}`;
 };
 P_.pesan = () => {
@@ -2579,11 +2708,11 @@ function renunganSheet(id) {
   sheet(`<h2>${x ? 'Ubah renungan' : 'Tulis renungan'}</h2>
     <label class="f"><span>Tanggal tayang</span><input class="in" type="date" name="tanggal" value="${esc(tgl)}" data-req="Tanggal renungan belum diisi."></label>
     <label class="f"><span>Judul</span><input class="in" name="judul" maxlength="120" value="${esc(x ? x.judul : '')}" data-req="Judul renungan belum diisi."></label>
-    <label class="f"><span>Ayat</span><input class="in" name="ayat" maxlength="120" value="${esc(x ? x.ayat : '')}" placeholder="Contoh: Yohanes 1:5"><span class="hint">Tulis rujukan ayatnya saja. Isi ayat boleh ditulis di dalam renungan.</span></label>
+    <label class="f"><span>Ayat</span><input class="in" name="ayat" maxlength="120" value="${esc(x ? x.ayat : '')}" placeholder="Contoh: Yohanes 1:5"><details class="inf"><summary aria-label="Penjelasan">i</summary><span class="hint">Tulis rujukan ayatnya saja. Isi ayat boleh ditulis di dalam renungan.</span></details></label>
     <label class="f"><span>Isi renungan</span><textarea class="in" name="isi" maxlength="4000" style="min-height:220px" data-req="Isi renungan belum diisi.">${esc(x ? x.isi : '')}</textarea></label>
     <div class="f"><span>Foto di atas renungan (boleh dikosongkan)</span><div data-rnpv></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap"><label class="btn s sm upl">${ic('cam')}<span data-rnlbl>Pilih foto</span><input type="file" accept="image/*,.heic,.heif" class="sr" data-rnfile></label><button type="button" class="btn s sm" data-rnhapus>Hapus foto</button></div>
-      <span class="hint">Foto mendatar paling pas. Pakai foto gereja sendiri atau gambar yang boleh dipakai bebas.</span></div>
+      <details class="inf"><summary aria-label="Penjelasan">i</summary><span class="hint">Foto mendatar paling pas. Pakai foto gereja sendiri atau gambar yang boleh dipakai bebas.</span></details></div>
     <label class="f"><span>Doa (boleh dikosongkan)</span><textarea class="in" name="doa" maxlength="600">${esc(x ? x.doa : '')}</textarea></label>
     <div class="card" style="padding:4px 16px"><button class="sw" role="switch" aria-checked="false" data-sw="kirim"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><b style="font-size:15px">Kirim notifikasi ke jemaat</b><span class="xs mut">Hanya terkirim kalau tanggalnya hari ini atau sudah lewat.</span></span><span class="k"></span></button></div>
     <button class="btn p w" data-save>Simpan</button>${x ? holdBtn('Tahan untuk hapus renungan', 'data-del style="width:100%"', 'Hapus renungan "' + x.judul + '"?') : ''}`, (sh, close) => {
@@ -2613,7 +2742,7 @@ function renunganSheet(id) {
   });
 }
 const INFO_F = [['nama_gereja', 'Nama gereja'], ['kota', 'Kota'], ['tentang', 'Tentang kami', 'ta', 'Paragraf singkat atau sejarah gereja'], ['visi', 'Visi', 'ta'],
-  ['misi', 'Misi', 'ta', 'Satu misi per baris'], ['gembala', 'Nama gembala'], ['gembala_info', 'Keterangan gembala', 'ta'], ['pengurus', 'Pengurus', 'ta', 'Satu orang per baris: Nama | Jabatan. Contoh: Budi Santoso | Ketua majelis'], ['jenis_info', 'Penjelasan jenis ibadah', 'ta', 'Satu per baris: Jenis | penjelasan. Contoh: Ibadah raya | Seluruh jemaat berkumpul untuk memuji dan mendengar Firman. Jenis: Ibadah raya, Ibadah doa, Ibadah keluarga, Youth, Sekolah minggu, Ibadah khusus'], ['ibadah_rutin', 'Ibadah rutin', 'ta', 'Satu jadwal per baris, misalnya: Ibadah raya: Minggu, 17.00 WIB'],
+  ['misi', 'Misi', 'ta', 'Satu misi per baris'], ['gembala', 'Nama gembala'], ['gembala_info', 'Keterangan gembala', 'ta'], ['ayat_ultah', 'Ayat ulang tahun (bergantian)', 'ta', 'Satu ayat per baris: Rujukan | isi ayat (TB). Ambil ayat yang memberi semangat dan harapan. Kalau kosong, dipakai 3 ayat bawaan.'], ['pengurus', 'Gembala & Pengerja', 'ta', 'Satu orang per baris: Nama | Jabatan. Contoh: Budi Santoso | Ketua majelis'], ['jenis_info', 'Penjelasan jenis ibadah', 'ta', 'Satu per baris: Jenis | penjelasan. Contoh: Ibadah raya | Seluruh jemaat berkumpul untuk memuji dan mendengar Firman. Jenis: Ibadah raya, Ibadah doa, Ibadah keluarga, Youth, Sekolah minggu, Ibadah khusus'], ['ibadah_rutin', 'Ibadah rutin', 'ta', 'Satu jadwal per baris, misalnya: Ibadah raya: Minggu, 17.00 WIB'],
   ['pengakuan_iman', 'Pengakuan iman', 'ta'], ['wa_sekretariat', 'WhatsApp sekretariat', 'tel'], ['email', 'Email gereja', 'email'], ['alamat_sekretariat', 'Alamat sekretariat'],
   ['instagram', 'Link Instagram', 'url'], ['youtube', 'Link YouTube', 'url'], ['facebook', 'Link Facebook', 'url']];
 P_.profil = () => {
@@ -2625,12 +2754,12 @@ P_.profil = () => {
     <div class="wide"><div>
     <section class="sec"><h2>Foto sampul</h2><div class="card pad slot">
       ${fotoSrc(i.foto_sampul) ? `<img class="cover" ${fotoAttr(i.foto_sampul, 1200)} alt="Foto sampul">` : '<div class="ph">Belum ada foto sampul</div>'}
-      <span class="hint">Foto jemaat saat ibadah atau kebersamaan. Foto mendatar paling pas.</span>
+      <details class="inf"><summary aria-label="Penjelasan">i</summary><span class="hint">Foto jemaat saat ibadah atau kebersamaan. Foto mendatar paling pas.</span></details>
       <div style="display:flex;gap:10px;flex-wrap:wrap">${pick('sampul', fotoSrc(i.foto_sampul) ? 'Ganti foto' : 'Pilih foto')}${i.foto_sampul ? holdBtn('Tahan untuk hapus', 'data-fdel="sampul" data-fid2="' + esc(i.foto_sampul) + '"', 'Hapus foto sampul?') : ''}</div></div></section>
     <section class="sec"><h2>Foto gembala</h2><div class="card pad" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
       <span class="av" style="width:80px;height:80px;font-size:24px">${fotoSrc(i.foto_gembala) ? `<img ${fotoAttr(i.foto_gembala, 300)} alt="Foto gembala">` : esc(initials(i.gembala || 'G'))}</span>
       <div style="display:flex;gap:10px;flex-wrap:wrap">${pick('gembala', fotoSrc(i.foto_gembala) ? 'Ganti foto' : 'Pilih foto')}${i.foto_gembala ? holdBtn('Tahan untuk hapus', 'data-fdel="gembala" data-fid2="' + esc(i.foto_gembala) + '"', 'Hapus foto gembala?') : ''}</div></div></section>
-    <section class="sec"><h2>Foto menu Layanan</h2><div class="card pad" style="display:flex;flex-direction:column;gap:12px"><div class="galg">${LAY.map(x => `<label class="upl lup" data-up="l_${x.k}" style="${fotoSrc(i['foto_l_' + x.k]) ? '' : ''}">${fotoSrc(i['foto_l_' + x.k]) ? `<img ${fotoAttr(i['foto_l_' + x.k], 300)} alt="">` : ic(x.ic)}<span>${esc(x.t)}</span><input type="file" accept="image/*,.heic,.heif" class="sr" data-slot="l_${x.k}"></label>`).join('')}</div><span class="hint">Ketuk kotak untuk memilih atau mengganti foto. Foto tegak atau persegi paling pas.</span></div></section>
+    <section class="sec"><h2>Foto menu Layanan</h2><div class="card pad" style="display:flex;flex-direction:column;gap:12px"><div class="galg">${LAY.map(x => `<label class="upl lup" data-up="l_${x.k}" style="${fotoSrc(i['foto_l_' + x.k]) ? '' : ''}">${fotoSrc(i['foto_l_' + x.k]) ? `<img ${fotoAttr(i['foto_l_' + x.k], 300)} alt="">` : ic(x.ic)}<span>${esc(x.t)}</span><input type="file" accept="image/*,.heic,.heif" class="sr" data-slot="l_${x.k}"></label>`).join('')}</div><details class="inf"><summary aria-label="Penjelasan">i</summary><span class="hint">Ketuk kotak untuk memilih atau mengganti foto. Foto persegi paling pas, objek utama di tengah, tanpa tulisan.</span></details></div></section>
     <section class="sec"><div class="sech"><h2>Galeri</h2><span class="small mut">${gal.length} dari 12 foto</span></div><div class="card pad" style="display:flex;flex-direction:column;gap:12px">
       <div class="galg">${gal.map((g, n) => `<button data-galedit="${n}" aria-label="Foto galeri ${n + 1}"><img ${fotoAttr(g, 400)} alt="" loading="lazy"></button>`).join('')}
       ${gal.length < 12 ? `<label class="upl" data-up="galeri">${ic('plus')}<span>Tambah foto</span><input type="file" accept="image/*,.heic,.heif" class="sr" data-slot="galeri" multiple></label>` : ''}</div>
@@ -2816,7 +2945,7 @@ function pengingatAwal(v) {
 }
 function ibadahSheet(id) {
   const x = (D.ibadah || []).filter(i => i.id === id)[0] || { jenis: 'Ibadah raya', jam: '10:00' };
-  const f = (n, l, v, t, h) => `<label class="f"><span>${l}</span><input class="in" name="${n}" type="${t || 'text'}" value="${esc(v || '')}">${h ? `<span class="hint">${h}</span>` : ''}</label>`;
+  const f = (n, l, v, t, h) => `<label class="f"><span>${l}</span><input class="in" name="${n}" ${tipe(t)} value="${esc(v || '')}">${h ? `<span class="hint">${h}</span>` : ''}</label>`;
   const pg0 = pengingatAwal(x.pengingat);
   sheet(`<h2>${id ? 'Ubah ibadah' : 'Tambah ibadah'}</h2>
     <label class="f"><span>Jenis</span><select class="in" name="jenis">${['Ibadah raya', 'Ibadah doa', 'Ibadah keluarga', 'Youth', 'Sekolah minggu', 'Ibadah khusus'].map(k => `<option value="${k}"${k === x.jenis ? ' selected' : ''}>${k}</option>`).join('')}</select></label>
@@ -2832,7 +2961,7 @@ function ibadahSheet(id) {
     <div class="f"><span>Pengingat ke jemaat</span>
       <select class="in" name="pmode"><option value="auto"${pg0.m === 'auto' ? ' selected' : ''}>Otomatis (besok jam 18.00)</option><option value="atur"${pg0.m === 'atur' ? ' selected' : ''}>Atur sendiri</option><option value="tanpa"${pg0.m === 'tanpa' ? ' selected' : ''}>Tanpa pengingat</option></select>
       <div id="pgBox" style="display:flex;flex-direction:column;gap:10px"></div>
-      <span class="hint" id="pgHint"></span></div>
+      <details class="inf"><summary aria-label="Penjelasan">i</summary><span class="hint" id="pgHint"></span></details></div>
     <button class="btn p w" data-save>Simpan</button>${id ? holdBtn('Tahan untuk hapus jadwal', 'data-del style="width:100%"', 'Hapus jadwal ' + (x.jenis || 'ibadah') + ' ' + dShort(x.tanggal) + '?') : ''}`, (sh, close) => {
     const v = n => sh.querySelector(`[name=${n}]`).value;
     let pgL = pg0.l.map(o => ({ h: o.h, j: o.j }));
@@ -2844,7 +2973,7 @@ function ibadahSheet(id) {
       if (m !== 'atur') { pgBox.innerHTML = ''; return; }
       pgBox.innerHTML = pgL.map((o, i) => `<div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;gap:8px;align-items:center">
         <select class="in" data-pgh="${i}" style="flex:1;min-width:0">${[0, 1, 2, 3, 4, 5, 6, 7].map(h => `<option value="${h}"${h === o.h ? ' selected' : ''}>${h === 0 ? 'Hari H' : h === 1 ? '1 hari sebelum' : h + ' hari sebelum'}</option>`).join('')}</select>
-        <input class="in" type="time" data-pgj="${i}" value="${esc(o.j)}" style="flex:0 0 142px;min-width:0;padding-left:12px;padding-right:10px"></div>
+        <input class="in" type="text" inputmode="numeric" maxlength="5" placeholder="17:00" autocomplete="off" data-jam data-pgj="${i}" value="${esc(o.j)}" style="flex:0 0 142px;min-width:0;padding-left:12px;padding-right:10px"></div>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="hint" data-pgl="${i}">${esc(pgLabel(o))}</span>
         ${pgL.length > 1 ? `<button type="button" class="ghost" data-pgx="${i}" style="color:var(--warn);padding:0 4px;display:flex;align-items:center;gap:4px">${ic('x')}<span>Hapus</span></button>` : ''}</div></div>`).join('') + (pgL.length < 3 ? `<button type="button" class="btn s sm" data-pgadd style="align-self:flex-start">${ic('plus')}<span>Tambah pengingat</span></button>` : '');
     };
@@ -2880,7 +3009,7 @@ function wartaSheet(id) {
     <label class="f"><span>Isi</span><textarea class="in" name="isi" maxlength="2000" style="min-height:140px">${esc(w.isi || '')}</textarea></label>
     <div class="f"><span>Foto (maksimal ${WARTA_FOTO_MAKS})</span><div class="wfe" data-wfe></div>
       <label class="btn s sm upl" data-wfadd style="align-self:flex-start">${ic('cam')}<span>Tambah foto</span><input type="file" accept="image/*,.heic,.heif" class="sr" multiple data-wfile></label>
-      <span class="hint">Foto pertama menjadi sampul. Foto baru diunggah saat Anda menekan tombol di bawah.</span></div>
+      <details class="inf"><summary aria-label="Penjelasan">i</summary><span class="hint">Foto pertama menjadi sampul. Foto baru diunggah saat Anda menekan tombol di bawah.</span></details></div>
     <label class="f"><span>Tayang</span><input class="in" name="tayang" type="datetime-local" value="${esc((w.tayang || '').slice(0, 16))}"><span class="hint">Kosongkan untuk langsung tayang</span></label>
     ${id ? '' : `<div class="card" style="padding:4px 16px"><button type="button" class="sw" role="switch" aria-checked="true" data-sw="kirim"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><b style="font-size:15px">Kirim notifikasi ke HP jemaat</b><span class="xs mut">Terkirim saat warta tayang</span></span><span class="k"></span></button></div>`}
     <button class="btn p w" data-save>${id ? 'Simpan' : 'Terbitkan'}</button>${id ? holdBtn('Tahan untuk hapus warta', 'data-del style="width:100%"', 'Hapus warta "' + (w.judul || '') + '"?') : ''}`, (sh, close) => {
@@ -2932,7 +3061,7 @@ P_.sejarah = () => {
     ${list.length ? `<div class="card list">${list.map((x, n) => `<div class="row" style="align-items:center"><button class="grow" data-act="sjedit" data-id="${esc(x.id)}" style="display:flex;flex-direction:column;gap:2px;text-align:left;background:none;border:0;padding:0;color:inherit;font:inherit"><span class="eyebrow">${esc(x.tahun || 'Tanpa tahun')}${x.foto.length ? ' · ' + x.foto.length + ' foto' : ''}</span><span class="t">${esc(x.judul)}</span></button>
       <span style="display:flex;gap:4px"><button class="btn s sm" data-act="sjurut" data-id="${esc(x.id)}" data-arah="naik" aria-label="Naikkan: ${esc(x.judul)}"${n === 0 ? ' disabled' : ''}>${ic('chevd', 'flip')}</button><button class="btn s sm" data-act="sjurut" data-id="${esc(x.id)}" data-arah="turun" aria-label="Turunkan: ${esc(x.judul)}"${n === list.length - 1 ? ' disabled' : ''}>${ic('chevd')}</button></span></div>`).join('')}</div>
       <a class="btn s w" href="#/sejarah">Lihat seperti yang dilihat jemaat</a>`
-    : `<div class="card empty" style="display:flex;flex-direction:column;gap:12px;align-items:center"><span>Belum ada babak sejarah.</span><button class="btn p sm" data-act="sjcontoh">Isi dari cerita gereja</button><span class="hint">Berisi 8 babak dari cerita JFC sampai sekarang. Bisa diubah atau dihapus.</span></div>`}`;
+    : `<div class="card empty" style="display:flex;flex-direction:column;gap:12px;align-items:center"><span>Belum ada babak sejarah.</span><button class="btn p sm" data-act="sjcontoh">Isi dari cerita gereja</button><details class="inf"><summary aria-label="Penjelasan">i</summary><span class="hint">Berisi 8 babak dari cerita JFC sampai sekarang. Bisa diubah atau dihapus.</span></details></div>`}`;
 };
 function sejarahSheet(id) {
   const x = (D.sejarah || []).filter(i => i.id === id)[0] || null;
@@ -3007,8 +3136,8 @@ P_.akses = () => {
   if (!aksesCache) { api('akses_daftar').then(j => { aksesCache = j; render(); }).catch(e => toast(e.message)); return '<h1>Atur akses</h1><div class="skel"></div>'; }
   const keys = Object.keys(aksesCache.menu).filter(k => k !== 'atur_akses').concat(['gembala']);
   const label = k => k === 'gembala' ? 'Gembala (semua menu)' : aksesCache.menu[k];
-  return `<header style="display:flex;flex-direction:column;gap:6px"><h1>Atur akses</h1><span class="small mut">Pilih orang, lalu nyalakan menu yang boleh dibukanya. Menu yang mati tidak muncul sama sekali.</span></header>
-    <div class="card pad" style="display:flex;flex-direction:column;gap:12px"><label for="aemail"><b>Tambah lewat email</b></label><div style="display:flex;gap:10px"><input class="in" id="aemail" type="email" placeholder="email@gmail.com" autocomplete="off"><button class="btn p sm" data-act="aemail">Tambah</button></div><span class="hint">Aksesnya terpasang saat orang itu masuk pertama kali dengan email tersebut.</span></div>
+  return `<header style="display:flex;flex-direction:column;gap:6px"><h1>Atur akses</h1><details class="inf"><summary aria-label="Penjelasan">i</summary><span class="small mut">Pilih orang, lalu nyalakan menu yang boleh dibukanya. Menu yang mati tidak muncul sama sekali.</span></details></header>
+    <div class="card pad" style="display:flex;flex-direction:column;gap:12px"><label for="aemail"><b>Tambah lewat email</b></label><div style="display:flex;gap:10px"><input class="in" id="aemail" type="email" placeholder="email@gmail.com" autocomplete="off"><button class="btn p sm" data-act="aemail">Tambah</button></div><details class="inf"><summary aria-label="Penjelasan">i</summary><span class="hint">Aksesnya terpasang saat orang itu masuk pertama kali dengan email tersebut.</span></details></div>
     <div class="card pad" style="display:flex;flex-direction:column;gap:12px"><label for="knama"><b>Kode masuk untuk yang tidak memakai Google</b></label><div style="display:flex;gap:10px"><input class="in" id="knama" placeholder="Nama lengkap jemaat"><button class="btn s sm" data-act="kodebuat">Buat kode</button></div></div>
     ${aksesCache.akun.map(a => `<details class="card" style="padding:4px 16px"><summary class="row" style="cursor:pointer;list-style:none"><span class="av" style="width:40px;height:40px;font-size:13px">${esc(initials(a.panggilan || a.nama || a.email))}</span><span class="grow"><span class="t">${esc(a.nama)}</span><span class="s">${esc(a.email || 'masuk dengan kode')}</span></span>${a.peran.length ? `<span class="pill">${a.peran.indexOf('admin') >= 0 ? 'Admin' : a.peran.length + ' menu'}</span>` : ''}</summary>
       ${a.peran.indexOf('admin') >= 0 ? '<p class="hint">Admin diatur lewat Script Properties (ADMIN_EMAILS).</p>' : keys.map((k, i) => (grupAkses(k) !== grupAkses(keys[i - 1]) ? `<span class="xs mut agrp">${grupAkses(k)}</span>` : '') + `<button class="sw" role="switch" aria-checked="${a.peran.indexOf(k) >= 0}" data-akses="${esc(a.id)}" data-key="${k}"><span style="flex:1;font-size:15px;font-weight:600">${esc(label(k))}</span><span class="k"></span></button>`).join('')}</details>`).join('')}`;
@@ -3018,8 +3147,8 @@ const noAccess = () => `<div class="card empty">Akun ini tidak punya akses ke me
 
 /* ---------- render ---------- */
 // Kedalaman halaman: menu utama 0, halaman di dalamnya 1 (masuk dari kanan, kembali ke kiri)
-const DEPTH = { jenis: 2, sejarah: 2, renungan: 1, persembahan: 1, riwayat: 1, akun: 1, pengaturan: 1, profil: 1, acara: 1, notif: 1, tugas: 1 };
-const depthOf = r => (r[0] === 'tentang' || r[0] === 'persembahan') && token ? 1 : r[0] === 'p' ? Math.max(0, r.length - 2) : (DEPTH[r[0]] || 0);
+const DEPTH = { jenis: 2, sejarah: 2, renungan: 1, persembahan: 1, riwayat: 1, khotbah: 1, akun: 1, pengaturan: 1, profil: 1, acara: 1, notif: 1, tugas: 1 };
+const depthOf = r => (r[0] === 'tentang' || r[0] === 'persembahan') && token ? 1 : r[0] === 'p' ? Math.max(0, r.length - 2) : (DEPTH[r[0]] || 0) + (r[0] === 'khotbah' && r[1] ? 1 : 0);
 let lastRoute = null, vtJalan = false, arahCadangan = '';
 /* Kartu muncul dari kiri/kanan saat masuk layar. Yang sudah pernah muncul di halaman ini tidak diulang saat data diperbarui. */
 let rvKunci = '', rvSudah = new Set(), rvIO = null;
@@ -3042,8 +3171,8 @@ function kartuMuncul(kunci) {
     let n = 0;
     es.filter(e => e.isIntersecting).forEach(e => {
       const el = e.target; io.unobserve(el); rvSudah.add(+el.dataset.rv);
-      el.animate([{ opacity: 0, transform: `translateX(${arah.get(el) * 36}px)` }, { opacity: 1, transform: 'none' }],
-        { duration: 460, delay: Math.min(n++, 5) * 70, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'backwards' });
+      el.animate([{ opacity: 0, transform: `translateX(${arah.get(el) * 20}px)` }, { opacity: 1, transform: 'none' }],
+        { duration: 620, delay: Math.min(n++, 5) * 55, easing: 'cubic-bezier(.22,.61,.36,1)', fill: 'backwards' });
       el.classList.remove('rv');
     });
   }, { threshold: .08 });
@@ -3057,6 +3186,11 @@ function render() {
   if (r[0] === 'p' && D && !anyStaff()) { go('#/beranda'); return; }
   if (r[0] === 'p' && r[1] === 'musik') { location.replace('#/p/tim/musik' + (r[2] ? '/' + r[2] : '')); return; }
   chrome(r);
+  document.body.classList.toggle('nonton', r[0] === 'khotbah' && !!r[1]);
+  if (r[0] === 'khotbah' && r[1] && D && lastRoute && lastRoute.key === r.join('/')) {
+    const fr = app.querySelector('.vid iframe'), x = (D.khotbah || []).filter(k => k.id === r[1])[0];
+    if (fr && x && fr.getAttribute('src') === khPutar(x)) { trDom($('#bnav')); trDom($('#topnav')); trDom($('#side')); slideInd($('#bnav'), 'ind', 'b'); slideInd($('#topnav nav'), 'uline', 't'); segSync(); tombolScan(r[0]); return; }
+  }
   let html;
   if (!D && loadError && r[0] !== 'masuk') html = `<div class="card empty" style="display:flex;flex-direction:column;gap:14px;align-items:center;margin-top:20vh"><b style="font-size:17px;color:var(--ink)">Belum bisa memuat data</b><span>${esc(loadError)} Periksa sinyal internet, lalu coba lagi.</span><button class="btn s sm" data-act="retry">Coba lagi</button></div>`;
   else if (r[0] === 'p') html = D ? (P_[r[1]] || P_.ringkasan)() : '<div class="skel"></div>';
@@ -3085,6 +3219,9 @@ function render() {
   kepalaRingkas(); aturGulir();
   if (D) kartuMuncul(key);
   pasangGeser();
+  lipatPengaturan();
+  tombolScan(r[0]);
+  pasangSejarah();
   if (D || r[0] === 'masuk' || loadError) setTimeout(tutupSplash, $('#splash') ? Math.max(0, 1500 - (performance.now() - (window.__sp || 0))) : 0);
   ultahCek();
   if (r[0] === 'masuk' && window.google) initGoogle();
@@ -3194,7 +3331,8 @@ document.addEventListener('click', async e => {
   if ('ps' in t.dataset) { pesanSheet(t.dataset.ps); return; }
   if ('rn' in t.dataset) { renunganSheet(t.dataset.rn); return; }
   if ('bagi' in t.dataset) {
-    if (t.dataset.bagi === 'renungan') { const x = (D.renungan || []).filter(i => i.id === t.dataset.id)[0]; if (x) bagikan('Renungan: ' + x.judul, 'Renungan: ' + x.judul + (x.ayat ? ' (' + x.ayat + ')' : ''), '#/renungan/' + x.id); }
+    if (t.dataset.bagi === 'khotbah') { const x = (D.khotbah || []).filter(i => i.id === t.dataset.id)[0]; if (x) bagikan(x.judul, x.judul + (x.pengkhotbah ? ' · ' + x.pengkhotbah : ''), '#/khotbah/' + x.id); }
+    else if (t.dataset.bagi === 'renungan') { const x = (D.renungan || []).filter(i => i.id === t.dataset.id)[0]; if (x) bagikan('Renungan: ' + x.judul, 'Renungan: ' + x.judul + (x.ayat ? ' (' + x.ayat + ')' : ''), '#/renungan/' + x.id); }
     else { const w = (D.warta || []).filter(i => i.id === t.dataset.id)[0]; if (w) bagikan(w.judul, w.judul + (w.isi ? '\n' + w.isi.replace(/\s+/g, ' ').slice(0, 140) + (w.isi.length > 140 ? '…' : '') : ''), '#/warta/' + w.id); }
     return;
   }
@@ -3211,8 +3349,10 @@ document.addEventListener('click', async e => {
   const act = t.dataset.act;
   if (act === 'retry') { loadError = ''; render(); refresh(); }
   else if (act === 'kode') kodeSheet();
+  else if (act === 'doaUltah') { try { setData(await api('doa_ultah')); render(); } catch (err) { toast(err.message); } }
   else if (act === 'laci') bukaLaci();
   else if (act === 'sjedit') sejarahSheet(t.dataset.id);
+  else if (act === 'sjke') { const g = $('.tl'), k = g && g.children[+t.dataset.n]; if (k) g.scrollTo({ left: k.offsetLeft - g.offsetLeft - 18, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
   else if (act === 'sjfoto') { const x = (D.sejarah || []).filter(y => y.id === t.dataset.id)[0]; if (x) lightbox(x.foto.map(f => ({ v: f, alt: x.judul })), +t.dataset.n); }
   else if (act === 'sjurut') { try { setData(await api('sejarah_urut', { id: t.dataset.id, arah: t.dataset.arah })); render(); } catch (err) { toast(err.message); } }
   else if (act === 'sjcontoh') { try { setData(await api('sejarah_contoh')); render(); toast('Contoh sejarah terisi', true); } catch (err) { toast(err.message); } }
@@ -3317,7 +3457,7 @@ function showErr(el, msg) {
 }
 document.addEventListener('focusout', e => { const el = e.target; if (el.dataset && el.dataset.req) showErr(el, el.value.trim() ? '' : el.dataset.req); });
 document.addEventListener('input', e => { const el = e.target; if (el.dataset && el.dataset.req && el.getAttribute('aria-invalid')) showErr(el, ''); }, true);
-function checkReq(root) { let ok = true; root.querySelectorAll('[data-req]').forEach(el => { if (!el.value.trim()) { showErr(el, el.dataset.req); if (ok) el.focus(); ok = false; } }); if (!ok) throw new Error('Lengkapi kolom yang ditandai.'); }
+function checkReq(root) { let ok = true; root.querySelectorAll('[data-req]').forEach(el => { if (!el.value.trim()) { const d = el.closest('details'); if (d) d.open = true; showErr(el, el.dataset.req); if (ok) el.focus(); ok = false; } }); if (!ok) throw new Error('Lengkapi kolom yang ditandai.'); }
 
 /* ---------- pasang aplikasi & mulai ---------- */
 let deferredInstall = null;
