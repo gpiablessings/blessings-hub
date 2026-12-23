@@ -2,15 +2,24 @@
 // dari server walau aplikasi sedang ditutup.
 importScripts('config.js');
 const API = (self.BH_CONFIG || {}).API_URL || '';
-const CACHE = 'blessings-hub-v69';
+const CACHE = 'blessings-hub-v76';
 const FILES = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'logo-gpia.png', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'favicon-32.png', 'icon-maskable-512.png'];
-self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
+// Dipakai Layar BH saat ibadah: kalau salah satunya gagal diambil, aplikasi utama tetap terpasang
+const LAYAR = ['lib/laporan.js', 'lib/jspdf.min.js', 'layar.html', 'lib/qrcode.js', 'lib/pdf.min.js', 'lib/pdf.worker.min.js'];
+self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES).then(() => Promise.allSettled(LAYAR.map(f => c.add(f))))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== 'bh-meta').map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET' || u.origin !== location.origin) return;
-  e.respondWith(fetch(e.request, { cache: 'no-cache' }).then(r => { const c = r.clone(); caches.open(CACHE).then(x => x.put(e.request, c)); return r; })
-    .catch(() => caches.match(e.request).then(r => r || caches.match('index.html'))));
+  e.respondWith((async () => {
+    const simpanan = () => caches.match(e.request, { ignoreSearch: true });
+    const jaringan = fetch(e.request, { cache: 'no-cache' }).then(r => { if (r.ok && r.status !== 206) { const c = r.clone(); caches.open(CACHE).then(x => x.put(e.request, c)).catch(() => {}); } return r; });
+    jaringan.catch(() => {});
+    // Sinyal ada tapi macet: setelah 4 detik pakai simpanan, jangan menunggu terus
+    const lama = new Promise(ok => setTimeout(async () => { const s = await simpanan(); if (s) ok(s); }, 4000));
+    try { const r = await Promise.race([jaringan, lama]); if (r.ok || r.type === 'opaqueredirect' || r.status === 304) return r; return r.status >= 500 ? (await simpanan()) || r : r; }
+    catch (x) { return (await simpanan()) || (e.request.mode === 'navigate' ? caches.match('index.html') : Response.error()); }
+  })());
 });
 
 // Ada notifikasi dari server: ambil isinya, lalu tampilkan
