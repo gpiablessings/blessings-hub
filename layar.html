@@ -104,7 +104,7 @@ body.pr{background:#000;overflow:hidden;cursor:none}body.pr.bg{cursor:auto}
 <script src="config.js"></script>
 <script>
 'use strict';
-const VERSI = '0.28.0';
+const VERSI = '0.30.0';
 const PROY = location.hash === '#proyektor';
 const API = (self.BH_CONFIG || {}).API_URL || '';
 const $ = (s, r) => (r || document).querySelector(s);
@@ -214,7 +214,7 @@ let D = null, susunan = [], sisip = [], baris = [], pilih = '', aktif = null, no
 const TRANSISI = [['halus', 'Halus'], ['naik', 'Naik'], ['geser', 'Geser'], ['zoom', 'Zoom'], ['fokus', 'Fokus'], ['tanpa', 'Langsung']];
 let arah = 1, gaya = { latar: 'cahaya', animasi: 'halus', slide: 'halus' }, latarku = [], siap = null, detak = 0, daring = true, vd = null, sibuk = false;
 const LATAR = [['cahaya', 'Cahaya'], ['fajar', 'Fajar'], ['laut', 'Laut'], ['daun', 'Daun'], ['navy', 'Biru polos'], ['hitam', 'Hitam']];
-const JENIS = { logo: ['logo', 'Logo gereja'], jeda: ['cross', 'Jeda'], bagian: ['music', 'Bagian lagu'], lagu: ['music', 'Lagu'], khotbah: ['cross', 'Judul khotbah'], beri: ['qr', 'Cara memberi'], pengumuman: ['news', 'Pengumuman otomatis'], warta: ['news', 'Warta'], acara: ['news', 'Acara'], musisi: ['music', 'Musisi berikutnya'], teks: ['text', 'Teks'], foto: ['img', 'Foto'], video: ['film', 'Video'], pdf: ['file', 'Slide khotbah (PDF)'] };
+const JENIS = { logo: ['logo', 'Logo gereja'], jeda: ['cross', 'Jeda'], bagian: ['music', 'Bagian lagu'], lagu: ['music', 'Lagu'], khotbah: ['cross', 'Judul khotbah'], beri: ['qr', 'Cara memberi'], pengumuman: ['news', 'Pengumuman otomatis'], warta: ['news', 'Warta'], acara: ['news', 'Acara'], depan: ['cross', 'Ibadah berikutnya'], musisi: ['music', 'Musisi berikutnya'], teks: ['text', 'Teks'], foto: ['img', 'Foto'], video: ['film', 'Video'], pdf: ['file', 'Slide khotbah (PDF)'] };
 const BAGIAN = ['Penyembahan pembuka', 'Pujian', 'Lagu firman', 'Setelah khotbah', 'Persembahan', 'Penutup'];
 
 let kt; const kabar = m => { const k = $('#kabar'); k.textContent = m; k.classList.add('on'); clearTimeout(kt); kt = setTimeout(() => k.classList.remove('on'), 3200); };
@@ -247,6 +247,8 @@ function barisLagu(kunci, judul, ket, item, id) {
   return { kunci, item, jenis: 'lagu', judul: l ? l.judul : judul, ket: l ? ket : 'Lirik belum ada', tanpa: !l, slides: l ? slideLirik(l.lirik, l.judul) : [{ t: 'lirik', baris: [judul] }] };
 }
 const slideWarta = w => { const f = w.foto || []; return [{ t: 'teks', judul: w.judul, isi: w.isi, foto: f[0] ? 'foto:' + f[0] : '' }].concat(f.slice(1).map(x => ({ t: 'foto', foto: 'foto:' + x }))); };
+const namaIb = x => /^ibadah\b/i.test(x.tema || '') ? x.tema : x.jenis || 'Ibadah';
+const slideDepan = x => [{ t: 'teks', judul: namaIb(x), isi: [[tgl(x.tanggal), jamT(x.jam)].filter(Boolean).join(', '), x.tempat, x.tema && namaIb(x) !== x.tema ? 'Tema: ' + x.tema : '', x.pengkhotbah ? 'Firman Tuhan: ' + x.pengkhotbah : ''].filter(Boolean).join('\n'), foto: x.banner ? 'foto:' + x.banner : '' }];
 const slideAcara = x => [{ t: 'teks', judul: x.judul, isi: [[tgl(x.tanggal), jamT(x.jam)].filter(Boolean).join(', '), x.tempat, x.isi].filter(Boolean).join('\n'), foto: x.poster ? 'foto:' + x.poster : '' }];
 const KET_BERI = 'Untuk persembahan, perpuluhan, dan pembangunan gereja. Tulis tujuannya di keterangan transfer.';
 const tglP = s => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); return m ? +m[3] + ' ' + BLN[+m[2] - 1].slice(0, 3) : ''; };
@@ -255,7 +257,7 @@ const tglP = s => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); return m
 function pilihanBerita(x) { try { const p = JSON.parse(x.isi || '{}'); return p && typeof p === 'object' ? p : {}; } catch (e) { return {}; } }
 function calonBerita(x) {
   const p = pilihanBerita(x), w = (a, oto) => (a || []).map(v => ({ k: 'w' + v.id, j: 'warta', judul: v.judul, ket: [v.jenis, tglP(v.tayang)].filter(Boolean).join(' · '), oto, slides: () => slideWarta(v) })), m = D.musisi;
-  return w(D.warta, true).concat((D.acara || []).map(v => ({ k: 'a' + v.id, j: 'acara', judul: v.judul, ket: tgl(v.tanggal), oto: true, slides: () => slideAcara(v) })),
+  return w(D.warta, true).concat((D.depan || []).map(v => ({ k: 'i' + v.id, j: 'depan', judul: namaIb(v), ket: [tgl(v.tanggal), jamT(v.jam)].filter(Boolean).join(', '), oto: true, slides: () => slideDepan(v) })), (D.acara || []).map(v => ({ k: 'a' + v.id, j: 'acara', judul: v.judul, ket: tgl(v.tanggal), oto: true, slides: () => slideAcara(v) })),
     m && m.petugas.length ? [{ k: 'musisi', j: 'musisi', judul: 'Pelayan musik berikutnya', ket: [m.jenis || 'Ibadah', tgl(m.tanggal)].join(', '), oto: true, slides: () => [{ t: 'musisi', judul: 'Pelayan musik', sub: [m.jenis || 'Ibadah', tgl(m.tanggal), jamT(m.jam)].filter(Boolean).join(', '), petugas: m.petugas }] }] : [],
     w(D.wartaLain, false)).map(c => Object.assign(c, { on: c.k in p ? !!p[c.k] : c.oto }));
 }
@@ -447,7 +449,7 @@ function terapUbah() { susunBaris(); if (aktif) { const b = baris[cari(aktif.kun
 function beritaDialog(x) {
   const l = calonBerita(x), br = c => `<label class="br"><input type="checkbox" data-k="${esc(c.k)}"${c.on ? ' checked' : ''}><span class="n"><b>${esc(c.judul)}</b><small>${esc(c.ket)}</small></span></label>`, g = (n, a) => a.length ? `<div class="grup">${n}</div>${a.map(br).join('')}` : '';
   const m = D.musisi, ketM = !m ? 'Jadwal ibadah berikutnya belum dibuat, jadi daftar musisinya belum bisa tampil.' : m.petugas.length ? '' : `Musisi untuk ${tgl(m.tanggal)} belum diatur koordinator musik.`;
-  dialog('Pilih berita', `<form><div class="dl">${g('Terbaru', l.filter(c => c.oto && c.j === 'warta'))}${g('Acara', l.filter(c => c.j === 'acara'))}${g('Tim musik', l.filter(c => c.j === 'musisi'))}${ketM ? `<p class="hint" style="padding:10px">${esc(ketM)}</p>` : ''}${g('Berita sebelumnya', l.filter(c => !c.oto))}${l.length ? '' : '<div class="kosong">Belum ada warta.</div>'}</div><p class="hint">Berita baru masuk sendiri dan tampil 10 hari. Berita sebelumnya yang dicentang tampil terus sampai centangnya dihapus.</p><button class="b p">Simpan</button></form>`, d => d.querySelector('form').onsubmit = async e => {
+  dialog('Pilih berita', `<form><div class="dl">${g('Terbaru', l.filter(c => c.oto && c.j === 'warta'))}${g('Ibadah berikutnya', l.filter(c => c.j === 'depan'))}${g('Acara', l.filter(c => c.j === 'acara'))}${g('Tim musik', l.filter(c => c.j === 'musisi'))}${ketM ? `<p class="hint" style="padding:10px">${esc(ketM)}</p>` : ''}${g('Berita sebelumnya', l.filter(c => !c.oto))}${l.length ? '' : '<div class="kosong">Belum ada warta.</div>'}</div><p class="hint">Berita baru masuk sendiri dan tampil 10 hari. Berita sebelumnya yang dicentang tampil terus sampai centangnya dihapus.</p><button class="b p">Simpan</button></form>`, d => d.querySelector('form').onsubmit = async e => {
     e.preventDefault(); const p = {}; l.forEach(c => { const v = d.querySelector(`[data-k="${CSS.escape(c.k)}"]`).checked; if (v !== c.oto) p[c.k] = v ? 1 : 0; });   // yang sama dengan otomatis tidak perlu dicatat
     x.isi = Object.keys(p).length ? JSON.stringify(p) : ''; dg.close(); await terapUbah(); siapkan(true);   // foto berita lama ikut disimpan di laptop
   });
@@ -500,7 +502,7 @@ async function cetakPdf() {
   for (const x of l) { const h = w.document.createElement('div'); h.className = 'hl'; const pg = w.document.createElement('div'); pg.className = 'pg'; h.append(pg); w.document.body.append(h); if (PAKAI_LATAR[x.s.t]) await gambarLatar(pg, /^lokal:/.test(gaya.latar) ? 'navy' : gaya.latar, false); const d = await isiSlide(x.s); pg.append(d); await Promise.all([...d.querySelectorAll('img')].map(i => i.decode().catch(() => {}))); rapikan(pg, d); }
   setTimeout(() => w.print(), 400);
 }
-function unduhDialog() { const p = b => ['warta', 'acara', 'musisi', 'beri', 'teks', 'foto', 'pengumuman'].includes(b.jenis); dialog('Unduh cadangan', `<div class="tt"><button class="b w" data-u="p">Gambar pengumuman dan QRIS untuk EasyWorship</button><button class="b w" data-u="s">Gambar semua slide</button><button class="b w" data-u="c">Satu PDF berisi semua slide</button><p class="hint">Untuk PDF, pilih "Simpan sebagai PDF" di jendela cetak. Simpan di flashdisk untuk jaga-jaga. Video tidak ikut.</p></div>`, d => d.querySelectorAll('[data-u]').forEach(b => b.onclick = async () => { dg.close(); const t = D && D.ibadah ? D.ibadah.tanggal : 'ibadah'; try { if (b.dataset.u === 'c') await cetakPdf(); else await unduhGambar(b.dataset.u === 'p' ? p : () => true, (b.dataset.u === 'p' ? 'Pengumuman ' : 'Slide ') + t); } catch (e) { kabar('Gagal membuat file. ' + e.message); } })); }
+function unduhDialog() { const p = b => ['warta', 'acara', 'depan', 'musisi', 'beri', 'teks', 'foto', 'pengumuman'].includes(b.jenis); dialog('Unduh cadangan', `<div class="tt"><button class="b w" data-u="p">Gambar pengumuman dan QRIS untuk EasyWorship</button><button class="b w" data-u="s">Gambar semua slide</button><button class="b w" data-u="c">Satu PDF berisi semua slide</button><p class="hint">Untuk PDF, pilih "Simpan sebagai PDF" di jendela cetak. Simpan di flashdisk untuk jaga-jaga. Video tidak ikut.</p></div>`, d => d.querySelectorAll('[data-u]').forEach(b => b.onclick = async () => { dg.close(); const t = D && D.ibadah ? D.ibadah.tanggal : 'ibadah'; try { if (b.dataset.u === 'c') await cetakPdf(); else await unduhGambar(b.dataset.u === 'p' ? p : () => true, (b.dataset.u === 'p' ? 'Pengumuman ' : 'Slide ') + t); } catch (e) { kabar('Gagal membuat file. ' + e.message); } })); }
 
 /* ---------- proyektor ---------- */
 async function bukaProyektor() {
