@@ -2,11 +2,13 @@
 // dari server walau aplikasi sedang ditutup.
 importScripts('config.js');
 const API = (self.BH_CONFIG || {}).API_URL || '';
-const CACHE = 'blessings-hub-v76';
+const CACHE = 'blessings-hub-v81';
 const FILES = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'logo-gpia.png', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'favicon-32.png', 'icon-maskable-512.png'];
-// Dipakai Layar BH saat ibadah: kalau salah satunya gagal diambil, aplikasi utama tetap terpasang
-const LAYAR = ['lib/laporan.js', 'lib/jspdf.min.js', 'layar.html', 'lib/qrcode.js', 'lib/pdf.min.js', 'lib/pdf.worker.min.js'];
-self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES).then(() => Promise.allSettled(LAYAR.map(f => c.add(f))))).then(() => self.skipWaiting())); });
+// Hanya untuk laptop yang membuka Blessings Screen, supaya HP jemaat tidak ikut mengunduhnya
+const LAYAR = ['layar.html', 'lib/qrcode.js', 'lib/pdf.min.js', 'lib/pdf.worker.min.js'];
+const simpanLayar = c => Promise.allSettled(LAYAR.map(f => c.add(f)));
+self.addEventListener('message', e => { if (e.data && e.data.layar) e.waitUntil(caches.open(CACHE).then(simpanLayar)); });
+self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES).then(() => caches.match('layar.html').then(ada => ada && simpanLayar(c)))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== 'bh-meta').map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
