@@ -272,6 +272,9 @@ body.klipon #app{padding-bottom:0}
 label.f,div.f{display:flex;flex-direction:column;gap:6px}
 label.f>span,div.f>span:first-child{font-size:13px;font-weight:600;color:var(--soft)}
 .in{width:100%;min-height:50px;border-radius:14px;background:rgba(var(--f),0.6);border:1px solid rgba(var(--o),0.141);padding:12px 14px;font-size:16px;color:var(--ink);transition:border-color .2s var(--ease)}
+.f>.in.tg{position:relative;display:flex;align-items:center;overflow:hidden;font-size:16px;font-weight:400;color:var(--ink)}.in.tg:has(>[aria-invalid=true]){border-color:rgba(var(--w),.6)}.in.tg>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.in.tg.kosong>span{color:var(--mut)}
+.in.tg>input{position:absolute;inset:0;width:100%;height:100%;min-width:0;min-height:0;margin:0;padding:0;border:0;opacity:0;-webkit-appearance:none;appearance:none}
+.in.tg:focus-within{border-color:rgba(var(--g),.533)}.in.tg.ro{background:transparent;border-style:dashed}
 .in:focus{outline:none;border-color:rgba(var(--g),0.533)}
 .in[readonly]{background:transparent;color:var(--mut);border-style:dashed}
 textarea.in{min-height:96px;resize:vertical;line-height:1.45}
@@ -373,6 +376,8 @@ textarea.in{min-height:96px;resize:vertical;line-height:1.45}
 .pk-g{font-size:12px;font-weight:700;color:var(--mut);padding:14px 6px 6px}
 .pk-i{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;min-height:50px;padding:10px 14px;border:0;border-radius:14px;background:none;text-align:left;font-size:16px;color:var(--ink)}
 .pk-i:hover{background:rgba(var(--o),0.06)}.pk-i[aria-selected=true]{background:linear-gradient(160deg,rgba(var(--g),0.188),rgba(var(--g),0.039));color:var(--gold);font-weight:700}
+.latb{flex:1;min-width:0;display:flex;align-items:center;gap:14px;background:none;border:0;padding:0;color:inherit;text-align:left;font:inherit;cursor:pointer}
+.ptm{display:flex;flex-direction:column}.ptm:has(.ptx:empty){display:none}.ptx{display:flex;flex-direction:column;gap:8px;align-items:stretch}.ptx .row{width:100%;text-align:left}.ptx .row .t{overflow-wrap:anywhere}.ptx .ghost{align-self:flex-start}.ptok{display:flex;flex-direction:column;gap:12px}
 .sar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.sar:empty{display:none}.sar .chip{min-height:36px;font-size:13px}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid2>*{min-width:0}.grid2 .in{min-width:0;width:100%;max-width:100%;box-sizing:border-box}
 .tbl{width:100%;border-collapse:collapse;font-size:14px}
@@ -703,7 +708,7 @@ details.inf>summary~*{display:block;margin-top:8px}
 <script>
 'use strict';
 const CFG = self.BH_CONFIG || {};
-const VERSION = '0.27.1';
+const VERSION = '0.28.0';
 const $ = s => document.querySelector(s);
 const app = $('#app');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -717,7 +722,7 @@ const EN = {
   'Tim musik': 'Music team', 'Daftar lagu': 'Song list', 'Atur lagu': 'Edit songs', 'Petugas': 'Team on duty', 'Atur petugas': 'Assign team', 'Latihan': 'Rehearsal', 'Tugas Anda': 'Your role', 'Kirim ke tim': 'Send to team', 'Saya tidak bisa melayani': "I can't serve", 'Batalkan izin': 'Cancel leave', 'Tambah lagu': 'Add song', 'Simpan daftar lagu': 'Save song list', 'Simpan petugas': 'Save team', 'Tambah posisi': 'Add position', 'Kirim izin': 'Send leave', 'Tugas pelayanan': 'Ministry duties', 'Belum ada jadwal latihan.': 'No rehearsal scheduled.', 'Petugas belum diatur.': 'Team not assigned yet.', 'Izin tidak bisa melayani': 'Leave requests', 'Jadwal latihan': 'Rehearsal schedule', 'Petugas musik': 'Music team on duty',
   'Pindah ke mode jemaat': 'Switch to member mode', 'Pindah ke mode pelayanan': 'Switch to ministry mode', 'Menu akun': 'Account menu', 'Akun saya': 'My account',
   'Jadwal ibadah': 'Service schedule', 'Ibadah dan tempatnya minggu-minggu ini.': 'Services and venues for the coming weeks.', 'Semua': 'All', 'Acara': 'Events', 'Informasi dan pendaftaran acara gereja.': 'Church events and registration.',
-  'Rekaman khotbah': 'Sermon recordings', 'Rekaman lain': 'More recordings', 'Multimedia': 'Multimedia', 'Ibadah & tim': 'Services & teams', 'Tulisan': 'Writing', 'Kesaksian': 'Testimony', 'Tulis kesaksian': 'Write a testimony', 'Ceritakan kebaikan Tuhan dalam hidup Anda': 'Share God’s goodness in your life', 'Hanya dibaca gembala dan yang ditugaskan. Kalau diundang, Anda bisa menyampaikannya di ibadah.': 'Read only by the pastor and those assigned. If invited, you can share it at a service.', 'Kesaksian saya': 'My testimonies', 'Cerita Anda': 'Your story', 'Anda diundang bersaksi': 'You are invited to share', 'Saya bersedia': 'I will share', 'Belum bisa': 'Not this time', 'Terkirim': 'Sent', 'Diundang maju': 'Invited', 'Siap bersaksi': 'Ready to share', 'Sudah disampaikan': 'Shared', 'Disimpan': 'Kept', 'Apa yang terjadi, apa yang Tuhan lakukan, dan apa yang berubah. Kalau menyebut orang lain, minta izinnya dulu.': 'What happened, what God did, and what changed. If you mention someone else, ask them first.', 'Tampilkan di layar ibadah': 'Show on the service screen', 'Pesan ke layar': 'Message to the screen', 'Tulis': 'Write', 'Bank lirik': 'Lyrics library', 'Blessings Screen': 'Blessings Screen', 'Buka Blessings Screen': 'Open Blessings Screen', 'Kirim ke operator': 'Send to operator', 'Isi lirik': 'Add lyrics', 'Anak saya': 'My children', 'Data anak untuk Sekolah Minggu': 'Children’s details for Sunday School', 'Untuk Sekolah Minggu. Isi sekali, lalu tinggal centang saat absen ibadah.': 'For Sunday School. Fill in once, then just tick at check-in.', 'Belum ada data anak.': 'No children added yet.', 'Tambah anak': 'Add child', 'Ubah data anak': 'Edit child', 'Nama panggilan': 'Nickname', 'Tahun lahir': 'Year of birth', 'Saya orang tua atau wali anak ini, dan setuju nama, umur, serta nomor WhatsApp saya dilihat guru Sekolah Minggu.': 'I am this child’s parent or guardian and agree that the child’s name and age and my WhatsApp number are visible to Sunday School teachers.', 'Hanya Anda, guru Sekolah Minggu, gembala, dan admin yang bisa melihatnya. Cukup diisi satu orang tua supaya anak tidak terhitung dua kali.': 'Only you, Sunday School teachers, the pastor and admins can see this. One parent is enough, so a child is not counted twice.', 'Selamat beribadah': 'Enjoy the service', 'Siapa yang ikut Sekolah Minggu hari ini?': 'Who is joining Sunday School today?', 'Membawa anak lain juga': 'Bringing other children too', 'Jumlah anak lain': 'Number of other children', 'Simpan nama anak, lain kali tinggal centang': 'Save your child’s name and just tick next time', 'Data anak dihapus': 'Child’s details deleted', 'Hapus data anak ini?': 'Delete this child’s details?', 'Tahun lahir anak belum benar.': 'Check the year of birth.', 'Centang persetujuan orang tua dulu.': 'Please tick the parent consent first.', 'Nama panggilan anak belum diisi.': 'Enter the child’s nickname.', 'Tahun lahir belum diisi.': 'Enter the year of birth.', 'Baca di Alkitab': 'Read in the Bible', 'Buka di Alkitab': 'Open in the Bible', 'Buka ayatnya': 'Open the verse', 'Isi ayat muncul saat rujukannya dipencet. Buka ayatnya, salin, lalu tempel di sini.': 'The verse text appears when its reference is tapped. Open the verse, copy it, then paste it here.', 'Dengar lagi': 'Listen again', 'Ibadah yang sudah lewat dan rekaman khotbahnya.': 'Past services and their sermon recordings.', 'Ibadah yang sudah lewat dan rekaman khotbahnya': 'Past services and their sermon recordings', 'Klip khotbah pendek': 'Short sermon clips', 'Klip khotbah pendek.': 'Short sermon clips.', 'Belum ada klip khotbah.': 'No sermon clips yet.', 'Khotbah lengkap': 'Full sermon', 'Klip sebelumnya': 'Previous clip', 'Klip berikutnya': 'Next clip', 'Kehadiran saya': 'My attendance', 'Sinopsis': 'Synopsis', 'Sinopsis (opsional)': 'Synopsis (optional)', 'Inti khotbahnya dalam beberapa kalimat': 'The heart of the sermon in a few sentences', 'Khotbah': 'Sermons', 'Tambah klip': 'Add clip', 'Ubah klip': 'Edit clip', 'Judul klip': 'Clip title', 'Link YouTube': 'YouTube link', 'Link Shorts atau video tegak dari channel gereja.': 'A Shorts or vertical video link from the church channel.', 'Dari khotbah (opsional)': 'From sermon (optional)', 'Tidak dihubungkan': 'Not linked', 'Jemaat bisa lanjut ke khotbah lengkapnya.': 'Members can continue to the full sermon.', 'Belum ada klip. Upload klip tegak ke YouTube, lalu tempel link-nya di sini.': 'No clips yet. Upload a vertical clip to YouTube, then paste the link here.', 'Hapus klip ini?': 'Delete this clip?', 'Klip dihapus': 'Clip deleted', 'Judul klip belum diisi.': 'Enter the clip title.', 'Link YouTube belum diisi.': 'Enter the YouTube link.', 'Link klip harus dari YouTube.': 'The clip link must be from YouTube.', 'Tidak ada di daftar': 'Not in the list', 'Ibadah yang sudah ada rekamannya tidak tampil di sini.': 'Services that already have a recording are not shown here.', 'Semua ibadah lama sudah punya rekaman. Isi sendiri di bawah.': 'All past services already have a recording. Fill in the details below.', 'Tonton khotbah': 'Watch the sermon', 'Tonton lagi firman yang sudah disampaikan': 'Watch past sermons again', 'Belum ada rekaman khotbah.': 'No sermon recordings yet.', 'Ada rekaman': 'Recording available', 'Bentuk video': 'Video shape', 'Tegak': 'Vertical', 'Mendatar': 'Horizontal', 'Dengarkan lagi firman yang sudah disampaikan.': 'Listen again to past sermons.', 'Terdaftar': 'Registered', 'Daftar': 'Register', 'Ada yang bisa kami bantu?': 'How can we help you?',
+  'Rekaman khotbah': 'Sermon recordings', 'Rekaman lain': 'More recordings', 'Multimedia': 'Multimedia', 'Link Google Maps terpasang': 'Google Maps link added', 'Cek di Maps': 'Check in Maps', 'Pilih lokasinya di Google Maps': 'Choose the place on Google Maps', 'Pasang link Google Maps': 'Add Google Maps link', 'Tempel link sendiri': 'Paste a link', 'Pernah dipakai': 'Used before', 'Pilih tanggal': 'Choose a date', 'Ibadah & tim': 'Services & teams', 'Tulisan': 'Writing', 'Kesaksian': 'Testimony', 'Tulis kesaksian': 'Write a testimony', 'Ceritakan kebaikan Tuhan dalam hidup Anda': 'Share God’s goodness in your life', 'Hanya dibaca gembala dan yang ditugaskan. Kalau diundang, Anda bisa menyampaikannya di ibadah.': 'Read only by the pastor and those assigned. If invited, you can share it at a service.', 'Kesaksian saya': 'My testimonies', 'Cerita Anda': 'Your story', 'Anda diundang bersaksi': 'You are invited to share', 'Saya bersedia': 'I will share', 'Belum bisa': 'Not this time', 'Terkirim': 'Sent', 'Diundang maju': 'Invited', 'Siap bersaksi': 'Ready to share', 'Sudah disampaikan': 'Shared', 'Disimpan': 'Kept', 'Apa yang terjadi, apa yang Tuhan lakukan, dan apa yang berubah. Kalau menyebut orang lain, minta izinnya dulu.': 'What happened, what God did, and what changed. If you mention someone else, ask them first.', 'Tampilkan di layar ibadah': 'Show on the service screen', 'Pesan ke layar': 'Message to the screen', 'Tulis': 'Write', 'Bank lirik': 'Lyrics library', 'Blessings Screen': 'Blessings Screen', 'Buka Blessings Screen': 'Open Blessings Screen', 'Kirim ke operator': 'Send to operator', 'Isi lirik': 'Add lyrics', 'Anak saya': 'My children', 'Data anak untuk Sekolah Minggu': 'Children’s details for Sunday School', 'Untuk Sekolah Minggu. Isi sekali, lalu tinggal centang saat absen ibadah.': 'For Sunday School. Fill in once, then just tick at check-in.', 'Belum ada data anak.': 'No children added yet.', 'Tambah anak': 'Add child', 'Ubah data anak': 'Edit child', 'Nama panggilan': 'Nickname', 'Tahun lahir': 'Year of birth', 'Saya orang tua atau wali anak ini, dan setuju nama, umur, serta nomor WhatsApp saya dilihat guru Sekolah Minggu.': 'I am this child’s parent or guardian and agree that the child’s name and age and my WhatsApp number are visible to Sunday School teachers.', 'Hanya Anda, guru Sekolah Minggu, gembala, dan admin yang bisa melihatnya. Cukup diisi satu orang tua supaya anak tidak terhitung dua kali.': 'Only you, Sunday School teachers, the pastor and admins can see this. One parent is enough, so a child is not counted twice.', 'Selamat beribadah': 'Enjoy the service', 'Siapa yang ikut Sekolah Minggu hari ini?': 'Who is joining Sunday School today?', 'Membawa anak lain juga': 'Bringing other children too', 'Jumlah anak lain': 'Number of other children', 'Simpan nama anak, lain kali tinggal centang': 'Save your child’s name and just tick next time', 'Data anak dihapus': 'Child’s details deleted', 'Hapus data anak ini?': 'Delete this child’s details?', 'Tahun lahir anak belum benar.': 'Check the year of birth.', 'Centang persetujuan orang tua dulu.': 'Please tick the parent consent first.', 'Nama panggilan anak belum diisi.': 'Enter the child’s nickname.', 'Tahun lahir belum diisi.': 'Enter the year of birth.', 'Baca di Alkitab': 'Read in the Bible', 'Buka di Alkitab': 'Open in the Bible', 'Buka ayatnya': 'Open the verse', 'Isi ayat muncul saat rujukannya dipencet. Buka ayatnya, salin, lalu tempel di sini.': 'The verse text appears when its reference is tapped. Open the verse, copy it, then paste it here.', 'Dengar lagi': 'Listen again', 'Ibadah yang sudah lewat dan rekaman khotbahnya.': 'Past services and their sermon recordings.', 'Ibadah yang sudah lewat dan rekaman khotbahnya': 'Past services and their sermon recordings', 'Klip khotbah pendek': 'Short sermon clips', 'Klip khotbah pendek.': 'Short sermon clips.', 'Belum ada klip khotbah.': 'No sermon clips yet.', 'Khotbah lengkap': 'Full sermon', 'Klip sebelumnya': 'Previous clip', 'Klip berikutnya': 'Next clip', 'Kehadiran saya': 'My attendance', 'Sinopsis': 'Synopsis', 'Sinopsis (opsional)': 'Synopsis (optional)', 'Inti khotbahnya dalam beberapa kalimat': 'The heart of the sermon in a few sentences', 'Khotbah': 'Sermons', 'Tambah klip': 'Add clip', 'Ubah klip': 'Edit clip', 'Judul klip': 'Clip title', 'Link YouTube': 'YouTube link', 'Link Shorts atau video tegak dari channel gereja.': 'A Shorts or vertical video link from the church channel.', 'Dari khotbah (opsional)': 'From sermon (optional)', 'Tidak dihubungkan': 'Not linked', 'Jemaat bisa lanjut ke khotbah lengkapnya.': 'Members can continue to the full sermon.', 'Belum ada klip. Upload klip tegak ke YouTube, lalu tempel link-nya di sini.': 'No clips yet. Upload a vertical clip to YouTube, then paste the link here.', 'Hapus klip ini?': 'Delete this clip?', 'Klip dihapus': 'Clip deleted', 'Judul klip belum diisi.': 'Enter the clip title.', 'Link YouTube belum diisi.': 'Enter the YouTube link.', 'Link klip harus dari YouTube.': 'The clip link must be from YouTube.', 'Tidak ada di daftar': 'Not in the list', 'Ibadah yang sudah ada rekamannya tidak tampil di sini.': 'Services that already have a recording are not shown here.', 'Semua ibadah lama sudah punya rekaman. Isi sendiri di bawah.': 'All past services already have a recording. Fill in the details below.', 'Tonton khotbah': 'Watch the sermon', 'Tonton lagi firman yang sudah disampaikan': 'Watch past sermons again', 'Belum ada rekaman khotbah.': 'No sermon recordings yet.', 'Ada rekaman': 'Recording available', 'Bentuk video': 'Video shape', 'Tegak': 'Vertical', 'Mendatar': 'Horizontal', 'Dengarkan lagi firman yang sudah disampaikan.': 'Listen again to past sermons.', 'Terdaftar': 'Registered', 'Daftar': 'Register', 'Ada yang bisa kami bantu?': 'How can we help you?',
   'Hubungi kami. Dengan senang hati kami membantu Anda mengenal GPIA Blessings dan bertumbuh dalam iman.': 'Get in touch. We would love to help you get to know GPIA Blessings and grow in faith.', 'Chat sekretariat': 'Chat with the office',
   'Sekretariat': 'Church office', 'Tentang gereja': 'About the church', 'Layanan jemaat': 'Member services', 'Kebijakan privasi': 'Privacy policy', 'Acara ini sudah lewat atau tidak ditemukan.': 'This event has passed or was not found.',
   'Masuk untuk mendaftar': 'Sign in to register', 'Anda terdaftar': 'You are registered', 'Kuota sudah penuh.': 'This event is full.', 'Daftar acara ini': 'Register for this event', 'Daftar acara': 'Register', 'Berapa orang (termasuk Anda)?': 'How many people (including you)?',
@@ -1104,8 +1109,54 @@ function saranPasang(root) {
     gambar();
   });
 }
+/* ---------- lokasi Google Maps: ketik nama tempat, pilih hasilnya, link-nya terpasang sendiri ---------- */
+const petaCari = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+const petaLink = (maps, tempat) => safeUrl(maps) || (tempat ? petaCari(tempat) : '');
+const petaHtml = maps => `<div class="ptm"><input type="hidden" name="maps" value="${esc(maps || '')}"><div class="ptx" aria-live="polite"></div></div>`;
+function petaPasang() {
+  document.querySelectorAll('.ptm:not([data-pt])').forEach(box => {
+    box.dataset.pt = '1'; const sh = box.closest('.sheet') || document, inp = sh.querySelector('input[name=tempat]'), hid = box.querySelector('[name=maps]'), isi = box.querySelector('.ptx'); if (!inp) return;
+    let ket = '', hasil = [], jam = null, urut = 0, tahap = hid.value ? 'ada' : 'diam';
+    const q = () => inp.value.trim(), kenal = () => (D.saran && D.saran.peta) || {};
+    const baris = (maps, t, s, i) => `<button type="button" class="row" data-pm="${esc(maps)}" data-pk="${esc(s)}">${ic(i || 'pin')}<span class="grow"><span class="t" data-raw>${esc(t)}</span><span class="s">${esc(s)}</span></span></button>`;
+    const gambar = () => {
+      if (tahap === 'ada') isi.innerHTML = `<div class="card pad ptok"><span style="display:flex;gap:10px;align-items:center">${ic('pin')}<span style="flex:1;min-width:0"><b style="display:block;font-size:15px">Link Google Maps terpasang</b>${ket ? `<span class="small mut">${esc(ket)}</span>` : ''}</span></span><span style="display:flex;gap:8px"><a class="btn s sm" style="flex:1" href="${esc(hid.value)}" target="_blank" rel="noopener">Cek di Maps</a><button type="button" class="btn s sm" style="flex:1" data-pg>Ganti</button></span></div>`;
+      else if (tahap === 'tempel') isi.innerHTML = '<label class="f"><span>Link Google Maps</span><input class="in" type="url" data-pl placeholder="https://maps.app.goo.gl/..." autocomplete="off"></label><button type="button" class="ghost" data-pb>Kembali ke pencarian</button>';
+      else {
+        const n = q(), k = n.toLowerCase(), P = kenal(), lama = k.length > 2 ? Object.keys(P).filter(x => k !== x && k.includes(x)).slice(0, 2).map(x => P[x]) : [];
+        isi.innerHTML = n.length < 3 ? '' : `<span class="small mut">Pilih lokasinya di Google Maps</span><div class="card list">${lama.map(x => baris(x.maps, x.nama, 'Pernah dipakai', 'clock')).join('')}${hasil.map(x => baris(x.maps, n, x.alamat)).join('')}${tahap === 'cari' ? '<div class="row"><span class="small mut">Mencari…</span></div>' : baris(petaCari(n), 'Pakai nama "' + n + '"', 'Google Maps mencari nama ini saat dibuka')}</div><button type="button" class="ghost" data-pt2>Tempel link sendiri</button>`;
+      }
+      trDom(isi);
+    };
+    const cari = () => { clearTimeout(jam); const n = q(), no = ++urut; hasil = []; if (n.length < 3) { tahap = 'diam'; gambar(); return; } tahap = 'cari'; gambar(); jam = setTimeout(async () => { try { const j = await api('cari_tempat', { q: n }); if (no !== urut) return; hasil = j.tempat || []; } catch (e) { if (no !== urut) return; } if (tahap === 'cari') { tahap = 'pilih'; gambar(); } }, 700); };
+    const pasang = (m, t) => { urut++; clearTimeout(jam); hid.value = m; ket = t || ''; tahap = 'ada'; gambar(); };
+    inp.addEventListener('input', () => { const x = kenal()[q().toLowerCase()]; if (x) { pasang(x.maps, 'Sama seperti sebelumnya'); return; } hid.value = ''; cari(); });   // nama tempat berganti: link lama tidak boleh tertinggal
+    box.addEventListener('click', e => {
+      const b = e.target.closest('[data-pm]'); if (b) { pasang(b.dataset.pm, b.dataset.pk === 'Pernah dipakai' ? '' : b.dataset.pk); return; }
+      if (e.target.closest('[data-pg]')) { hid.value = ''; cari(); } if (e.target.closest('[data-pt2]')) { urut++; tahap = 'tempel'; gambar(); isi.querySelector('[data-pl]').focus(); } if (e.target.closest('[data-pb]')) cari();
+    });
+    box.addEventListener('input', e => { if (e.target.matches('[data-pl]')) hid.value = e.target.value.trim(); });
+    box.addEventListener('change', e => { if (!e.target.matches('[data-pl]')) return; const v = e.target.value.trim(); if (safeUrl(v)) pasang(v, ''); else if (v) toast('Link harus diawali https://'); });
+    if (tahap === 'diam' && q().length > 2) isi.innerHTML = `<button type="button" class="btn s sm" data-pg>${ic('pin')}Pasang link Google Maps</button>`; else gambar();
+  });
+}
 let pasangAntre = false;
-function pasangKomponen() { if (pasangAntre) return; pasangAntre = true; Promise.resolve().then(() => { pasangAntre = false; pilihPasang(); saranPasang(); }); }
+// Kolom tanggal di HP: tampilannya milik aplikasi, kalender bawaan HP tetap terbuka saat diketuk.
+// Kolom bawaan iPhone memaksa ukurannya sendiri (melebar, pendek, kosong tanpa petunjuk), jadi dibuat tidak terlihat di atasnya.
+function tglTampil(i) {
+  const [t, j] = String(i.value || '').split('T'), d = t ? pd(t) : null;
+  i.previousElementSibling.textContent = d && !isNaN(d) ? `${H_()[d.getDay()].slice(0, 3)}, ${d.getDate()} ${B_()[d.getMonth()].slice(0, 3)} ${d.getFullYear()}${j ? ', ' + j.slice(0, 5).replace(':', '.') : ''}` : trStr('Pilih tanggal');
+  i.parentElement.classList.toggle('kosong', !d);
+}
+function tglPasang() {
+  if (!isMobile) return;
+  document.querySelectorAll('input.in[type=date]:not([data-tg]),input.in[type=datetime-local]:not([data-tg])').forEach(i => {
+    i.dataset.tg = '1'; const w = document.createElement('span'), t = document.createElement('span'); w.className = 'in tg' + (i.readOnly ? ' ro' : ''); t.setAttribute('aria-hidden', 'true'); t.setAttribute('data-raw', '');
+    i.before(w); w.append(t, i); tglTampil(i); ['input', 'change'].forEach(e => i.addEventListener(e, () => tglTampil(i)));
+    i.addEventListener('click', () => { try { i.showPicker && i.showPicker(); } catch (e) {} });
+  });
+}
+function pasangKomponen() { if (pasangAntre) return; pasangAntre = true; Promise.resolve().then(() => { pasangAntre = false; pilihPasang(); saranPasang(); tglPasang(); petaPasang(); }); }
 /* ---------- pesan ke pelayan ---------- */
 function pesanSheet(ibId) {
   const x = (D.ibadah || []).filter(i => i.id === ibId)[0], P = D.pesan; if (!x || !P) return;
@@ -1249,7 +1300,7 @@ function rsvpHtml(ib) {
 function ibadahHero(ib, full) {
   if (!ib) return `<section class="hero"><span class="eyebrow">Ibadah berikutnya</span><h2 class="t">Jadwal menyusul</h2><span class="small mut">Tim gereja sedang menyiapkan jadwal ibadah.</span></section>`;
   const rel = relDay(ib.tanggal);
-  const maps = ib.maps || (ib.tempat ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(ib.tempat) : '');
+  const maps = petaLink(ib.maps, ib.tempat);
   return `<section class="hero" aria-label="${esc(ib.jenis || 'Ibadah')}">
     ${fotoSrc(ib.banner) ? `<button class="pmedia${full ? ' full' : ''}" data-poster="${esc(ib.id)}" aria-label="Lihat poster ${esc(ib.tema || ib.jenis || 'ibadah')}"><img class="pbg" ${fotoAttr(ib.banner, 400)} alt="" aria-hidden="true"><img class="pfg" ${fotoAttr(ib.banner, 1000)} alt=""><span class="pzoom">${ic('expand')}<span>Lihat poster</span></span></button>` : ''}
     <div style="display:flex;justify-content:space-between;gap:10px"><span class="eyebrow">${esc(ib.jenis || 'Ibadah')}</span>${rel ? `<b class="small">${rel}</b>` : ''}</div>
@@ -2119,7 +2170,7 @@ function timDetail(tid, id) {
       ${urutPos.length ? `<div class="card list">${urutPos.map(pos => `<div class="row"><span class="grow"><span class="s">${esc(pos)}</span><span class="t" data-raw>${grup[pos].map(p => esc(p.nama || '?') + (izinIds.indexOf(p.id) >= 0 ? ' <span class="pill warn">izin</span>' : '')).join(', ')}</span></span></div>`).join('')}</div>` : '<div class="card empty">Petugas belum diatur.</div>'}
     </section></div><div>
     <section class="sec"><div class="sech"><h2>${esc(T.latihan)}</h2>${tombol('mlatihan', 'plus', 'Tambah')}</div>
-      ${x.latihan.length ? `<div class="card list">${x.latihan.map(l => `<${K ? `button class="row" data-lat="${esc(l.id)}" ${da}` : 'div class="row"'}>${dateBox(l.tanggal)}<span class="grow"><span class="t">${esc(dLong(l.tanggal))}${l.jam ? ' · ' + esc(jam(l.jam)) : ''}</span>${l.tempat || l.catatan ? `<span class="s" data-raw>${esc([l.tempat, l.catatan].filter(Boolean).join(' · '))}</span>` : ''}</span></${K ? 'button' : 'div'}>`).join('')}</div>` : `<div class="card empty">Belum ada jadwal ${esc(T.latihan.toLowerCase())}.</div>`}
+      ${x.latihan.length ? `<div class="card list">${x.latihan.map(l => { const mp = petaLink(l.maps, l.tempat), isi = `${dateBox(l.tanggal)}<span class="grow"><span class="t">${esc(dLong(l.tanggal))}${l.jam ? ' · ' + esc(jam(l.jam)) : ''}</span>${l.tempat || l.catatan ? `<span class="s" data-raw>${esc([l.tempat, l.catatan].filter(Boolean).join(' · '))}</span>` : ''}</span>`; return `<div class="row lat">${K ? `<button class="latb" data-lat="${esc(l.id)}" ${da}>${isi}</button>` : isi}${mp ? `<a class="btn s sm" href="${esc(mp)}" target="_blank" rel="noopener" style="flex:none;min-height:44px;color:var(--gold)">Arah</a>` : ''}</div>`; }).join('')}</div>` : `<div class="card empty">Belum ada jadwal ${esc(T.latihan.toLowerCase())}.</div>`}
     </section>
     ${x.izin.length ? `<section class="sec"><h2>Izin tidak bisa melayani</h2><div class="card list">${x.izin.map(z => `<div class="row"><span class="grow"><span class="t" data-raw>${esc(z.nama || '?')}</span>${K ? `<span class="s" data-raw>${esc(z.alasan || 'Tanpa keterangan')}</span>` : ''}</span></div>`).join('')}</div>${K ? '' : '<p class="hint">Alasan izin hanya bisa dibaca koordinator tim.</p>'}</section>` : ''}
     <section class="sec">${x.izinSaya ? `<div class="card pad" style="display:flex;align-items:center;gap:12px"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><b>Anda izin untuk ibadah ini</b>${x.alasanSaya ? `<span class="small mut" data-raw>${esc(x.alasanSaya)}</span>` : ''}</span><button class="btn s sm" data-act="mizinbatal" ${da}>Batalkan izin</button></div>`
@@ -2195,7 +2246,7 @@ function latihanSheet(tid, id, latId) {
   const f = (n, lb, v, t) => `<label class="f"><span>${lb}</span><input class="in" name="${n}" ${tipe(t)} value="${esc(v || '')}"></label>`;
   sheet(`<h2>${latId ? 'Ubah jadwal' : 'Jadwal ' + esc(T.latihan.toLowerCase())}</h2><span class="small mut" data-raw>${esc(T.nama)}, untuk ${esc(x.jenis || 'ibadah')} ${esc(dLong(x.tanggal))}</span>
     <div class="grid2">${f('tanggal', 'Tanggal', l.tanggal, 'date').replace('<input ', '<input data-req="Tanggal belum diisi." ')}${f('jam', 'Jam', l.jam, 'time')}</div>
-    ${f('tempat', 'Tempat', l.tempat)}
+    ${f('tempat', 'Tempat', l.tempat)}${petaHtml(l.maps)}
     <label class="f"><span>Catatan</span><textarea class="in" name="catatan" maxlength="300" placeholder="Misalnya: datang 30 menit lebih awal">${esc(l.catatan || '')}</textarea></label>
     <div class="card" style="padding:4px 16px"><button type="button" class="sw" role="switch" aria-checked="${!latId}" data-sw="kirim"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><b style="font-size:15px">Kirim notifikasi ke tim</b><span class="xs mut">Pengingat otomatis juga dikirim sehari sebelumnya, pukul 18.00</span></span><span class="k"></span></button></div>
     <button class="btn p w" data-save>Simpan</button>
@@ -2204,7 +2255,7 @@ function latihanSheet(tid, id, latId) {
     sw.addEventListener('click', () => sw.setAttribute('aria-checked', sw.getAttribute('aria-checked') !== 'true'));
     sh.querySelector('[data-save]').addEventListener('click', e => busy(e.currentTarget, async () => {
       checkReq(sh);
-      setData(await api('latihan_simpan', { tim: tid, kirim: sw.getAttribute('aria-checked') === 'true', data: { id: latId || '', ibadah_id: id, tanggal: v('tanggal'), jam: v('jam'), tempat: v('tempat'), catatan: v('catatan') } }));
+      setData(await api('latihan_simpan', { tim: tid, kirim: sw.getAttribute('aria-checked') === 'true', data: { id: latId || '', ibadah_id: id, tanggal: v('tanggal'), jam: v('jam'), tempat: v('tempat'), maps: v('maps'), catatan: v('catatan') } }));
       setTimeout(() => { close(); render(); }, 700);
     }));
     const del = sh.querySelector('[data-del]');
@@ -2643,7 +2694,7 @@ V.acara = () => {
   if (!D) return '<div class="skel"></div>';
   const x = (D.acara || []).filter(y => y.id === route()[1])[0];
   if (!x) return `${topbar('Acara', '#/beranda')}<div class="card empty">Acara ini sudah lewat atau tidak ditemukan.</div>`;
-  const maps = x.maps || (x.tempat ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(x.tempat) : '');
+  const maps = petaLink(x.maps, x.tempat);
   const penuh = x.kuota && x.terdaftar >= x.kuota && !x.saya;
   return `${topbar('Acara', '#/beranda')}
     <section class="hero" style="gap:14px">${fotoSrc(x.poster) ? `<button class="pmedia full" data-epost="${esc(x.id)}" aria-label="Lihat poster"><img class="pbg" ${fotoAttr(x.poster, 400)} alt="" aria-hidden="true"><img class="pfg" ${fotoAttr(x.poster, 1000)} alt=""><span class="pzoom">${ic('expand')}<span>Lihat poster</span></span></button>` : ''}
@@ -2682,7 +2733,7 @@ function acaraSheet(id) {
   sheet(`<h2>${id ? 'Ubah acara' : 'Acara baru'}</h2>
     ${f('judul', 'Nama acara', x.judul).replace('<input ', '<input data-req="Nama acara belum diisi." ')}
     <div class="grid2">${f('tanggal', 'Tanggal', x.tanggal, 'date').replace('<input ', '<input data-req="Tanggal belum diisi." ')}${f('jam', 'Jam', x.jam, 'time')}</div>
-    ${f('tempat', 'Tempat', x.tempat)}${f('maps', 'Link Google Maps', x.maps, 'url', 'Untuk tombol Arah (boleh dikosongkan)')}
+    ${f('tempat', 'Tempat', x.tempat)}${petaHtml(x.maps)}
     ${f('link', 'Link acara online (Zoom atau lainnya)', x.link, 'url', 'Boleh dikosongkan. Hanya terlihat oleh jemaat yang sudah masuk. Harus diawali https://')}
     <label class="f"><span>Keterangan</span><textarea class="in" name="isi" maxlength="2000">${esc(x.isi || '')}</textarea></label>
     <div class="f"><span>Sesi (untuk acara yang terdiri dari beberapa sesi)</span><div id="sesiBox" style="display:flex;flex-direction:column;gap:10px"></div><button type="button" class="btn s sm" id="sesiTambah" style="align-self:flex-start">${ic('plus')}Tambah sesi</button><details class="inf"><summary aria-label="Penjelasan">i</summary><span class="hint">Contoh: Sesi 1, 21.00 sampai 00.00. Untuk selesai tengah malam isi 00:00.</span></details></div>
@@ -2950,12 +3001,22 @@ function lirikDaftar() {
   return l.length ? `<div class="card list">${l.slice(0, 200).map(x => `<button class="row" data-act="lirikubah" data-id="${esc(x.id)}"><span class="icb">${ic('music')}</span><span class="grow"><span class="t" data-raw>${esc(x.judul)}</span>${x.pencipta ? `<span class="s" data-raw>${esc(x.pencipta)}</span>` : ''}</span>${ic('chev')}</button>`).join('')}</div>` : `<div class="card empty">${k ? 'Lagu tidak ditemukan.' : 'Belum ada lagu. Tekan Tambah.'}</div>`;
 }
 document.addEventListener('input', e => { if (e.target.id === 'lirq') { lirikCari = e.target.value; $('#lirl').innerHTML = lirikDaftar(); trDom($('#lirl')); } });
+const CUE = ['Bait 1', 'Bait 2', 'Bait 3', 'Pre-chorus', 'Reff', 'Bridge', 'Ending'], CUE_RE = /^[\[(]\s*[^\])]{1,24}\s*[\])]\s*:?\s*$/;
+// Cue ditulis sebagai [Reff] di baris pertama bagian tempat kursor berada. Ditekan lagi = dihapus, cue lain = diganti
+function pasangCue(ta, nama) {
+  const v = ta.value, k = ta.selectionStart, m = [...v.slice(0, k).matchAll(/\n[ \t]*\n/g)].pop(); let a = m ? m.index + m[0].length : 0; while (v[a] === '\n') a++;
+  const e = v.indexOf('\n', a) < 0 ? v.length : v.indexOf('\n', a), brs = v.slice(a, e), ada = CUE_RE.test(brs.trim()), baru = '[' + nama + ']';
+  const g = ada ? (brs.trim().toLowerCase() === baru.toLowerCase() ? '' : baru + '\n') : baru + '\n', akhir = ada ? Math.min(v.length, e + 1) : a;
+  ta.value = v.slice(0, a) + g + v.slice(akhir); const p = Math.max(a + g.length, k + g.length - (akhir - a)); ta.focus(); ta.setSelectionRange(p, p); ta.dispatchEvent(new Event('input', { bubbles: true }));
+}
 function lirikSheet(id, judul) {
   const x = (lirikData || []).filter(l => l.id === id)[0] || { judul: judul || '' };
   sheet(`<h2>${id ? 'Ubah lirik' : 'Tambah lirik'}</h2><label class="f"><span>Judul</span><input class="in" name="judul" maxlength="120" value="${esc(x.judul)}" data-req="Judul lagu belum diisi."></label>
     <label class="f"><span>Pencipta (opsional)</span><input class="in" name="pencipta" maxlength="120" value="${esc(x.pencipta || '')}"></label>
+    <div class="f"><span class="small mut">Ketuk satu bagian lirik, lalu pilih cue-nya</span><div class="chips" style="margin-top:8px">${CUE.map(c => `<button type="button" class="chip" data-cue="${c}">${c}</button>`).join('')}</div></div>
     <label class="f"><span>Lirik</span><textarea class="in" name="lirik" maxlength="8000" rows="12" placeholder="[Bait 1]&#10;baris satu&#10;baris dua&#10;&#10;[Reff]&#10;baris reff" data-req="Lirik belum diisi.">${esc(x.lirik || '')}</textarea><span class="hint">Baris kosong memisahkan slide. Untuk mengulang reff, tulis [Reff] saja di tempatnya.</span></label>
     <button class="btn p w" data-save>Simpan</button>${id ? holdBtn('Tahan untuk hapus', 'data-del style="width:100%"', 'Hapus lirik ini?') : ''}`, (sh, close) => {
+    sh.querySelectorAll('[data-cue]').forEach(b => { b.addEventListener('mousedown', e => e.preventDefault()); b.addEventListener('click', () => pasangCue(sh.querySelector('[name=lirik]'), b.dataset.cue)); });
     const v = n => sh.querySelector(`[name=${n}]`).value;
     sh.querySelector('[data-save]').addEventListener('click', e => busy(e.currentTarget, async () => { checkReq(sh); lirikData = (await api('lirik_simpan', { data: { id: id || '', judul: v('judul'), pencipta: v('pencipta'), lirik: v('lirik') } })).lirik; setTimeout(() => { close(); render(); refresh(true); }, 700); }));
     const del = sh.querySelector('[data-del]'); del && holdable(del, async () => { try { lirikData = (await api('lirik_hapus', { id })).lirik; close(); render(); toast('Lirik dihapus', true); } catch (err) { toast(err.message); } });
@@ -3333,7 +3394,7 @@ function ibadahSheet(id) {
   sheet(`<h2>${id ? 'Ubah ibadah' : 'Tambah ibadah'}</h2>
     <label class="f"><span>Jenis</span><select class="in" name="jenis">${['Ibadah raya', 'Ibadah doa', 'Ibadah keluarga', 'Youth', 'Sekolah minggu', 'Ibadah khusus'].map(k => `<option value="${k}"${k === x.jenis ? ' selected' : ''}>${k}</option>`).join('')}</select></label>
     <div class="grid2">${f('tanggal', 'Tanggal', x.tanggal, 'date').replace('<input ', '<input data-req="Tanggal ibadah belum diisi." ')}${f('jam', 'Jam', x.jam, 'time')}</div>
-    ${f('tempat', 'Tempat', x.tempat, 'text', 'Kosongkan kalau belum ditentukan')}${f('maps', 'Link Google Maps', x.maps, 'url', 'Untuk tombol Arah')}
+    ${f('tempat', 'Tempat', x.tempat, 'text', 'Kosongkan kalau belum ditentukan')}${petaHtml(x.maps)}
     ${f('link', 'Link ibadah online (Zoom atau lainnya)', x.link, 'url', 'Boleh dikosongkan. Hanya terlihat oleh jemaat yang sudah masuk. Harus diawali https://')}
     ${f('tema', 'Tema khotbah', x.tema)}${f('pengkhotbah', 'Pengkhotbah', x.pengkhotbah)}
     <div class="f"><span>Poster</span><div style="display:flex;align-items:center;gap:14px" id="posterBox">
@@ -3857,8 +3918,8 @@ document.addEventListener('input', e => { if (e.target.id === 'jq') { jemaatQ = 
 
 // Kolom wajib: diperiksa saat ditinggalkan, pesan hilang begitu diisi
 function showErr(el, msg) {
-  let m = el.parentElement.querySelector('.err');
-  if (msg) { el.setAttribute('aria-invalid', 'true'); if (!m) { m = document.createElement('span'); m.className = 'err'; m.id = 'e' + Math.random().toString(36).slice(2); el.after(m); el.setAttribute('aria-describedby', m.id); } m.textContent = msg; }
+  const luar = el.dataset.tg ? el.parentElement : el; let m = luar.parentElement.querySelector('.err');
+  if (msg) { el.setAttribute('aria-invalid', 'true'); if (!m) { m = document.createElement('span'); m.className = 'err'; m.id = 'e' + Math.random().toString(36).slice(2); luar.after(m); el.setAttribute('aria-describedby', m.id); } m.textContent = msg; }
   else { el.removeAttribute('aria-invalid'); if (m) m.remove(); el.removeAttribute('aria-describedby'); }
 }
 document.addEventListener('focusout', e => { const el = e.target; if (el.dataset && el.dataset.req) showErr(el, el.value.trim() ? '' : el.dataset.req); });
