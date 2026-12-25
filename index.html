@@ -174,20 +174,39 @@ body.lptbuka .lirik{padding-bottom:calc(32vh + 180px)}
 @media (min-width:1024px){body.bacalirik .side{z-index:1}body.bacalirik.scrolled .topnav::before{opacity:0}.lirik{max-width:820px}.lbk{display:none!important}.lbar{position:static;margin:0;padding:0}.lbar::before{display:none}.lj h1{font-size:28px}}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 @media (min-width:1024px){.wide.khw{grid-template-columns:auto minmax(0,1fr);gap:40px}.khw .vid.tegak{width:calc((100vh - 230px)*9/16);min-width:260px}.wide.khw.datar{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}}
-.klf{position:relative;height:calc(100svh - env(safe-area-inset-top,0px) - 100px);margin:0 -18px;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:none}
-.klf::-webkit-scrollbar{display:none}
-body.klipon #app{padding-bottom:0}
-.kls{position:relative;box-sizing:border-box;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;gap:8px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 10px)}
-.klb{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
-.klp{aspect-ratio:9/16;height:100%;max-width:calc(100% - 24px);border-radius:24px;overflow:hidden;background:#000}
-.klp img{width:100%;height:100%;object-fit:cover;display:block}
-.klv{position:absolute;border:0;border-radius:24px;background:#000}
-.kli{flex:none;box-sizing:border-box;width:100%;max-width:460px;min-height:60px;padding:0 18px;display:flex;align-items:center;gap:8px}
-.kli .grow{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.kli b{font-size:16px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.rcard.tegak{width:42%;max-width:180px}.rcard.tegak .rmed{aspect-ratio:9/16}.rcard.tegak .rmed .pfg{width:100%;object-fit:cover}
+.rcard.tegak{width:42%;max-width:180px}.rcard.tegak .rmed{aspect-ratio:9/16}.rcard.tegak .rmed .pfg{width:100%;height:100%;object-fit:cover}
 @media (min-width:900px){.rails>.rcard.tegak{width:auto;max-width:none}}
-@media (min-width:1024px){.klf{height:calc(100vh - 220px);margin:0}body.klipon #app{padding-bottom:24px}}
+.klw{position:fixed;inset:0;z-index:45;background:#05070f;color:#fff;--kt:env(safe-area-inset-top,0px);--kb:env(safe-area-inset-bottom,0px);--kw:min(100vw,calc((100dvh - var(--kt))*9/16))}
+.klf{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:none;outline:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.klf::-webkit-scrollbar{display:none}
+body.klipon{overflow:hidden}body.klipon #chead,body.klipon .topnav,body.klipon .side,body.klipon .bkw{display:none!important}
+.kls{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden}
+.klp,.klm,.klv{position:absolute;left:calc(50% - var(--kw)/2);width:var(--kw);height:calc(var(--kw)*16/9);border:0;background:#000;object-fit:cover}
+.klp{top:var(--kt);overflow:hidden}.klp img{width:100%;height:100%;object-fit:cover;display:block}
+.klm,.klv{margin-top:var(--kt);opacity:0;pointer-events:none}.klm.on,.klv.on{opacity:1}.klv.tekan{pointer-events:auto}
+.kls::after{content:"";position:absolute;z-index:2;left:calc(50% - var(--kw)/2);width:var(--kw);bottom:0;height:200px;background:linear-gradient(transparent,rgba(5,7,15,.5) 45%,rgba(5,7,15,.92));pointer-events:none}
+.kls1{position:absolute;z-index:5;top:calc(var(--kt) + 12px);right:calc(50% - var(--kw)/2 + 66px)}.kli{position:absolute;z-index:3;left:calc(50% - var(--kw)/2 + 18px);width:calc(var(--kw) - 100px);bottom:calc(var(--kb) + 26px);display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.kli b{font-size:16px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.kli span{font-size:13px;color:rgba(255,255,255,.8)}.kli a{font-size:13px;font-weight:700;color:#e6cf98;padding:8px 0 2px}
+.klk{position:absolute;z-index:4;right:calc(50% - var(--kw)/2 + 12px);bottom:calc(var(--kb) + 20px);display:flex;flex-direction:column;gap:10px}
+.klk button,.klx,.kls1{width:46px;height:46px;border-radius:50%;border:0;padding:0;display:flex;align-items:center;justify-content:center;color:#fff;background:rgba(10,14,28,.5)}.klk .i,.klx .i,.kls1 .i{width:22px;height:22px}.klk [data-kb] .i{width:25px;height:25px}
+.klk .ang{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:46px;font-size:12px;font-weight:700;line-height:15px;text-shadow:0 1px 5px rgba(0,0,0,.8);font-variant-numeric:tabular-nums}.klk .ang span{min-height:15px}
+.klk [aria-pressed=true][data-kb=suka] .i{fill:#ff4d6d;stroke:#ff4d6d}.klk .detak .i{animation:kldt .32s var(--ease)}@keyframes kldt{40%{transform:scale(1.35)}}
+.klhati{position:absolute;z-index:6;width:92px;height:92px;margin:-46px;pointer-events:none;animation:klhati .8s var(--ease) forwards}.klhati .i{width:100%;height:100%;fill:#ff4d6d;stroke:#ff4d6d}@keyframes klhati{0%{opacity:0;transform:scale(.4)}20%{opacity:1;transform:scale(1.1)}35%{transform:scale(1)}70%{opacity:1}100%{opacity:0;transform:translateY(-40px) scale(1.05)}}
+body.klipon .scrim{z-index:60}body.klipon .sheet{z-index:61}body.klipon .toast{z-index:70}
+.kmn{display:flex;flex-direction:column;gap:18px;min-height:150px;max-height:46dvh;overflow-y:auto;overscroll-behavior:contain;padding:2px 0 6px}
+.kmi{display:flex;gap:12px;align-items:flex-start}.kmi .kma{flex:none;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--gold);background:rgba(var(--g),.14)}.kmi .grow{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.kmi small{font-size:12.5px;color:var(--mut)}.kmi small b{color:var(--ink)}.kmi p{margin:0;font-size:15px;line-height:1.45;overflow-wrap:anywhere;white-space:pre-line}.kmi button{align-self:flex-start;border:0;background:none;color:var(--mut);font-size:12.5px;font-weight:700;padding:8px 10px 8px 0;margin-bottom:-8px}.kmi button.yakin{color:var(--danger)}.kmi.tunggu{opacity:.55}
+.kmt{display:flex;gap:10px;align-items:flex-end}.kmt textarea.in{flex:1;min-width:0;min-height:48px;height:50px;max-height:120px;resize:none;border-radius:24px;padding:12px 18px;font-size:16px;line-height:1.4}.kmt button{flex:none;width:48px;height:48px;border-radius:50%;padding:0;min-height:0}
+.klk .dsk{display:none}.klk button:disabled{opacity:.35}
+.klx{position:absolute;z-index:5;top:calc(var(--kt) + 12px);right:calc(50% - var(--kw)/2 + 12px)}
+.klg{position:absolute;z-index:5;left:calc(50% - var(--kw)/2);width:var(--kw);bottom:max(calc(var(--kb) - 14px),0px);height:22px;touch-action:none;cursor:pointer}
+.klg::before,.klg i{content:'';position:absolute;left:0;bottom:8px;height:3px;border-radius:2px}.klg::before{right:0;background:rgba(255,255,255,.22)}.klg i{width:0;background:#fff}.klg.seret::before,.klg.seret i{height:6px}
+.klj{position:absolute;z-index:4;left:50%;top:44%;width:76px;height:76px;margin:-38px;border-radius:50%;background:rgba(10,14,28,.5);display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(1.25);transition:opacity .18s,transform .18s var(--ease);pointer-events:none}.klj .i{width:34px;height:34px}.klw.jeda .klj{opacity:1;transform:none}
+.klo{position:absolute;z-index:4;left:50%;top:44%;width:38px;height:38px;margin:-19px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;opacity:0;pointer-events:none}.klw.muat .klo{opacity:1;transition:opacity .2s .35s;animation:klo .9s linear infinite}@keyframes klo{to{transform:rotate(360deg)}}
+.klq{position:absolute;z-index:5;left:50%;bottom:calc(var(--kb) + 128px);transform:translateX(-50%);min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#fff;color:#0b1230;font-size:14px;font-weight:700;display:none;align-items:center;gap:8px;white-space:nowrap}.klw.diam .klq{display:flex}.klq .i{width:18px;height:18px}
+.kle{position:absolute;z-index:3;left:calc(50% - var(--kw)/2 + 32px);width:calc(var(--kw) - 64px);top:40%;margin:0;padding:14px 16px;border-radius:16px;background:rgba(5,7,15,.78);box-sizing:border-box;text-align:center;font-size:15px;line-height:1.5;display:none}.kls.gagal .kle{display:block}
+@media (min-width:700px){.klw{--kt:16px;--kw:min(100vw,calc((100dvh - 32px)*9/16))}.klk .dsk{display:flex}.klp,.klm,.klv{border-radius:18px}.klk{right:calc(50% - var(--kw)/2 - 66px);bottom:24px}.klx{top:20px;right:24px}.kls1{top:20px;right:80px}.klk button,.klx,.kls1{background:rgba(255,255,255,.12)}.klg{bottom:8px;left:calc(50% - var(--kw)/2 + 14px);width:calc(var(--kw) - 28px)}.kli{bottom:44px;width:calc(var(--kw) - 36px)}}
+@media (prefers-reduced-motion:reduce){.klo{animation-duration:2.4s}.klj{transition:none}.klk .detak .i{animation:none}.klhati{animation-name:klhati0}@keyframes klhati0{0%,60%{opacity:1}100%{opacity:0}}}
 .ayt{position:relative;display:inline;padding:0;border:0;background:none;font:inherit;font-weight:600;color:var(--gold);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:4px;cursor:pointer}
 .ayt::after{content:'';position:absolute;inset:-9px -4px}
 .ayb{position:absolute;z-index:38;box-sizing:border-box;width:min(340px,calc(100vw - 32px));max-height:50vh;overflow:auto;padding:16px;border-radius:20px;background:var(--surface2);border:1px solid rgba(var(--g),.45);box-shadow:0 18px 44px -12px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:8px;animation:fadeIn .18s var(--ease) both}
@@ -755,7 +774,7 @@ select[name=kelamin]~.pkc [data-v=""]{display:none}
 <script>
 'use strict';
 const CFG = self.BH_CONFIG || {};
-const VERSION = '0.39.1';
+const VERSION = '0.41.0';
 const $ = s => document.querySelector(s);
 const app = $('#app');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -770,7 +789,7 @@ const EN = {
   'Pindah ke mode jemaat': 'Switch to member mode', 'Pindah ke mode pelayanan': 'Switch to ministry mode', 'Menu akun': 'Account menu', 'Akun saya': 'My account',
   'Jadwal ibadah': 'Service schedule', 'Ibadah dan tempatnya minggu-minggu ini.': 'Services and venues for the coming weeks.', 'Semua': 'All', 'Acara': 'Events', 'Informasi dan pendaftaran acara gereja.': 'Church events and registration.',
   'Langit Syukur': 'Sky of Thanks', 'Nyalakan bintang pertama.': 'Light the first star.', 'Tampilkan di Beranda': 'Show on Home', 'Muncul 1 Desember sampai 10 Januari': 'Appears 1 December to 10 January', 'Bagikan link': 'Share link', 'Buka di proyektor': 'Open on projector', 'Jangan tampilkan': 'Do not show', 'Tampilkan': 'Show', 'Semua sudah dibaca.': 'All read.', 'Tidak ditampilkan': 'Not shown', 'Bintangnya langsung menyala. Tulisannya tampil setelah disetujui.': 'The star lights up right away. The text shows once approved.', 'Layar sambutan sebelum ibadah': 'Welcome screen before the service',
-  'Pemutar lagu': 'Song player', 'Tutup pemutar': 'Close player', 'Rekaman khotbah': 'Sermon recordings', 'Rekaman lain': 'More recordings', 'Hapus semua': 'Delete all', 'Lirik lagu': 'Lyrics', 'Lengkapi lirik lagu': 'Complete the lyrics', 'Cetak lirik (PDF)': 'Print lyrics (PDF)', 'Cari di Google': 'Search on Google', 'Isi judul lagunya dulu.': 'Fill in the song title first.', 'Lengkapi lirik lagu dulu.': 'Complete the lyrics first.', 'Lirik': 'Lyrics', 'Nada': 'Key', 'Nada dasar': 'Key', 'Kres (#)': 'Sharp (#)', 'Mol (b)': 'Flat (b)', 'Catatan': 'Note', 'Catatan baru': 'New note', 'Catatan dihapus': 'Note deleted', 'Semua musisi': 'All musicians', 'Hanya saya': 'Only me', 'Vokal': 'Vocals', 'Siapa yang bisa melihat?': 'Who can see it?', 'Vokal = worship leader dan singer.': 'Vocals = worship leader and singers.', 'Kalau ada overtune atau modulasi, ketuk nada berikutnya secara berurutan. Paling banyak 4.': 'If the song changes key, tap the next keys in order. Up to 4.', 'Belum ada. Ketuk nada di bawah.': 'None yet. Tap a key below.', 'Lanjut': 'Next', 'Lagu berikutnya': 'Next song', 'Lirik belum ada': 'No lyrics yet', 'Lirik lagu ini belum ada.': 'No lyrics for this song yet.', 'Memuat lirik...': 'Loading lyrics...', 'Belum ada daftar lagu untuk ibadah mendatang.': 'No song list for upcoming services yet.', 'Kecilkan huruf': 'Smaller text', 'Besarkan huruf': 'Larger text', 'Misalnya: di sini naik suasananya': 'For example: build the atmosphere here', 'Catatan belum diisi.': 'The note is empty.', 'Hapus catatan ini?': 'Delete this note?', 'Putar': 'Play', 'Kantong persembahan': 'Offering bag bearer', 'Hapus': 'Delete', 'Hapus notifikasi': 'Delete notification', 'Notifikasi dihapus': 'Notification deleted', 'Semua notifikasi dihapus': 'All notifications deleted', 'Urungkan': 'Undo', 'Notifikasi 60 hari terakhir, juga yang terlewat saat HP mati. Geser ke kiri untuk menghapus.': 'Notifications from the last 60 days, including those missed while your phone was off. Swipe left to delete.', 'Multimedia': 'Multimedia', 'Aktifkan notifikasi': 'Turn on notifications', 'Aktifkan': 'Turn on', 'Besok kami ingatkan lagi': 'We will remind you tomorrow', 'Notifikasi masih mati di HP ini': 'Notifications are still off on this phone', 'Izinnya pernah ditolak, jadi pengingat ibadah dan warta baru tidak muncul.': 'Permission was denied before, so service reminders and news do not appear.', 'Cara menyalakan': 'How to turn on', 'Menyalakan notifikasi': 'Turning on notifications', 'Link Google Maps terpasang': 'Google Maps link added', 'Cek di Maps': 'Check in Maps', 'Pilih lokasinya di Google Maps': 'Choose the place on Google Maps', 'Pasang link Google Maps': 'Add Google Maps link', 'Tempel link sendiri': 'Paste a link', 'Pernah dipakai': 'Used before', 'Pilih tanggal': 'Choose a date', 'Ibadah & tim': 'Services & teams', 'Tulisan': 'Writing', 'Kesaksian': 'Testimony', 'Tulis kesaksian': 'Write a testimony', 'Ceritakan kebaikan Tuhan dalam hidup Anda': 'Share God’s goodness in your life', 'Hanya dibaca gembala dan yang ditugaskan. Kalau diundang, Anda bisa menyampaikannya di ibadah.': 'Read only by the pastor and those assigned. If invited, you can share it at a service.', 'Kesaksian saya': 'My testimonies', 'Cerita Anda': 'Your story', 'Anda diundang bersaksi': 'You are invited to share', 'Saya bersedia': 'I will share', 'Belum bisa': 'Not this time', 'Terkirim': 'Sent', 'Diundang maju': 'Invited', 'Siap bersaksi': 'Ready to share', 'Sudah disampaikan': 'Shared', 'Disimpan': 'Kept', 'Apa yang terjadi, apa yang Tuhan lakukan, dan apa yang berubah. Kalau menyebut orang lain, minta izinnya dulu.': 'What happened, what God did, and what changed. If you mention someone else, ask them first.', 'Tampilkan di layar ibadah': 'Show on the service screen', 'Pesan ke layar': 'Message to the screen', 'Tulis': 'Write', 'Bank lirik': 'Lyrics library', 'Blessings Screen': 'Blessings Screen', 'Buka Blessings Screen': 'Open Blessings Screen', 'Kirim ke operator': 'Send to operator', 'Isi lirik': 'Add lyrics', 'Anak saya': 'My children', 'Data anak untuk Sekolah Minggu': 'Children’s details for Sunday School', 'Untuk Sekolah Minggu. Isi sekali, lalu tinggal centang saat absen ibadah.': 'For Sunday School. Fill in once, then just tick at check-in.', 'Belum ada data anak.': 'No children added yet.', 'Tambah anak': 'Add child', 'Ubah data anak': 'Edit child', 'Nama panggilan': 'Nickname', 'Tahun lahir': 'Year of birth', 'Saya orang tua atau wali anak ini, dan setuju nama, umur, serta nomor WhatsApp saya dilihat guru Sekolah Minggu.': 'I am this child’s parent or guardian and agree that the child’s name and age and my WhatsApp number are visible to Sunday School teachers.', 'Hanya Anda, guru Sekolah Minggu, gembala, dan admin yang bisa melihatnya. Cukup diisi satu orang tua supaya anak tidak terhitung dua kali.': 'Only you, Sunday School teachers, the pastor and admins can see this. One parent is enough, so a child is not counted twice.', 'Selamat beribadah': 'Enjoy the service', 'Siapa yang ikut Sekolah Minggu hari ini?': 'Who is joining Sunday School today?', 'Membawa anak lain juga': 'Bringing other children too', 'Jumlah anak lain': 'Number of other children', 'Simpan nama anak, lain kali tinggal centang': 'Save your child’s name and just tick next time', 'Data anak dihapus': 'Child’s details deleted', 'Hapus data anak ini?': 'Delete this child’s details?', 'Tahun lahir anak belum benar.': 'Check the year of birth.', 'Centang persetujuan orang tua dulu.': 'Please tick the parent consent first.', 'Nama panggilan anak belum diisi.': 'Enter the child’s nickname.', 'Tahun lahir belum diisi.': 'Enter the year of birth.', 'Baca di Alkitab': 'Read in the Bible', 'Buka di Alkitab': 'Open in the Bible', 'Buka ayatnya': 'Open the verse', 'Isi ayat muncul saat rujukannya dipencet. Buka ayatnya, salin, lalu tempel di sini.': 'The verse text appears when its reference is tapped. Open the verse, copy it, then paste it here.', 'Dengar lagi': 'Listen again', 'Ibadah yang sudah lewat dan rekaman khotbahnya.': 'Past services and their sermon recordings.', 'Ibadah yang sudah lewat dan rekaman khotbahnya': 'Past services and their sermon recordings', 'Klip khotbah pendek': 'Short sermon clips', 'Klip khotbah pendek.': 'Short sermon clips.', 'Belum ada klip khotbah.': 'No sermon clips yet.', 'Khotbah lengkap': 'Full sermon', 'Klip sebelumnya': 'Previous clip', 'Klip berikutnya': 'Next clip', 'Kehadiran saya': 'My attendance', 'Sinopsis': 'Synopsis', 'Sinopsis (opsional)': 'Synopsis (optional)', 'Inti khotbahnya dalam beberapa kalimat': 'The heart of the sermon in a few sentences', 'Khotbah': 'Sermons', 'Tambah klip': 'Add clip', 'Ubah klip': 'Edit clip', 'Judul klip': 'Clip title', 'Link YouTube': 'YouTube link', 'Link Shorts atau video tegak dari channel gereja.': 'A Shorts or vertical video link from the church channel.', 'Dari khotbah (opsional)': 'From sermon (optional)', 'Tidak dihubungkan': 'Not linked', 'Jemaat bisa lanjut ke khotbah lengkapnya.': 'Members can continue to the full sermon.', 'Belum ada klip. Upload klip tegak ke YouTube, lalu tempel link-nya di sini.': 'No clips yet. Upload a vertical clip to YouTube, then paste the link here.', 'Hapus klip ini?': 'Delete this clip?', 'Klip dihapus': 'Clip deleted', 'Judul klip belum diisi.': 'Enter the clip title.', 'Link YouTube belum diisi.': 'Enter the YouTube link.', 'Link klip harus dari YouTube.': 'The clip link must be from YouTube.', 'Tidak ada di daftar': 'Not in the list', 'Ibadah yang sudah ada rekamannya tidak tampil di sini.': 'Services that already have a recording are not shown here.', 'Semua ibadah lama sudah punya rekaman. Isi sendiri di bawah.': 'All past services already have a recording. Fill in the details below.', 'Tonton khotbah': 'Watch the sermon', 'Tonton lagi firman yang sudah disampaikan': 'Watch past sermons again', 'Belum ada rekaman khotbah.': 'No sermon recordings yet.', 'Ada rekaman': 'Recording available', 'Bentuk video': 'Video shape', 'Tegak': 'Vertical', 'Mendatar': 'Horizontal', 'Dengarkan lagi firman yang sudah disampaikan.': 'Listen again to past sermons.', 'Terdaftar': 'Registered', 'Daftar': 'Register', 'Ada yang bisa kami bantu?': 'How can we help you?',
+  'Pemutar lagu': 'Song player', 'Tutup pemutar': 'Close player', 'Rekaman khotbah': 'Sermon recordings', 'Rekaman lain': 'More recordings', 'Hapus semua': 'Delete all', 'Lirik lagu': 'Lyrics', 'Lengkapi lirik lagu': 'Complete the lyrics', 'Cetak lirik (PDF)': 'Print lyrics (PDF)', 'Cari di Google': 'Search on Google', 'Isi judul lagunya dulu.': 'Fill in the song title first.', 'Lengkapi lirik lagu dulu.': 'Complete the lyrics first.', 'Lirik': 'Lyrics', 'Nada': 'Key', 'Nada dasar': 'Key', 'Kres (#)': 'Sharp (#)', 'Mol (b)': 'Flat (b)', 'Catatan': 'Note', 'Catatan baru': 'New note', 'Catatan dihapus': 'Note deleted', 'Semua musisi': 'All musicians', 'Hanya saya': 'Only me', 'Vokal': 'Vocals', 'Siapa yang bisa melihat?': 'Who can see it?', 'Vokal = worship leader dan singer.': 'Vocals = worship leader and singers.', 'Kalau ada overtune atau modulasi, ketuk nada berikutnya secara berurutan. Paling banyak 4.': 'If the song changes key, tap the next keys in order. Up to 4.', 'Belum ada. Ketuk nada di bawah.': 'None yet. Tap a key below.', 'Lanjut': 'Next', 'Lagu berikutnya': 'Next song', 'Lirik belum ada': 'No lyrics yet', 'Lirik lagu ini belum ada.': 'No lyrics for this song yet.', 'Memuat lirik...': 'Loading lyrics...', 'Belum ada daftar lagu untuk ibadah mendatang.': 'No song list for upcoming services yet.', 'Kecilkan huruf': 'Smaller text', 'Besarkan huruf': 'Larger text', 'Misalnya: di sini naik suasananya': 'For example: build the atmosphere here', 'Catatan belum diisi.': 'The note is empty.', 'Hapus catatan ini?': 'Delete this note?', 'Putar': 'Play', 'Kantong persembahan': 'Offering bag bearer', 'Hapus': 'Delete', 'Hapus notifikasi': 'Delete notification', 'Notifikasi dihapus': 'Notification deleted', 'Semua notifikasi dihapus': 'All notifications deleted', 'Urungkan': 'Undo', 'Notifikasi 60 hari terakhir, juga yang terlewat saat HP mati. Geser ke kiri untuk menghapus.': 'Notifications from the last 60 days, including those missed while your phone was off. Swipe left to delete.', 'Multimedia': 'Multimedia', 'Aktifkan notifikasi': 'Turn on notifications', 'Aktifkan': 'Turn on', 'Besok kami ingatkan lagi': 'We will remind you tomorrow', 'Notifikasi masih mati di HP ini': 'Notifications are still off on this phone', 'Izinnya pernah ditolak, jadi pengingat ibadah dan warta baru tidak muncul.': 'Permission was denied before, so service reminders and news do not appear.', 'Cara menyalakan': 'How to turn on', 'Menyalakan notifikasi': 'Turning on notifications', 'Link Google Maps terpasang': 'Google Maps link added', 'Cek di Maps': 'Check in Maps', 'Pilih lokasinya di Google Maps': 'Choose the place on Google Maps', 'Pasang link Google Maps': 'Add Google Maps link', 'Tempel link sendiri': 'Paste a link', 'Pernah dipakai': 'Used before', 'Pilih tanggal': 'Choose a date', 'Ibadah & tim': 'Services & teams', 'Tulisan': 'Writing', 'Kesaksian': 'Testimony', 'Tulis kesaksian': 'Write a testimony', 'Ceritakan kebaikan Tuhan dalam hidup Anda': 'Share God’s goodness in your life', 'Hanya dibaca gembala dan yang ditugaskan. Kalau diundang, Anda bisa menyampaikannya di ibadah.': 'Read only by the pastor and those assigned. If invited, you can share it at a service.', 'Kesaksian saya': 'My testimonies', 'Cerita Anda': 'Your story', 'Anda diundang bersaksi': 'You are invited to share', 'Saya bersedia': 'I will share', 'Belum bisa': 'Not this time', 'Terkirim': 'Sent', 'Diundang maju': 'Invited', 'Siap bersaksi': 'Ready to share', 'Sudah disampaikan': 'Shared', 'Disimpan': 'Kept', 'Apa yang terjadi, apa yang Tuhan lakukan, dan apa yang berubah. Kalau menyebut orang lain, minta izinnya dulu.': 'What happened, what God did, and what changed. If you mention someone else, ask them first.', 'Tampilkan di layar ibadah': 'Show on the service screen', 'Pesan ke layar': 'Message to the screen', 'Tulis': 'Write', 'Bank lirik': 'Lyrics library', 'Blessings Screen': 'Blessings Screen', 'Buka Blessings Screen': 'Open Blessings Screen', 'Kirim ke operator': 'Send to operator', 'Isi lirik': 'Add lyrics', 'Anak saya': 'My children', 'Data anak untuk Sekolah Minggu': 'Children’s details for Sunday School', 'Untuk Sekolah Minggu. Isi sekali, lalu tinggal centang saat absen ibadah.': 'For Sunday School. Fill in once, then just tick at check-in.', 'Belum ada data anak.': 'No children added yet.', 'Tambah anak': 'Add child', 'Ubah data anak': 'Edit child', 'Nama panggilan': 'Nickname', 'Tahun lahir': 'Year of birth', 'Saya orang tua atau wali anak ini, dan setuju nama, umur, serta nomor WhatsApp saya dilihat guru Sekolah Minggu.': 'I am this child’s parent or guardian and agree that the child’s name and age and my WhatsApp number are visible to Sunday School teachers.', 'Hanya Anda, guru Sekolah Minggu, gembala, dan admin yang bisa melihatnya. Cukup diisi satu orang tua supaya anak tidak terhitung dua kali.': 'Only you, Sunday School teachers, the pastor and admins can see this. One parent is enough, so a child is not counted twice.', 'Selamat beribadah': 'Enjoy the service', 'Siapa yang ikut Sekolah Minggu hari ini?': 'Who is joining Sunday School today?', 'Membawa anak lain juga': 'Bringing other children too', 'Jumlah anak lain': 'Number of other children', 'Simpan nama anak, lain kali tinggal centang': 'Save your child’s name and just tick next time', 'Data anak dihapus': 'Child’s details deleted', 'Hapus data anak ini?': 'Delete this child’s details?', 'Tahun lahir anak belum benar.': 'Check the year of birth.', 'Centang persetujuan orang tua dulu.': 'Please tick the parent consent first.', 'Nama panggilan anak belum diisi.': 'Enter the child’s nickname.', 'Tahun lahir belum diisi.': 'Enter the year of birth.', 'Baca di Alkitab': 'Read in the Bible', 'Buka di Alkitab': 'Open in the Bible', 'Buka ayatnya': 'Open the verse', 'Isi ayat muncul saat rujukannya dipencet. Buka ayatnya, salin, lalu tempel di sini.': 'The verse text appears when its reference is tapped. Open the verse, copy it, then paste it here.', 'Dengar lagi': 'Listen again', 'Ibadah yang sudah lewat dan rekaman khotbahnya.': 'Past services and their sermon recordings.', 'Ibadah yang sudah lewat dan rekaman khotbahnya': 'Past services and their sermon recordings', 'Suka': 'Like', 'Komentar': 'Comments', 'Tulis komentar': 'Write a comment', 'Komentar bisa dibaca dan ditulis setelah masuk.': 'Sign in to read and write comments.', 'Belum ada komentar. Jadilah yang pertama.': 'No comments yet. Be the first.', 'Ketuk lagi untuk hapus': 'Tap again to delete', 'Video pendek, tinggal geser': 'Short videos, just swipe', 'Video pendek, tinggal geser.': 'Short videos, just swipe.', 'Belum ada video.': 'No videos yet.', 'Ketuk untuk suara': 'Tap for sound', 'Suara': 'Sound', 'Posisi video': 'Video position', 'Video sebelumnya': 'Previous video', 'Video berikutnya': 'Next video', 'Video belum bisa diputar. Periksa sinyal, lalu ketuk layar untuk mencoba lagi.': 'The video can’t play yet. Check your signal, then tap the screen to try again.', 'Nama file video': 'Video file name', 'Judul video': 'Video title', 'Pembawa atau pengkhotbah': 'Host or preacher', 'Ubah video': 'Edit video', 'Tambah video': 'Add video', 'Video dihapus': 'Video deleted', 'Belum ada video. Upload file videonya ke folder video di GitHub, lalu tekan Tambah.': 'No videos yet. Upload the file to the video folder on GitHub, then tap Add.', 'Contoh: ikan-besar.mp4. Upload dulu ke folder video di GitHub, bersama gambar sampulnya, ikan-besar.jpg. Link YouTube juga masih bisa.': 'Example: ikan-besar.mp4. First upload it to the video folder on GitHub, with its cover image, ikan-besar.jpg. YouTube links still work.', 'Klip khotbah pendek': 'Short sermon clips', 'Klip khotbah pendek.': 'Short sermon clips.', 'Belum ada klip khotbah.': 'No sermon clips yet.', 'Khotbah lengkap': 'Full sermon', 'Klip sebelumnya': 'Previous clip', 'Klip berikutnya': 'Next clip', 'Kehadiran saya': 'My attendance', 'Sinopsis': 'Synopsis', 'Sinopsis (opsional)': 'Synopsis (optional)', 'Inti khotbahnya dalam beberapa kalimat': 'The heart of the sermon in a few sentences', 'Khotbah': 'Sermons', 'Tambah klip': 'Add clip', 'Ubah klip': 'Edit clip', 'Judul klip': 'Clip title', 'Link YouTube': 'YouTube link', 'Link Shorts atau video tegak dari channel gereja.': 'A Shorts or vertical video link from the church channel.', 'Dari khotbah (opsional)': 'From sermon (optional)', 'Tidak dihubungkan': 'Not linked', 'Jemaat bisa lanjut ke khotbah lengkapnya.': 'Members can continue to the full sermon.', 'Belum ada klip. Upload klip tegak ke YouTube, lalu tempel link-nya di sini.': 'No clips yet. Upload a vertical clip to YouTube, then paste the link here.', 'Hapus klip ini?': 'Delete this clip?', 'Klip dihapus': 'Clip deleted', 'Judul klip belum diisi.': 'Enter the clip title.', 'Link YouTube belum diisi.': 'Enter the YouTube link.', 'Link klip harus dari YouTube.': 'The clip link must be from YouTube.', 'Tidak ada di daftar': 'Not in the list', 'Ibadah yang sudah ada rekamannya tidak tampil di sini.': 'Services that already have a recording are not shown here.', 'Semua ibadah lama sudah punya rekaman. Isi sendiri di bawah.': 'All past services already have a recording. Fill in the details below.', 'Tonton khotbah': 'Watch the sermon', 'Tonton lagi firman yang sudah disampaikan': 'Watch past sermons again', 'Belum ada rekaman khotbah.': 'No sermon recordings yet.', 'Ada rekaman': 'Recording available', 'Bentuk video': 'Video shape', 'Tegak': 'Vertical', 'Mendatar': 'Horizontal', 'Dengarkan lagi firman yang sudah disampaikan.': 'Listen again to past sermons.', 'Terdaftar': 'Registered', 'Daftar': 'Register', 'Ada yang bisa kami bantu?': 'How can we help you?',
   'Hubungi kami. Dengan senang hati kami membantu Anda mengenal GPIA Blessings dan bertumbuh dalam iman.': 'Get in touch. We would love to help you get to know GPIA Blessings and grow in faith.', 'Chat sekretariat': 'Chat with the office',
   'Sekretariat': 'Church office', 'Tentang gereja': 'About the church', 'Layanan jemaat': 'Member services', 'Kebijakan privasi': 'Privacy policy', 'Acara ini sudah lewat atau tidak ditemukan.': 'This event has passed or was not found.',
   'Masuk untuk mendaftar': 'Sign in to register', 'Anda terdaftar': 'You are registered', 'Kuota sudah penuh.': 'This event is full.', 'Daftar acara ini': 'Register for this event', 'Daftar acara': 'Register', 'Berapa orang (termasuk Anda)?': 'How many people (including you)?',
@@ -955,6 +974,8 @@ applyTheme();
 
 /* ---------- ikon ---------- */
 const P = {
+  hati: '<path d="M12 20s-7.6-4.6-9.1-9.3C1.9 7.4 4 4.7 7.1 4.7c2 0 3.8 1.1 4.9 3 1.1-1.9 2.9-3 4.9-3 3.1 0 5.2 2.7 4.2 6C19.6 15.4 12 20 12 20z"/>', komen: '<path d="M12 4.2c4.9 0 8.8 3.2 8.8 7.3s-3.9 7.3-8.8 7.3c-1 0-2-.1-2.9-.4L4.6 20l1.1-3.6c-1.6-1.3-2.5-3-2.5-4.9 0-4.1 3.9-7.3 8.8-7.3z"/>', kirimk: '<path d="M5 12h13M12.5 6l6 6-6 6"/>',
+  kvol: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11"/>', kvolx: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>',
   home: '<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/>', wallet: '<path d="M4 7h15a1 1 0 0 1 1 1v11H5a1 1 0 0 1-1-1z"/><path d="M4 7l11-3v3"/><circle cx="16" cy="13" r="1.3"/>', music: '<path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>', up: '<path d="M5 15l7-7 7 7"/>', cross: '<path d="M12 3v18M7 8h10"/>',
   news: '<rect x="3.5" y="4" width="17" height="16" rx="3"/><path d="M7.5 9h9M7.5 13h9M7.5 17h5"/>',
   hands: '<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>',
@@ -1090,7 +1111,7 @@ function sheet(html, onMount, opt) {
   document.body.append(sc, sh);
   const prev = document.activeElement, a = opt && opt.asal === false ? null : asal();
   if (a && !reduce.matches) { sh.style.transition = 'none'; sh.classList.add('on'); dariAsal(sh, a, 400); requestAnimationFrame(() => { sh.style.transition = ''; }); }
-  requestAnimationFrame(() => { sc.classList.add('on'); sh.classList.add('on'); const f = sh.querySelector('input,textarea,select,button:not(.x)'); f && f.focus({ preventScroll: true }); });
+  requestAnimationFrame(() => { sc.classList.add('on'); sh.classList.add('on'); const f = sh.querySelector(opt && opt.fokus === false ? '.x' : 'input,textarea,select,button:not(.x)'); f && f.focus({ preventScroll: true }); });
   const close = () => { sc.classList.remove('on'); const k = keAsal(sh, a, 280); if (!k) sh.classList.remove('on'); setTimeout(() => { sc.remove(); sh.remove(); prev && prev.focus && prev.focus(); }, 300); document.removeEventListener('keydown', key); };
   const key = e => {
     if (e.key === 'Escape') close();
@@ -1585,17 +1606,25 @@ function dengarLagi() {
   const pakai = new Set(), ib = (D.riwayat || []).map(x => { const k = khUntuk(x); if (k) { if (pakai.has(k.id)) return { t: x.tanggal, x }; pakai.add(k.id); } return { t: x.tanggal, x, k }; });
   return ib.concat((D.khotbah || []).filter(k => !pakai.has(k.id)).map(k => ({ t: k.tanggal, k }))).sort((a, b) => String(b.t || '').localeCompare(String(a.t || '')));
 }
-/* ---------- Short Bless: klip khotbah pendek, digeser ke atas ---------- */
-const klGambar = x => `https://i.ytimg.com/vi/${ytIdC(x.link)}/hqdefault.jpg`;
+/* ---------- Short Bless: video pendek layar penuh, digeser ke atas ---------- */
+// Video milik gereja disimpan di folder video/ (nama.mp4 dan gambar sampul nama.jpg); link YouTube lama tetap bisa diputar
+const klFile = x => /^video\/[\w.-]+\.mp4$/i.test(x.link || '') ? x.link : '';
+const klGambar = x => klFile(x) ? x.link.replace(/\.mp4$/i, '.jpg') : `https://i.ytimg.com/vi/${ytIdC(x.link)}/hqdefault.jpg`;
+const klNama = v => { v = String(v || '').trim(); if (!v || ytIdC(v)) return v; v = v.replace(/^https?:\/\/[^?#]*\/(?=video\/)/i, '').replace(/^\/?video\//i, ''); return 'video/' + (/\.mp4$/i.test(v) ? v : v + '.mp4'); };
+const klMedia = x => klFile(x) ? `<span class="rmed"><img class="pfg" src="${esc(klGambar(x))}" alt="" loading="lazy"></span>` : media(klGambar(x), '', ic('play'));
 V.klip = () => {
   if (!D) return '<div class="skel"></div>';
   const l = D.klip || [];
-  if (!l.length) return `${topbar('Short Bless', '#/ibadah')}<h1>Short Bless</h1><div class="card empty">Belum ada klip khotbah.</div>`;
-  return `${topbar('Short Bless', '#/ibadah')}<div class="klf" tabindex="-1" aria-label="Short Bless">${l.map((x, n) => { const k = x.khotbah && (D.khotbah || []).filter(q => q.id === x.khotbah)[0]; return `<section class="kls" data-yt="${esc(ytIdC(x.link))}" data-id="${esc(x.id)}">
-      <div class="klb"><div class="klp"><img src="${esc(klGambar(x))}" alt="" loading="lazy"></div></div>
-      <div class="kli"><span class="grow"><b data-raw>${esc(x.judul)}</b>${k ? `<a class="small gold" ${khHref(k)}>Khotbah lengkap</a>` : x.pengkhotbah ? `<span class="small mut" data-raw>${esc(x.pengkhotbah)}</span>` : ''}</span>
-        <button class="ibtn" data-bagi="klip" data-id="${esc(x.id)}" aria-label="Bagikan">${ic('share')}</button>
-        ${n ? `<button class="ibtn" data-kg="-1" aria-label="Klip sebelumnya"><span class="flip" style="display:inline-flex">${ic('chevd')}</span></button>` : ''}${n < l.length - 1 ? `<button class="ibtn" data-kg="1" aria-label="Klip berikutnya">${ic('chevd')}</button>` : ''}</div></section>`; }).join('')}<iframe class="klv" title="Short Bless" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
+  if (!l.length) return `${topbar('Short Bless', '#/ibadah')}<h1>Short Bless</h1><div class="card empty">Belum ada video.</div>`;
+  return `<div class="klw muat"><div class="klf" tabindex="-1" aria-label="Short Bless">${l.map(x => { const k = x.khotbah && (D.khotbah || []).filter(q => q.id === x.khotbah)[0], v = klFile(x); return `<section class="kls" ${v ? `data-v="${esc(v)}"` : `data-yt="${esc(ytIdC(x.link))}"`} data-id="${esc(x.id)}">
+      <div class="klp"><img src="${esc(klGambar(x))}" alt="" loading="lazy"></div>
+      <p class="kle">Video belum bisa diputar. Periksa sinyal, lalu ketuk layar untuk mencoba lagi.</p>
+      <div class="kli"><b data-raw>${esc(x.judul)}</b>${x.pengkhotbah ? `<span data-raw>${esc(x.pengkhotbah)}</span>` : ''}${k ? `<a ${khHref(k)}>Khotbah lengkap</a>` : ''}</div></section>`; }).join('')}<video class="klm" playsinline webkit-playsinline loop preload="auto" disablepictureinpicture></video>${l.some(x => !klFile(x)) ? '<iframe class="klv" title="Short Bless" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>' : ''}</div>
+    <span class="klj" aria-hidden="true">${ic('play')}</span><span class="klo" aria-hidden="true"></span>
+    <button type="button" class="klq" data-kb="suara">${ic('kvolx')}<span>Ketuk untuk suara</span></button>
+    <button type="button" class="kls1" data-kb="suara" aria-label="Suara" aria-pressed="true">${ic('kvol')}</button><a class="klx" href="${balikKe('#/ibadah')}" aria-label="Tutup">${ic('x')}</a>
+    <div class="klk"><button type="button" class="dsk" data-kb="-1" aria-label="Video sebelumnya"><span class="flip" style="display:inline-flex">${ic('chevd')}</span></button><button type="button" class="dsk" data-kb="1" aria-label="Video berikutnya">${ic('chevd')}</button><div class="ang"><button type="button" data-kb="suka" aria-label="Suka" aria-pressed="false">${ic('hati')}</button><span data-ka="suka"></span></div><div class="ang"><button type="button" data-kb="komen" aria-label="Komentar">${ic('komen')}</button><span data-ka="komen"></span></div><button type="button" data-kb="bagi" aria-label="Bagikan">${ic('share')}</button></div>
+    <div class="klg" role="slider" tabindex="0" aria-label="Posisi video" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div></div>`;
 };
 let ytSiap = null;
 const muatYT = () => ytSiap || (ytSiap = new Promise((ok, no) => {
@@ -1603,30 +1632,162 @@ const muatYT = () => ytSiap || (ytSiap = new Promise((ok, no) => {
   const lama = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = () => { lama && lama(); ok(); };
   const sc = document.createElement('script'); sc.src = 'https://www.youtube.com/iframe_api'; sc.onerror = () => { ytSiap = null; no(new Error('YouTube')); }; document.head.appendChild(sc);
 }));
-// Satu pemutar dipakai untuk semua klip dan dipindah ke klip yang sedang dilihat, supaya suara tidak perlu dinyalakan ulang
+// Satu pemutar dipakai untuk semua video dan dipindah ke yang sedang dilihat, supaya izin suara dari HP cukup sekali
+let klBisu = false;
+// Tanda HP untuk suka dari tamu; sama dengan yang dipakai halaman Langit Syukur
+const klAlat = () => { let a = store.get('bh_alat'); if (!/^[a-z0-9]{8,40}$/.test(a || '')) { a = Array.from({ length: 3 }, () => Math.random().toString(36).slice(2, 9)).join('').replace(/[^a-z0-9]/g, '').padEnd(12, '0'); store.set('bh_alat', a); } return a; };
+const klSukaku = () => { try { return JSON.parse(store.get('bh_suka') || '[]'); } catch (e) { return []; } };
+const klSaya = x => token ? !!x.saya : klSukaku().includes(x.id);
+const klAngka = n => !n ? '' : n < 1000 ? String(n) : (Math.floor(n / 100) / 10).toLocaleString(LANG === 'en' ? 'en' : 'id') + (LANG === 'en' ? 'K' : ' rb');
+const klIsi = id => (D && D.klip || []).filter(q => q.id === id)[0];
+const klSlug = x => klFile(x).replace(/^video\/|\.mp4$/gi, '');
+const klSampul = {};   // video yang punya halaman bagikan (nama.html) di folder video/, supaya WhatsApp menampilkan gambarnya
+function klSejak(w) {
+  const d = (Date.now() - new Date(w + '+07:00').getTime()) / 6e4, en = LANG === 'en';
+  if (d < 1.5) return en ? 'just now' : 'baru saja'; if (d < 60) return Math.round(d) + (en ? 'm' : ' menit'); if (d < 1440) return Math.round(d / 60) + (en ? 'h' : ' jam'); if (d < 10080) return Math.round(d / 1440) + (en ? 'd' : ' hari');
+  return dShort(w.slice(0, 10));
+}
+const klTunggu = {};
+async function klSuka(x, on) {
+  if (klSaya(x) === on) return;
+  const lama = x.suka || 0;
+  if (token) x.saya = on; else store.set('bh_suka', JSON.stringify(on ? klSukaku().concat(x.id).slice(-300) : klSukaku().filter(q => q !== x.id)));
+  x.suka = Math.max(0, lama + (on ? 1 : -1)); klSegar();
+  // Ketukan cepat bolak-balik: hanya keadaan terakhir yang dikirim
+  clearTimeout(klTunggu[x.id]);
+  klTunggu[x.id] = setTimeout(async () => {
+    try { const j = await api('klip_suka', { id: x.id, suka: klSaya(x), alat: klAlat() }), y = klIsi(x.id); if (y) { y.suka = j.suka; if (token) y.saya = j.saya; store.set('bh_cache', JSON.stringify(D)); } klSegar(); }
+    catch (e) { toast(e.message); }
+  }, 450);
+}
+// Link aplikasi. Kalau ada halaman bagikannya, WhatsApp ikut menampilkan gambar dan judul video
+const klBagi = x => { const g = klSlug(x); return bagikan(x.judul, x.judul, klSampul[g] ? 'video/' + g + '.html' : '#/klip/' + (g || x.id)); };
+const klSegar = () => { const k = klipKini(); k && k.angka(); };
+function klKomentar(x) {
+  if (!token) { sheet(`<h2>Komentar</h2><p class="mut" style="margin:0">Komentar bisa dibaca dan ditulis setelah masuk.</p><a class="btn p w" href="#/masuk" data-close>Masuk</a>`, null, { asal: false, fokus: false }); return; }
+  let l = null;
+  sheet(`<h2>Komentar</h2><div class="kmn" aria-live="polite"><div class="skel" style="height:44px"></div><div class="skel" style="height:44px"></div></div>
+    <form class="kmt"><textarea class="in" rows="1" maxlength="300" placeholder="Tulis komentar" aria-label="Tulis komentar"></textarea><button class="btn p" aria-label="Kirim">${ic('kirimk')}</button></form>`, sh => {
+    const box = sh.querySelector('.kmn'), ta = sh.querySelector('textarea'), fm = sh.querySelector('form');
+    const jumlah = () => { const y = klIsi(x.id); if (y && l) { y.komen = l.length; klSegar(); } };
+    const baris = k => `<div class="kmi${k.tunggu ? ' tunggu' : ''}" data-km="${esc(k.id)}"><span class="kma" aria-hidden="true" data-raw>${esc((k.nama || '?').trim().charAt(0).toUpperCase())}</span><div class="grow"><small><b data-raw>${esc(k.nama)}</b> · ${k.tunggu ? 'mengirim' : esc(klSejak(k.waktu))}</small><p data-raw>${esc(k.isi)}</p>${k.hapus ? '<button type="button" data-kmh>Hapus</button>' : ''}</div></div>`;
+    const gambar = () => { box.innerHTML = l.length ? l.map(baris).join('') : '<div class="empty" style="margin:auto">Belum ada komentar. Jadilah yang pertama.</div>'; trDom(box); };
+    const muat = async () => { try { l = (await api('klip_komen', { id: x.id })).komen; if (!sh.isConnected) return; gambar(); jumlah(); } catch (e) { box.innerHTML = `<div class="empty" style="margin:auto;display:flex;flex-direction:column;gap:12px;align-items:center"><span>${esc(e.message)}</span><button type="button" class="btn s sm" data-kmu>Coba lagi</button></div>`; } };
+    muat();
+    const tinggi = () => { ta.style.height = 'auto'; ta.style.height = Math.min(120, ta.scrollHeight + 2) + 'px'; };
+    ta.addEventListener('input', tinggi);
+    ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && matchMedia('(hover:hover)').matches) { e.preventDefault(); fm.requestSubmit(); } });
+    fm.addEventListener('submit', async e => {
+      e.preventDefault(); const isi = ta.value.trim(); if (!isi || !l) return;
+      const k = { id: 'tunggu' + Date.now(), nama: D.me.panggilan || D.me.nama || '', isi, waktu: '', tunggu: true };
+      l.unshift(k); ta.value = ''; tinggi(); gambar(); box.scrollTop = 0;
+      try { l = (await api('klip_komen_kirim', { id: x.id, isi })).komen; gambar(); jumlah(); }
+      catch (er) { l = l.filter(q => q !== k); gambar(); if (!ta.value) { ta.value = isi; tinggi(); } toast(er.message); }
+    });
+    box.addEventListener('click', async e => {
+      if (e.target.closest('[data-kmu]')) { box.innerHTML = '<div class="skel" style="height:44px"></div>'; muat(); return; }
+      const b = e.target.closest('[data-kmh]'); if (!b) return;
+      if (!b.classList.contains('yakin')) { b.classList.add('yakin'); b.textContent = trStr('Ketuk lagi untuk hapus'); setTimeout(() => { if (b.isConnected) { b.classList.remove('yakin'); b.textContent = trStr('Hapus'); } }, 3000); return; }
+      const it = b.closest('[data-km]'); it.classList.add('tunggu'); b.disabled = true;
+      try { l = (await api('klip_komen_hapus', { id: it.dataset.km })).komen; gambar(); jumlah(); } catch (er) { it.classList.remove('tunggu'); b.disabled = false; toast(er.message); }
+    });
+  }, { asal: false, fokus: false });
+}
 function pasangKlip() {
-  const f = $('.klf'); if (!f) return;
-  const sl = [...f.querySelectorAll('.kls')], fr = f.querySelector('.klv'); let n = -1, pl = null, main = '', tunda = 0;
-  const taruh = () => { const s = sl[n], v = s.querySelector('.klp'), a = v.getBoundingClientRect(), b = f.getBoundingClientRect(); Object.assign(fr.style, { top: a.top - b.top + f.scrollTop + 'px', left: a.left - b.left + 'px', width: v.offsetWidth + 'px', height: v.offsetHeight + 'px' }); };
+  const w = $('.klw'); if (!w || w.klip) return;
+  const f = w.querySelector('.klf'), sl = [...f.querySelectorAll('.kls')], vd = f.querySelector('.klm'), fr = f.querySelector('.klv'), bar = w.querySelector('.klg'), isi = bar.firstElementChild;
+  let n = -1, pl = null, plSiap = false, plJalan = false, tunda = 0, jeda = false, paksa = false, seret = false;
+  const kls = (c, on) => w.classList.toggle(c, on), yt = () => !!sl[n].dataset.yt, bisu = () => klBisu || paksa;
+  const ikonSuara = () => { const b = w.querySelector('.kls1'); b.innerHTML = ic(bisu() ? 'kvolx' : 'kvol'); b.setAttribute('aria-pressed', String(!bisu())); kls('diam', paksa); };
+  const kini = () => klIsi(sl[n].dataset.id);
+  const angka = () => { const x = kini(); if (!x) return; const b = w.querySelector('[data-kb=suka]'); b.setAttribute('aria-pressed', String(klSaya(x))); w.querySelector('[data-ka=suka]').textContent = klAngka(x.suka); w.querySelector('[data-ka=komen]').textContent = klAngka(x.komen); };
+  const garis = p => { isi.style.width = p * 100 + '%'; bar.setAttribute('aria-valuenow', Math.round(p * 100)); };
+  const tahan = on => { jeda = on; kls('jeda', on); };
+  const putar = () => {
+    tahan(false);
+    if (yt()) { if (plSiap) pl.playVideo(); return; }
+    vd.muted = bisu();
+    const p = vd.play();
+    p && p.catch(e => {
+      if (!w.isConnected || yt() || e.name !== 'NotAllowedError') return;
+      const henti = () => { kls('muat', false); tahan(true); };
+      if (vd.muted) return henti();
+      paksa = true; vd.muted = true; ikonSuara(); vd.play().catch(henti);
+    });
+  };
+  const suara = on => { klBisu = !on; paksa = false; vd.muted = !on; if (plSiap) on ? pl.unMute() : pl.mute(); ikonSuara(); if (on && !yt() && vd.paused && !jeda) putar(); };
+  const siapYT = () => {
+    if (pl) return; const y = sl[n].dataset.yt;
+    fr.src = `https://www.youtube.com/embed/${y}?enablejsapi=1&autoplay=1&playsinline=1&rel=0&controls=0&origin=${encodeURIComponent(location.origin)}`;
+    muatYT().then(() => { if (!fr.isConnected || pl) return; pl = new YT.Player(fr, { events: {
+      onReady: () => { plSiap = true; if (bisu()) pl.mute(); if (!yt()) pl.pauseVideo(); else if (sl[n].dataset.yt !== y) pl.loadVideoById(sl[n].dataset.yt); },
+      onStateChange: e => { if (e.data === 1) { plJalan = true; fr.classList.remove('tekan'); if (yt()) tahan(false); else pl.pauseVideo(); } else if (e.data === 0 && yt()) pl.playVideo(); } } }); }).catch(() => {});
+  };
   const ke = i => {
-    i = Math.max(0, Math.min(sl.length - 1, i)); if (i === n) return; n = i; taruh();
-    const y = sl[n].dataset.yt; main = y;
-    if (pl) pl.loadVideoById(y); else fr.src = `https://www.youtube.com/embed/${y}?enablejsapi=1&autoplay=1&playsinline=1&rel=0&origin=${encodeURIComponent(location.origin)}`;
+    i = Math.max(0, Math.min(sl.length - 1, i)); if (i === n) return;
+    n = i; const s = sl[n], t = s.offsetTop + 'px'; s.classList.remove('gagal'); garis(0); tahan(false); vd.classList.remove('on'); bar.style.display = yt() ? 'none' : ''; angka();
+    { const x = kini(), g = x && klSlug(x); if (g && !(g in klSampul)) { klSampul[g] = false; fetch('video/' + g + '.html', { method: 'HEAD' }).then(q => { klSampul[g] = q.ok; }).catch(() => {}); } }
+    w.querySelector('[data-kb="-1"]').disabled = !n; w.querySelector('[data-kb="1"]').disabled = n === sl.length - 1;
+    if (yt()) {
+      vd.pause(); fr.style.top = t; fr.classList.add('on'); fr.classList.toggle('tekan', !plJalan); kls('muat', false);
+      if (plSiap) pl.loadVideoById(s.dataset.yt); else siapYT();
+    } else {
+      if (fr) { fr.classList.remove('on', 'tekan'); if (plSiap) pl.pauseVideo(); }
+      vd.style.top = t; kls('muat', true); vd.src = s.dataset.v; putar();
+    }
   };
   const geser = i => f.scrollTo({ top: i * f.clientHeight, behavior: reduce.matches ? 'auto' : 'smooth' });
-  f.addEventListener('scroll', () => { clearTimeout(tunda); tunda = setTimeout(() => ke(Math.round(f.scrollTop / f.clientHeight)), 130); }, { passive: true });
-  f.addEventListener('click', e => { const b = e.target.closest('[data-kg]'); if (b) geser(n + +b.dataset.kg); });
-  f.geserKlip = d => geser(Math.max(0, Math.min(sl.length - 1, n + d)));
-  f.ukurKlip = () => { f.scrollTop = n * f.clientHeight; taruh(); };
-  const awal = Math.max(0, sl.findIndex(s => s.dataset.id === route()[1]));
-  f.scrollTop = awal * f.clientHeight; ke(awal);
-  muatYT().then(() => { if (!fr.isConnected) return; const muat = main; const p = new YT.Player(fr, { events: { onReady: () => { pl = p; if (main !== muat) p.loadVideoById(main); } } }); }).catch(() => {});
+  vd.addEventListener('playing', () => { vd.classList.add('on'); kls('muat', false); });
+  vd.addEventListener('waiting', () => { if (!jeda) kls('muat', true); });
+  vd.addEventListener('timeupdate', () => { if (!seret && vd.duration) garis(vd.currentTime / vd.duration); });
+  vd.addEventListener('error', () => { if (!yt()) { sl[n].classList.add('gagal'); kls('muat', false); } });
+  f.querySelectorAll('.klp img').forEach(im => im.addEventListener('error', () => im.remove()));
+  f.addEventListener('scroll', () => { clearTimeout(tunda); tunda = setTimeout(() => ke(Math.round(f.scrollTop / f.clientHeight)), 110); }, { passive: true });
+  let ketuk = 0, nanti = 0;
+  f.addEventListener('click', e => {
+    if (e.target.closest('a')) return;
+    if (sl[n].classList.contains('gagal')) { sl[n].classList.remove('gagal'); kls('muat', true); vd.load(); putar(); return; }
+    if (paksa) { suara(true); return; }
+    const jp = () => { if (jeda) { putar(); return; } tahan(true); if (yt()) { if (plSiap) pl.pauseVideo(); } else vd.pause(); };
+    if (!e.detail) { jp(); return; }   // papan ketik
+    clearTimeout(nanti);
+    if (Date.now() - ketuk < 320) {   // ketuk dua kali: suka
+      ketuk = Date.now(); const x = kini(); if (x) klSuka(x, true);
+      const h = document.createElement('span'); h.className = 'klhati'; h.innerHTML = ic('hati'); h.style.left = e.clientX + 'px'; h.style.top = e.clientY + 'px'; w.append(h); setTimeout(() => h.remove(), 820); return;
+    }
+    ketuk = Date.now(); nanti = setTimeout(jp, 260);
+  });
+  w.addEventListener('click', e => {
+    const b = e.target.closest('[data-kb]'); if (!b) return; const a = b.dataset.kb;
+    if (a === 'suara') suara(bisu()); else if (a === 'bagi') { const x = kini(); if (x) klBagi(x); }
+    else if (a === 'suka') { const x = kini(); if (x) { b.classList.remove('detak'); void b.offsetWidth; b.classList.add('detak'); klSuka(x, !klSaya(x)); } }
+    else if (a === 'komen') { const x = kini(); if (x) klKomentar(x); } else geser(n + +a);
+  });
+  const ps = e => { const r = bar.getBoundingClientRect(), p = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); garis(p); return p; };
+  bar.addEventListener('pointerdown', e => { if (!vd.duration) return; seret = true; bar.classList.add('seret'); bar.setPointerCapture(e.pointerId); ps(e); });
+  bar.addEventListener('pointermove', e => { if (seret) ps(e); });
+  bar.addEventListener('pointerup', e => { if (!seret) return; seret = false; bar.classList.remove('seret'); vd.currentTime = ps(e) * vd.duration; });
+  bar.addEventListener('pointercancel', () => { seret = false; bar.classList.remove('seret'); });
+  w.klip = {
+    angka,
+    geser: d => geser(Math.max(0, Math.min(sl.length - 1, n + d))), jeda: () => f.click(),
+    maju: d => { if (vd.duration && !yt()) vd.currentTime = Math.max(0, Math.min(vd.duration - .2, vd.currentTime + d)); },
+    ukur: () => { f.scrollTop = n * f.clientHeight; const t = sl[n].offsetTop + 'px'; vd.style.top = t; if (fr) fr.style.top = t; },
+    layar: sembunyi => { if (yt()) return; if (sembunyi) vd.pause(); else if (!jeda) putar(); }
+  };
+  const awal = Math.max(0, sl.findIndex(s => s.dataset.id === route()[1] || (s.dataset.v || '').toLowerCase() === 'video/' + String(route()[1] || '').toLowerCase() + '.mp4'));
+  f.scrollTop = awal * f.clientHeight; ikonSuara(); ke(awal);
 }
-document.addEventListener('keydown', e => { const f = $('.klf'); if (!f || !f.geserKlip || document.querySelector('.sheet') || !/^Arrow(Up|Down)$/.test(e.key)) return; e.preventDefault(); f.geserKlip(e.key === 'ArrowDown' ? 1 : -1); });
-window.addEventListener('resize', () => { const f = $('.klf'); f && f.ukurKlip && f.ukurKlip(); });
+const klipKini = () => { const w = $('.klw'); return w && w.klip; };
+document.addEventListener('keydown', e => {
+  const k = klipKini(); if (!k || document.querySelector('.sheet')) return; const t = e.key, tb = e.target.closest && e.target.closest('button,a');
+  if (t === 'ArrowDown' || t === 'ArrowUp') { e.preventDefault(); k.geser(t === 'ArrowDown' ? 1 : -1); } else if (t === 'ArrowRight' || t === 'ArrowLeft') { e.preventDefault(); k.maju(t === 'ArrowRight' ? 5 : -5); } else if (t === ' ' && !tb) { e.preventDefault(); k.jeda(); } else if (t === 'Escape') $('.klx').click();
+});
+window.addEventListener('resize', () => { const k = klipKini(); k && k.ukur(); });
+document.addEventListener('visibilitychange', () => { const k = klipKini(); k && k.layar(document.hidden); });
 const riwayatKartu = () => {
   const baris = (href, judul, ket, ikon) => `<a class="row" href="${href}"><span class="icb">${ic(ikon || 'cal')}</span><span class="grow"><span class="t">${judul}</span><span class="s">${ket}</span></span>${ic('chev')}</a>`;
-  const isi = ((D.riwayat || []).length || (D.khotbah || []).length ? baris('#/khotbah', 'Dengar lagi', 'Ibadah yang sudah lewat dan rekaman khotbahnya', 'play') : '') + ((D.klip || []).length ? baris('#/klip', 'Short Bless', 'Klip khotbah pendek', 'spark') : '') + (token ? baris('#/akun', 'Kehadiran saya', 'Ibadah yang Anda ikuti') : '');
+  const isi = ((D.riwayat || []).length || (D.khotbah || []).length ? baris('#/khotbah', 'Dengar lagi', 'Ibadah yang sudah lewat dan rekaman khotbahnya', 'play') : '') + ((D.klip || []).length ? baris('#/klip', 'Short Bless', 'Video pendek, tinggal geser', 'spark') : '') + (token ? baris('#/akun', 'Kehadiran saya', 'Ibadah yang Anda ikuti') : '');
   return isi ? `<div class="card list">${isi}</div>` : '';
 };
 function riwayatBuka(id) {
@@ -1662,7 +1823,7 @@ V.warta = () => {
     ${D.info && D.info.wa_sekretariat ? `<section class="sec"><h2>Hubungi gereja</h2><div class="card list"><a class="row" href="https://wa.me/${esc(String(D.info.wa_sekretariat).replace(/\D/g, '').replace(/^0/, '62'))}" target="_blank" rel="noopener"><span class="icb">${ic('wa')}</span><span class="grow"><span class="t">Sekretariat gereja</span><span class="s">WhatsApp</span></span><span class="link">Chat</span></a></div></section>` : ''}`;
 };
 async function bagikan(judul, teks, hash) {
-  const url = location.origin + location.pathname + hash;
+  const url = location.origin + (hash[0] === '#' ? location.pathname : location.pathname.replace(/[^/]*$/, '')) + hash;
   if (navigator.share) { try { await navigator.share({ title: judul, text: teks, url: url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
   const semua = teks + '\n' + url;
   try { await navigator.clipboard.writeText(semua); toast('Teks dan link disalin. Tempel di WhatsApp atau pesan.', true); }
@@ -1722,7 +1883,7 @@ V.lainnya = () => {
   return `<h1>Lainnya</h1>
     <a class="card pad" href="#/akun" style="display:flex;align-items:center;gap:14px">${avatar(56)}<span style="flex:1;display:flex;flex-direction:column;gap:2px"><b style="font-size:17px">${esc(m.nama)}</b><span class="small mut">Lihat akun dan riwayat ibadah</span></span>${ic('chev')}</a>
     <section class="sec"><h2>Untuk Anda</h2><div class="card list">${mrow('#/anak', 'baby', 'Anak saya', 'Data anak untuk Sekolah Minggu') + mrow('#/notif', 'bell', 'Notifikasi' + (nBaru() ? ' <span class="pill">' + nBaru() + ' baru</span>' : ''), 'Warta, pengingat, dan tugas yang terlewat')}${(D.tugas || []).length || Object.keys(D.tim || {}).length ? mrow('#/tugas', 'cal', 'Tugas pelayanan saya', (D.tugas || []).length ? D.tugas.length + ' jadwal melayani ke depan' : 'Belum ada jadwal') : ''}</div></section>
-    <section class="sec"><h2>Gereja</h2><div class="card list">${(D.renungan || []).length ? mrow('#/renungan', 'news', 'Renungan harian', 'Firman untuk hari ini') : ''}${mrow('#/persembahan', 'wallet', 'Persembahan', 'Rekening, QRIS, dan jenis persembahan')}${(D.riwayat || []).length || (D.khotbah || []).length ? mrow('#/khotbah', 'play', 'Dengar lagi', 'Ibadah yang sudah lewat dan rekaman khotbahnya') : ''}${(D.klip || []).length ? mrow('#/klip', 'spark', 'Short Bless', 'Klip khotbah pendek') : ''}${mrow('#/tentang', 'church', 'Tentang GPIA Blessings', 'Visi, gembala, ibadah rutin, kontak')}</div></section>
+    <section class="sec"><h2>Gereja</h2><div class="card list">${(D.renungan || []).length ? mrow('#/renungan', 'news', 'Renungan harian', 'Firman untuk hari ini') : ''}${mrow('#/persembahan', 'wallet', 'Persembahan', 'Rekening, QRIS, dan jenis persembahan')}${(D.riwayat || []).length || (D.khotbah || []).length ? mrow('#/khotbah', 'play', 'Dengar lagi', 'Ibadah yang sudah lewat dan rekaman khotbahnya') : ''}${(D.klip || []).length ? mrow('#/klip', 'spark', 'Short Bless', 'Video pendek, tinggal geser') : ''}${mrow('#/tentang', 'church', 'Tentang GPIA Blessings', 'Visi, gembala, ibadah rutin, kontak')}</div></section>
     ${anyStaff() ? `<section class="sec"><h2>Pelayanan saya</h2><div class="card list">${mrow('#/p/ringkasan', 'swap', 'Buka mode pelayanan', PMENU.filter(x => x[3] && can(x[3])).map(x => x[2]).join(', '))}</div></section>` : ''}
     <section class="sec"><h2>Pengaturan</h2><div class="card list">${mrow('#/pengaturan', 'person', 'Pengaturan akun', 'Foto, data diri, tanggal lahir, alamat')}
       <button class="row" data-act="share"><span class="icb">${ic('share')}</span><span class="grow"><span class="t">Ajak teman pakai aplikasi</span><span class="s">Bagikan link lewat WhatsApp</span></span>${ic('chev')}</button>
@@ -2983,7 +3144,7 @@ function railsBeranda() {
   return rail('Jadwal ibadah', 'Ibadah dan tempatnya minggu-minggu ini.', '<a href="#/ibadah">Semua</a>', ib)
     + rail('Acara', 'Informasi dan pendaftaran acara gereja.', '', ac)
     + rail('Dengar lagi', 'Dengarkan lagi firman yang sudah disampaikan.', '<a href="#/khotbah">Semua</a>', kh)
-    + rail('Short Bless', 'Klip khotbah pendek.', '<a href="#/klip">Semua</a>', (D.klip || []).slice(0, 8).map(x => `<a class="rcard tegak" href="#/klip/${esc(x.id)}">${media(klGambar(x), '', ic('play'))}<span class="rplay" aria-hidden="true">${ic('play')}</span><span class="rt"><b data-raw>${esc(x.judul)}</b></span></a>`));
+    + rail('Short Bless', 'Video pendek, tinggal geser.', '<a href="#/klip">Semua</a>', (D.klip || []).slice(0, 8).map(x => `<a class="rcard tegak" href="#/klip/${esc(x.id)}">${klMedia(x)}<span class="rplay" aria-hidden="true">${ic('play')}</span><span class="rt"><b data-raw>${esc(x.judul)}</b></span></a>`));
 }
 /* ---------- kaki halaman: info gereja ---------- */
 function kaki() {
@@ -3033,7 +3194,7 @@ P_.acara = () => {
   return `<header style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px"><h1>Acara & khotbah</h1><button class="btn p sm" data-act="${acTab === 'acara' ? 'acbaru' : acTab === 'klip' ? 'klbaru' : 'khbaru'}">${ic('plus')}Tambah</button></header>
     <div class="seg" style="max-width:420px"><button data-actab="acara" aria-pressed="${acTab === 'acara'}">Acara</button><button data-actab="khotbah" aria-pressed="${acTab === 'khotbah'}">Khotbah</button><button data-actab="klip" aria-pressed="${acTab === 'klip'}">Short Bless</button></div>
     ${acTab === 'acara' ? (ac.length ? `<div class="card list">${ac.map(x => `<button class="row" data-ac="${esc(x.id)}">${dateBox(x.tanggal)}<span class="grow"><span class="t" data-raw>${esc(x.judul)}</span><span class="s" data-raw>${esc([jam(x.jam), x.tempat].filter(Boolean).join(' · '))}</span></span>${x.daftar ? `<span class="meta">${x.terdaftar}${x.kuota ? '/' + x.kuota : ''} daftar</span>` : ''}</button>`).join('')}</div>` : '<div class="card empty">Belum ada acara mendatang. Tekan Tambah.</div>')
-      : acTab === 'klip' ? ((D.klip || []).length ? `<div class="card list">${D.klip.map(x => `<button class="row" data-kl="${esc(x.id)}"><span class="icb">${ic('play')}</span><span class="grow"><span class="t" data-raw>${esc(x.judul)}</span><span class="s" data-raw>${esc(x.pengkhotbah || '')}</span></span></button>`).join('')}</div>` : '<div class="card empty">Belum ada klip. Upload klip tegak ke YouTube, lalu tempel link-nya di sini.</div>')
+      : acTab === 'klip' ? ((D.klip || []).length ? `<div class="card list">${D.klip.map(x => `<button class="row" data-kl="${esc(x.id)}"><span class="icb">${ic('play')}</span><span class="grow"><span class="t" data-raw>${esc(x.judul)}</span><span class="s" data-raw>${esc(x.pengkhotbah || '')}</span></span><span class="meta">${x.suka || 0} suka · ${x.komen || 0} komentar</span></button>`).join('')}</div>` : '<div class="card empty">Belum ada video. Upload file videonya ke folder video di GitHub, lalu tekan Tambah.</div>')
       : (kh.length ? `<div class="card list">${kh.map(x => `<button class="row" data-kh="${esc(x.id)}"><span class="icb">${ic('play')}</span><span class="grow"><span class="t" data-raw>${esc(x.judul)}</span><span class="s" data-raw>${esc([x.pengkhotbah, x.tanggal ? dShort(x.tanggal) : ''].filter(Boolean).join(' · '))}</span></span></button>`).join('')}</div>` : '<div class="card empty">Belum ada rekaman. Tambahkan link YouTube, Spotify, atau Google Drive.</div>')}`;
 };
 function acaraSheet(id) {
@@ -3083,17 +3244,23 @@ function acaraSheet(id) {
 function klipSheet(id) {
   const x = (D.klip || []).filter(y => y.id === id)[0] || {}, kh = (D.khotbah || []).slice(0, 40);
   const f = (n, l, v, h) => `<label class="f"><span>${l}</span><input class="in" name="${n}" value="${esc(v || '')}">${h ? `<span class="hint">${h}</span>` : ''}</label>`;
-  sheet(`<h2>${id ? 'Ubah klip' : 'Tambah klip'}</h2>
-    ${f('judul', 'Judul klip', x.judul).replace('<input ', '<input data-req="Judul klip belum diisi." maxlength="100" ')}
-    ${f('link', 'Link YouTube', x.link, 'Link Shorts atau video tegak dari channel gereja.').replace('<input ', '<input type="url" data-req="Link YouTube belum diisi." ')}
+  sheet(`<h2>${id ? 'Ubah video' : 'Tambah video'}</h2>
+    ${f('judul', 'Judul video', x.judul).replace('<input ', '<input data-req="Judul video belum diisi." maxlength="100" ')}
+    ${f('link', 'Nama file video', (x.link || '').replace(/^video\//, ''), 'Contoh: ikan-besar.mp4. Upload dulu ke folder video di GitHub, bersama gambar sampulnya, ikan-besar.jpg. Link YouTube juga masih bisa.').replace('<input ', '<input autocapitalize="off" autocorrect="off" spellcheck="false" data-req="Nama file video belum diisi." ')}
     ${kh.length ? `<label class="f"><span>Dari khotbah (opsional)</span><select class="in" name="khotbah" data-k="1"><option value="">${esc(trStr('Tidak dihubungkan'))}</option>${kh.map(k => `<option value="${esc(k.id)}"${k.id === x.khotbah ? ' selected' : ''}>${esc([k.tanggal ? dShort(k.tanggal) : '', k.judul].filter(Boolean).join(' · '))}</option>`).join('')}</select><span class="hint">Jemaat bisa lanjut ke khotbah lengkapnya.</span></label>` : ''}
-    ${f('pengkhotbah', 'Pengkhotbah', x.pengkhotbah)}
-    <button class="btn p w" data-save>Simpan</button>${id ? holdBtn('Tahan untuk hapus', 'data-del style="width:100%"', 'Hapus klip ini?') : ''}`, (sh, close) => {
+    ${f('pengkhotbah', 'Pembawa atau pengkhotbah', x.pengkhotbah)}
+    <button class="btn p w" data-save>Simpan</button>${id ? holdBtn('Tahan untuk hapus', 'data-del style="width:100%"', 'Hapus video ini?') : ''}`, (sh, close) => {
     const v = n => { const e = sh.querySelector(`[name=${n}]`); return e ? e.value : ''; }, sk = sh.querySelector('[name=khotbah]');
     sk && sk.addEventListener('change', () => { const k = kh.filter(q => q.id === sk.value)[0], p = sh.querySelector('[name=pengkhotbah]'); if (k && k.pengkhotbah) { p.value = k.pengkhotbah; p.dispatchEvent(new Event('input', { bubbles: true })); } });
-    sh.querySelector('[data-save]').addEventListener('click', e => busy(e.currentTarget, async () => { checkReq(sh); if (!ytIdC(v('link'))) throw new Error('Link klip harus dari YouTube.'); setData(await api('klip_simpan', { data: { id, judul: v('judul'), link: v('link').trim(), khotbah: v('khotbah'), pengkhotbah: v('pengkhotbah') } })); setTimeout(() => { close(); render(); }, 700); }));
+    sh.querySelector('[data-save]').addEventListener('click', e => busy(e.currentTarget, async () => { checkReq(sh); const lk = klNama(v('link'));
+      if (!ytIdC(lk)) {
+        if (!klFile({ link: lk })) throw new Error('Nama file hanya boleh huruf, angka, titik, dan tanda hubung. Contoh: ikan-besar.mp4');
+        let ada = null; try { ada = await fetch(lk, { method: 'HEAD', cache: 'no-store' }); } catch (z) {}
+        if (ada && ada.status === 404) throw new Error('File ' + lk.slice(6) + ' belum ada di folder video GitHub. Setelah upload, tunggu sekitar 2 menit.');
+      }
+      setData(await api('klip_simpan', { data: { id, judul: v('judul'), link: lk, khotbah: v('khotbah'), pengkhotbah: v('pengkhotbah') } })); setTimeout(() => { close(); render(); }, 700); }));
     const del = sh.querySelector('[data-del]');
-    del && holdable(del, async () => { try { setData(await api('klip_hapus', { id })); close(); render(); toast('Klip dihapus', true); } catch (err) { toast(err.message); } });
+    del && holdable(del, async () => { try { setData(await api('klip_hapus', { id })); close(); render(); toast('Video dihapus', true); } catch (err) { toast(err.message); } });
   });
 }
 function khotbahSheet(id) {
@@ -4016,7 +4183,7 @@ function render() {
   document.body.classList.toggle('bacalirik', r[1] === 'lagu' && !!r[3]); document.body.classList.toggle('lptbuka', !!lpt);
   document.body.classList.toggle('klipon', r[0] === 'klip' && !!D && !!(D.klip || []).length);
   document.body.classList.toggle('nonton', r[0] === 'khotbah' && !!r[1] || document.body.classList.contains('klipon'));
-  if (r[0] === 'klip' && lastRoute && lastRoute.key === r.join('/') && app.querySelector('.klf')) return;
+  if (r[0] === 'klip' && lastRoute && lastRoute.key === r.join('/') && app.querySelector('.klf')) { klSegar(); return; }
   if (r[0] === 'khotbah' && r[1] && D && lastRoute && lastRoute.key === r.join('/')) {
     const fr = app.querySelector('.vid iframe'), x = (D.khotbah || []).filter(k => k.id === r[1])[0];
     if (fr && x && fr.getAttribute('src') === khPutar(x)) { trDom($('#bnav')); trDom($('#topnav')); trDom($('#side')); slideInd($('#bnav'), 'ind', 'b'); slideInd($('#topnav nav'), 'uline', 't'); segSync(); tombolScan(r[0]); return; }
@@ -4035,7 +4202,7 @@ function render() {
     if (on) { const cr = c.getBoundingClientRect(), br = on.getBoundingClientRect(); if (br.left < cr.left + 8 || br.right > cr.right - 8) c.scrollLeft += (br.left + br.right) / 2 - (cr.left + cr.right) / 2; }
   });
   const key = r.join('/');
-  if (lastRoute !== null && lastRoute.key !== key && !reduce.matches && !vtJalan) {
+  if (lastRoute !== null && lastRoute.key !== key && !reduce.matches && !vtJalan && r[0] !== 'klip') {
     const d = depthOf(r) - lastRoute.depth, a = asal();
     app.classList.remove('in-f', 'in-r', 'in-l'); void app.offsetWidth;
     const dariKartu = a && (d > 0 || a.el.closest('.rcard')) && a.el.closest('.rcard,.card,.hero,.ltile,.row') && !a.el.closest('#bnav,#topnav,#side,#chead');
@@ -4168,7 +4335,7 @@ document.addEventListener('click', async e => {
   if ('rn' in t.dataset) { renunganSheet(t.dataset.rn); return; }
   if ('bagi' in t.dataset) {
     if (t.dataset.bagi === 'khotbah') { const x = (D.khotbah || []).filter(i => i.id === t.dataset.id)[0]; if (x) bagikan(x.judul, x.judul + (x.pengkhotbah ? ' · ' + x.pengkhotbah : ''), '#/khotbah/' + x.id); }
-    else if (t.dataset.bagi === 'klip') { const x = (D.klip || []).filter(i => i.id === t.dataset.id)[0]; if (x) bagikan(x.judul, x.judul, '#/klip/' + x.id); }
+    else if (t.dataset.bagi === 'klip') { const x = klIsi(t.dataset.id); if (x) klBagi(x); }
     else if (t.dataset.bagi === 'renungan') { const x = (D.renungan || []).filter(i => i.id === t.dataset.id)[0]; if (x) bagikan('Renungan: ' + x.judul, 'Renungan: ' + x.judul + (x.ayat ? ' (' + x.ayat + ')' : ''), '#/renungan/' + x.id); }
     else { const w = (D.warta || []).filter(i => i.id === t.dataset.id)[0]; if (w) bagikan(w.judul, w.judul + (w.isi ? '\n' + w.isi.replace(/\s+/g, ' ').slice(0, 140) + (w.isi.length > 140 ? '…' : '') : ''), '#/warta/' + w.id); }
     return;

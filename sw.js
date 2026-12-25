@@ -2,7 +2,7 @@
 // dari server walau aplikasi sedang ditutup.
 importScripts('config.js');
 const API = (self.BH_CONFIG || {}).API_URL || '';
-const CACHE = 'blessings-hub-v108';
+const CACHE = 'blessings-hub-v110';
 const FILES = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'logo-gpia.png', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'favicon-32.png', 'icon-maskable-512.png', 'langit-kartu.jpg', 'langit-tegak.jpg', 'syukur.html'];
 // Hanya untuk laptop yang membuka Blessings Screen, supaya HP jemaat tidak ikut mengunduhnya
 const LAYAR = ['layar.html', 'lib/qrcode.js', 'lib/pdf.min.js', 'lib/pdf.worker.min.js', 'langit.html', 'langit-lebar.jpg'];
@@ -13,6 +13,7 @@ self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Pr
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET' || u.origin !== location.origin) return;
+  if (/\/video\/[^/]+\.mp4$/i.test(u.pathname)) return; // video diputar langsung dari server, tidak disimpan di HP
   e.respondWith((async () => {
     const simpanan = () => caches.match(e.request, { ignoreSearch: true });
     const jaringan = fetch(e.request, { cache: 'no-cache' }).then(r => { if (r.ok && r.status !== 206) { const c = r.clone(); caches.open(CACHE).then(x => x.put(e.request, c)).catch(() => {}); } return r; });
