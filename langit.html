@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0e24">
+<title>Langit Syukur</title>
+<link rel="icon" href="favicon-32.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Figtree:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#0a0e24;color:#fff;font-family:Figtree,"Segoe UI",system-ui,sans-serif}
+[hidden]{display:none!important}
+#layar{position:fixed;inset:0;container-type:size}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.t{text-shadow:0 0 .9em rgba(8,12,34,.95),0 0 .25em rgba(8,12,34,.85)}
+#sambut{position:absolute;left:5%;right:5%;top:19.5cqh;text-align:center;transition:opacity 1.4s ease}
+#sambut h1{margin:0;font:700 min(14.5cqh,10.4cqw)/1 var(--serif);letter-spacing:-.01em}
+#sambut p{margin:1.4cqh 0 0;font:600 min(6.2cqh,4.4cqw)/1.15 var(--serif);color:#f6dfa6}
+#kata{position:absolute;left:9%;right:9%;top:48cqh;height:25cqh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:opacity .9s ease,transform .9s ease}
+#kata.pergi{opacity:0;transform:translateY(1.2cqh)}
+#kata q{quotes:none;font:italic 600 min(6.4cqh,4.6cqw)/1.16 var(--serif);text-wrap:balance;overflow-wrap:anywhere}
+#kata.pjg q{font-size:min(5.2cqh,3.8cqw)}
+#kata span{margin-top:1.3cqh;font-size:min(3.2cqh,2.4cqw);font-weight:600;color:#f6dfa6}
+#akhir{position:absolute;left:5%;right:5%;top:53cqh;text-align:center;font:700 min(9.6cqh,6.6cqw)/1.12 var(--serif);opacity:0;transition:opacity 1.8s ease;text-wrap:balance}
+.selesai #akhir{opacity:1}.selesai #sambut{opacity:0}
+footer{position:absolute;left:3.4cqw;right:3.4cqw;bottom:3.4cqh;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:2.4cqw}
+.gr{display:flex;align-items:center;gap:1.5cqw;font-weight:600;font-size:min(3.4cqh,2.3cqw);line-height:1.2}
+.gr span{white-space:nowrap}
+.gr img{height:15cqh;width:auto;filter:drop-shadow(0 0 1.2cqh rgba(8,12,34,.9))}
+.jm{text-align:center;font-weight:600;font-size:min(3.2cqh,2.2cqw);line-height:1.2}
+.jm b{display:block;font:700 min(9.5cqh,6.4cqw)/1 var(--serif);font-variant-numeric:lining-nums;color:#f3cf7c;margin-bottom:.4cqh}
+.qr{display:flex;align-items:center;justify-content:flex-end;gap:1.4cqw;text-align:right;font-weight:600;font-size:min(3.2cqh,2.2cqw);line-height:1.22}
+.qr i{flex:none;display:block;width:min(27cqh,19cqw);height:min(27cqh,19cqw);background:#fff;border-radius:1.6cqh;padding:min(1.7cqh,1.2cqw)}.qr svg{display:block;width:100%;height:100%}
+#ket{position:absolute;left:0;right:0;top:1.4cqh;text-align:center;font-size:15px;color:#ffd9b0}
+#alat{position:fixed;right:16px;top:16px;display:flex;gap:8px;opacity:0;transition:opacity .3s}
+.gerak #alat,#alat:focus-within{opacity:1}
+button{font:600 15px/1.2 Figtree,"Segoe UI",system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid rgba(255,255,255,.25);background:rgba(16,26,64,.88);color:#fff;cursor:pointer}
+:focus-visible{outline:2px solid #ecc878;outline-offset:3px}
+#mulai{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);min-height:64px;padding:14px 32px;border-radius:34px;background:#ecc878;color:#10183a;font-size:18px;border:0}
+.qr span{white-space:nowrap}#akhir{font-variant-numeric:lining-nums}
+@media (max-aspect-ratio:3/2){footer{grid-template-columns:auto 1fr auto;gap:1.6cqw}#jk{white-space:nowrap}}
+@media (orientation:portrait){.qr{display:none}footer{grid-template-columns:1fr auto}}
+.diam #mulai,.diam #alat{display:none}
+</style>
+</head>
+<body>
+<main id="layar">
+<canvas id="langit" role="img" aria-label="Langit malam di atas gunung. Setiap jemaat yang datang dan setiap ucapan syukur menjadi satu bintang."></canvas>
+<div id="sambut" class="t"><h1>Selamat datang</h1><p>dan selamat beribadah di GPIA Blessings</p></div>
+<div id="kata" class="t pergi"><q id="kt"></q><span id="kn"></span></div>
+<div id="akhir" class="t">Terima kasih, Tuhan</div>
+<footer><div class="gr t"><img src="logo-gpia.png" alt="Logo GPIA"><span>GPIA Blessings<br>Yogyakarta</span></div><div class="jm t"><b id="jml">0</b><span id="jk">bintang menyala</span></div><div class="qr t"><span>Scan, lalu tulis<br>ucapan syukurmu</span><i id="qr"></i></div></footer>
+<div id="ket" class="t" role="status"></div>
+</main>
+<div id="alat"><button id="tutupan">Penutup salib (S)</button><button id="penuh">Layar penuh</button></div>
+<button id="mulai">Klik untuk layar penuh</button>
+<script src="config.js"></script>
+<script src="lib/qrcode.js"></script>
+<script>
+{
+'use strict';
+const $=i=>document.getElementById(i),API=(self.BH_CONFIG||{}).API_URL||'',TAYANG=location.hash==='#tayang',tenang=matchMedia('(prefers-reduced-motion: reduce)');
+const baca=k=>{try{return localStorage.getItem(k)}catch(e){return null}},tulis=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const token=baca('bh_token'),JEDA=6000;
+// HP tanpa akun diarahkan ke halaman umum, yang juga memperlihatkan langitnya
+if(!token&&!TAYANG&&innerWidth<innerHeight)location.replace('syukur.html#langit');
+if(TAYANG)document.body.classList.add('diam');
+/* ---------- langit ---------- */
+const cv=$('langit'),g=cv.getContext('2d'),gbr=new Image;gbr.src='langit-lebar.jpg';
+let W=0,H=0,B=[],sorot=null,ganti=0,ke=-1,akhir=0,benih=11,tahan=[];
+const acak=()=>(benih=(benih*16807)%2147483647)/2147483647;
+// tersebar rata; tidak menutupi bintang utama, gunung, dan tulisan sambutan
+function tempat(){let ba=null,bd=-1;for(let k=0;k<40;k++){const x=.02+acak()*.96,y=.03+acak()*.47;if(Math.abs(x-.5)<.08&&y<.2)continue;if(y>.46&&x>.56&&x<.78)continue;if(Math.abs(x-.5)<.32&&y>.17)continue;let d=9;for(const b of B)d=Math.min(d,Math.hypot((b.x-x)*1.6,b.y-y));if(d>bd){bd=d;ba=[x,y]}}return ba||[acak(),acak()*.16+.02]}
+function nyala(o,tunda){const [x,y]=tempat();const b=Object.assign({x,y,r:.8+acak()*.6,f:acak()*6.3,w:acak(),lahir:tunda==null||tenang.matches?-1e9:performance.now()+tunda},o);B.push(b);return b}
+const cahaya=['255,226,168','255,246,226','214,226,255'].map(c=>{const s=document.createElement('canvas');s.width=s.height=96;const x=s.getContext('2d'),l=x.createRadialGradient(48,48,0,48,48,48);l.addColorStop(0,'#fff');l.addColorStop(.11,`rgba(${c},1)`);l.addColorStop(.26,`rgba(${c},.34)`);l.addColorStop(1,`rgba(${c},0)`);x.fillStyle=l;x.fillRect(0,0,96,96);return s});
+function salib(i,n){const cx=.5,cy=.13*H,a=H*.115,p=H*.35,tot=a*2+p+H*.09;let d=(i+.5)/n*tot;const o=((i*7)%5-2)*H*.0018;if(d<a*2)return[cx*W-a+d,cy+o];d-=a*2;return[cx*W+o,cy-H*.09+d]}
+function gambar(now){
+ g.setTransform(1,0,0,1,0,0);
+ if(gbr.complete&&gbr.naturalWidth){const s=Math.max(W/gbr.naturalWidth,H/gbr.naturalHeight),w=gbr.naturalWidth*s,h=gbr.naturalHeight*s;g.drawImage(gbr,(W-w)/2,0,w,h)}else{g.fillStyle='#0a0e24';g.fillRect(0,0,W,H)}
+ const terang=Math.min(1,B.length/80),ka=akhir?Math.min(1,(now-akhir)/(tenang.matches?1:3800)):0,e=ka*ka*(3-2*ka);
+ g.fillStyle=`rgba(5,8,24,${.34*(1-terang)*(1-e)})`;g.fillRect(0,0,W,H);
+ g.globalCompositeOperation='lighter';if(terang>0){const l=g.createRadialGradient(W/2,H*.28,0,W/2,H*.28,Math.max(W,H)*.62);l.addColorStop(0,`rgba(112,104,150,${.24*terang})`);l.addColorStop(1,'rgba(60,70,130,0)');g.fillStyle=l;g.fillRect(0,0,W,H*.75)}
+ // alas gelap lembut di belakang tulisan, supaya terbaca di proyektor yang redup
+ g.globalCompositeOperation='source-over';if(e<1){g.save();g.translate(W/2,H*.4);g.scale(1,.52);const l=g.createRadialGradient(0,0,0,0,0,W*.46);l.addColorStop(0,`rgba(8,12,34,${.5*(1-e)})`);l.addColorStop(.6,`rgba(8,12,34,${.3*(1-e)})`);l.addColorStop(1,'rgba(8,12,34,0)');g.fillStyle=l;g.fillRect(-W,-H*2,W*2,H*4);g.restore()}
+ g.globalCompositeOperation='lighter';const u=Math.min(W,H*1.6)/1000;
+ B.forEach((b,i)=>{const d=(now-b.lahir)/2600;if(d<0)return;let x=b.x*W,y=b.y*H,z=b.r*(21+6*(1-terang))*u,al=.8+.2*Math.sin(now/900*(.6+b.w)+b.f);
+  if(d<1){const x0=W*.5+(b.w-.5)*W*.34,y0=H*1.02,X=q=>{const k=1-Math.pow(1-q,3);return[x0+(x-x0)*k+Math.sin(k*3.1)*W*.04*(b.w-.5),y0+(y-y0)*k]},k=1-Math.pow(1-d,3);for(let j=9;j>0;j--){const q=d-j*.012;if(q<=0)continue;const [a,c]=X(q),r=z*(1.5-j*.12);g.globalAlpha=.3*(1-j/10)*(1-d);g.drawImage(cahaya[0],a-r,c-r,r*2,r*2)}[x,y]=X(d);z*=1+1.8*(1-k);al=1}
+  else if(d<1.5)z*=1+1.4*Math.sin((d-1)*2*Math.PI);
+  if(e){const [sx,sy]=salib(i,B.length);x+=(sx-x)*e;y+=(sy-y)*e;z=z*(1-e)+(7.5+4*b.w)*u*e}else if(b===sorot){z*=2.2;al=1}
+  g.globalAlpha=al;g.drawImage(cahaya[b.w<.5?0:b.w<.8?1:2],x-z,y-z,z*2,z*2)});
+ g.globalAlpha=1;g.globalCompositeOperation='source-over'}
+const ukur=new ResizeObserver(()=>{const r=cv.getBoundingClientRect(),d=Math.min(1.5,devicePixelRatio||1);W=cv.width=Math.max(1,Math.round(r.width*d));H=cv.height=Math.max(1,Math.round(r.height*d));gambar(performance.now())});
+/* ---------- ucapan syukur bergantian ---------- */
+function tampil(b){sorot=b;ganti=performance.now();const k=$('kata');k.classList.add('pergi');clearTimeout(tampil.t);tampil.t=setTimeout(()=>{if(akhir||!B.includes(b))return;$('kt').textContent=b.t;$('kn').textContent=b.n;$('kn').hidden=!b.n;k.classList.toggle('pjg',b.t.length>80);k.classList.remove('pergi')},800)}
+function putar(now){requestAnimationFrame(putar);if(document.hidden)return;if(!akhir){const l=B.filter(b=>b.t&&now-b.lahir>2600);if(tahan.length&&now-ganti>3000&&now-tahan[0].lahir>2300)tampil(tahan.shift());else if(l.length&&!tahan.length&&now-ganti>9000){ke=(ke+1)%l.length;if(l[ke]!==sorot||l.length>1)tampil(l[ke]);else ganti=now}}gambar(now)}
+/* ---------- data dari server ---------- */
+let awal=true;
+function terap(d){
+ const ada=new Set(d.syukur.map(s=>s.id));B=B.filter(b=>!b.id||ada.has(b.id));tahan=tahan.filter(b=>B.includes(b));if(sorot&&!B.includes(sorot)){sorot=null;$('kata').classList.add('pergi');ganti=0}
+ const lama=new Set(B.filter(b=>b.id).map(b=>b.id));let n=0;const tunda=()=>awal?null:n++*450;
+ d.syukur.filter(s=>!lama.has(s.id)).forEach(s=>{const b=nyala({id:s.id,t:s.t,n:s.n},tunda());if(!awal)tahan.push(b)});
+ let h=B.filter(b=>b.h).length;for(;h<d.hadir;h++)nyala({h:1},tunda());while(h>d.hadir){B.splice(B.findLastIndex(b=>b.h),1);h--}
+ $('jml').textContent=B.length;$('jk').textContent=d.hadir&&d.syukur.length?`bintang: ${d.hadir} hadir, ${d.syukur.length} syukur`:'bintang menyala';awal=false}
+async function ambil(){
+ let lanjut=JEDA;
+ if(!document.hidden)try{const c=new AbortController(),t=setTimeout(()=>c.abort(),20000),r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'langit_data',token}),signal:c.signal}),j=await r.json();clearTimeout(t);
+  if(j.ok){tulis('bh_langit',JSON.stringify({tanggal:j.tanggal,hadir:j.hadir,syukur:j.syukur}));terap(j);$('ket').textContent=''}else{$('ket').textContent=j.relogin?'Masuk dulu di Blessings Hub, lalu buka lagi halaman ini.':j.error||'';lanjut=30000}}
+ catch(e){lanjut=10000}   // internet putus: langit tetap jalan dengan data terakhir
+ setTimeout(ambil,lanjut)}
+/* ---------- kendali ---------- */
+function penutup(v){if(!!akhir===v)return;akhir=v?performance.now():0;clearTimeout(penutup.t);if(v){sorot=null;clearTimeout(tampil.t);$('kata').classList.add('pergi');penutup.t=setTimeout(()=>document.body.classList.add('selesai'),tenang.matches?0:2600)}else{document.body.classList.remove('selesai');ganti=performance.now()-7000}$('tutupan').textContent=v?'Kembali ke sambutan (S)':'Penutup salib (S)'}
+$('tutupan').onclick=()=>penutup(!akhir);
+const layarPenuh=()=>{document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{});$('mulai').hidden=true;jaga()};
+$('mulai').onclick=$('penuh').onclick=layarPenuh;
+document.addEventListener('fullscreenchange',()=>{$('mulai').hidden=true});
+if(!TAYANG){document.addEventListener('keydown',e=>{if(e.key==='s'||e.key==='S')penutup(!akhir)});let gt;document.addEventListener('pointermove',()=>{document.body.classList.add('gerak');clearTimeout(gt);gt=setTimeout(()=>document.body.classList.remove('gerak'),2500)})}
+try{new BroadcastChannel('bh-langit').onmessage=e=>penutup(!!(e.data||{}).akhir)}catch(e){}
+let wl=null;async function jaga(){try{if(!wl&&navigator.wakeLock){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)jaga()});
+{const q=qrcode(0,'M');q.addData(new URL('syukur.html',location.href).href);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:8,margin:0,scalable:true})}
+$('akhir').textContent='Terima kasih, Tuhan, untuk '+(new Date().getMonth()<1?new Date().getFullYear()-1:new Date().getFullYear());
+try{const s=JSON.parse(baca('bh_langit')||'null'),t=new Date(Date.now()+7*36e5).toISOString().slice(0,10);if(s)terap({hadir:s.tanggal===t?s.hadir:0,syukur:s.syukur||[]})}catch(e){}
+awal=true;ukur.observe(cv);requestAnimationFrame(putar);ambil();
+}
+</script>
+</body>
+</html>
