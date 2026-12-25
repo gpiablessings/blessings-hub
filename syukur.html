@@ -40,6 +40,7 @@ small{display:block;text-align:center;font-size:14px;color:var(--redup)}
 .lihat header{padding-top:clamp(120px,24vh,220px)}.lihat header h1,.lihat header p{text-shadow:0 0 18px #080c22,0 0 6px #080c22}
 .lihat #f,.lihat #ok{display:none}#pd{margin-top:auto;display:flex;flex-direction:column;gap:14px;text-align:center}#pd p{margin:0;text-wrap:balance;font-weight:600;font-size:17px;text-shadow:0 0 12px #080c22,0 0 4px #080c22}
 .lihat footer{text-shadow:0 0 10px #080c22;color:var(--ink)}
+#kmb{position:absolute;left:16px;top:max(14px,calc(env(safe-area-inset-top) + 6px));display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;background:rgba(16,24,58,.82);border:1px solid #5163a6;color:var(--ink);font-weight:600;font-size:15px;text-decoration:none;z-index:2}
 .jb{position:absolute;left:-9999px}
 footer{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:24px;font-size:14px;color:var(--redup);line-height:1.25}footer img{height:40px}
 #st{position:fixed;left:50%;bottom:20vh;width:90px;height:90px;margin-left:-45px;pointer-events:none;opacity:0;background:radial-gradient(circle,#fff 0 5%,rgba(255,232,180,.95) 11%,rgba(255,220,150,.32) 27%,transparent 68%)}
@@ -50,6 +51,7 @@ footer{display:flex;align-items:center;justify-content:center;gap:12px;margin-to
 </head>
 <body>
 <div class="lt" aria-hidden="true"></div><canvas id="cv" aria-hidden="true"></canvas><div id="st" aria-hidden="true"></div>
+<a id="kmb" href="./#/beranda" hidden>Kembali</a>
 <main>
 <header><h1>Langit Syukur</h1><p>Satu ucapan syukur, satu bintang.</p></header>
 <form id="f" novalidate>
@@ -61,7 +63,7 @@ footer{display:flex;align-items:center;justify-content:center;gap:12px;margin-to
 <small>Tulisan dan nama tampil di layar gereja setelah dibaca gembala atau yang ditugaskan.</small>
 <button type="button" data-lihat>Lihat langitnya</button>
 </form>
-<div class="isi" id="ok" hidden tabindex="-1"><q id="oq"></q><p>Terima kasih. Bintangmu akan menyala di layar gereja sesudah disetujui.</p><button class="p" data-lihat>Lihat langitnya</button><button id="lagi">Tulis satu lagi</button></div>
+<div class="isi" id="ok" hidden tabindex="-1"><q id="oq"></q><p>Terima kasih. Bintangmu sudah menyala di layar gereja. Tulisannya tampil setelah disetujui.</p><button class="p" data-lihat>Lihat langitnya</button><button id="lagi">Tulis satu lagi</button></div>
 <div id="pd" hidden><p id="pn" role="status">Memuat bintang…</p><button class="p" id="kb">Tulis ucapan syukur</button></div>
 <footer><img src="logo-gpia.png" alt=""><span>GPIA Blessings<br>Yogyakarta</span></footer>
 </main>
@@ -96,7 +98,8 @@ let lalu=0;requestAnimationFrame(function u(t){requestAnimationFrame(u);if(!diam
 async function hitung(){clearTimeout(jam);if(!document.hidden)try{const j=await(await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:'{"action":"langit_umum"}'})).json();if(j.ok&&j.bintang!==jumlah){jumlah=j.bintang;s.s('bh_jml',jumlah);susun()}}catch(e){}if(document.body.classList.contains('lihat'))jam=setTimeout(hitung,20000)}
 function lihat(v){document.body.classList.toggle('lihat',v);$('pd').hidden=!v;$('st').className='';if(v)hitung();else{$('ok').hidden=true;$('f').hidden=false;$('isi').value=s.g('bh_syukur')||''}scrollTo(0,0);lukis(performance.now())}
 document.querySelectorAll('[data-lihat]').forEach(b=>b.addEventListener('click',()=>lihat(true)));$('kb').addEventListener('click',()=>lihat(false));
-susun();hitung();if(location.hash==='#langit')lihat(true);
+susun();hitung();if(/^#langit/.test(location.hash))lihat(true);
+if(location.hash==='#langit-app'){$('kmb').hidden=false;$('kmb').addEventListener('click',e=>{if(document.referrer.startsWith(location.origin)&&history.length>1){e.preventDefault();history.back()}})}
 $('lagi').addEventListener('click',()=>{$('isi').value='';$('ok').hidden=true;$('f').hidden=false;$('st').className='';$('isi').focus()});
 }
 </script>

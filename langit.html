@@ -99,8 +99,10 @@ function putar(now){requestAnimationFrame(putar);if(document.hidden)return;if(!a
 let awal=true;
 function terap(d){
  const ada=new Set(d.syukur.map(s=>s.id));B=B.filter(b=>!b.id||ada.has(b.id));tahan=tahan.filter(b=>B.includes(b));if(sorot&&!B.includes(sorot)){sorot=null;$('kata').classList.add('pergi');ganti=0}
+ // tulisan baru disetujui atau diturunkan: bintangnya tetap, hanya teksnya yang berubah
+ const isi=new Map(d.syukur.map(s=>[s.id,s]));B.forEach(b=>{if(!b.id)return;const s=isi.get(b.id);if(s.t&&!b.t){b.t=s.t;b.n=s.n;if(!awal)tahan.push(b)}else if(!s.t&&b.t){b.t=b.n='';tahan=tahan.filter(q=>q!==b);if(sorot===b){sorot=null;clearTimeout(tampil.t);$('kata').classList.add('pergi');ganti=0}}});
  const lama=new Set(B.filter(b=>b.id).map(b=>b.id));let n=0;const tunda=()=>awal?null:n++*450;
- d.syukur.filter(s=>!lama.has(s.id)).forEach(s=>{const b=nyala({id:s.id,t:s.t,n:s.n},tunda());if(!awal)tahan.push(b)});
+ d.syukur.filter(s=>!lama.has(s.id)).forEach(s=>{const b=nyala({id:s.id,t:s.t,n:s.n},tunda());if(!awal&&s.t)tahan.push(b)});
  let h=B.filter(b=>b.h).length;for(;h<d.hadir;h++)nyala({h:1},tunda());while(h>d.hadir){B.splice(B.findLastIndex(b=>b.h),1);h--}
  $('jml').textContent=B.length;$('jk').textContent=d.hadir&&d.syukur.length?`bintang: ${d.hadir} hadir, ${d.syukur.length} syukur`:'bintang menyala';awal=false}
 async function ambil(){
