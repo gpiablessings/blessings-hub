@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0e24">
 <title>Langit Syukur, GPIA Blessings</title>
-<meta name="description" content="Tulis satu ucapan syukurmu untuk tahun ini. Tulisanmu akan menyala sebagai satu bintang di layar gereja.">
+<meta name="description" content="Apa saja kebaikan Tuhan Yesus yang Anda rasakan tahun ini? Mari berbagi ucapan syukur di Langit Syukur.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Langit Syukur, GPIA Blessings Yogyakarta">
-<meta property="og:description" content="Satu ucapan syukur, satu bintang. Tulis punyamu.">
+<meta property="og:description" content="Satu ucapan syukur, satu bintang. Mari berbagi.">
 <meta property="og:url" content="https://gpiablessings.github.io/blessings-hub/syukur.html">
 <meta property="og:image" content="https://gpiablessings.github.io/blessings-hub/langit-bagikan.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -69,15 +69,15 @@ footer{display:flex;align-items:center;justify-content:center;gap:12px;margin-to
 <main>
 <header><h1>Langit Syukur</h1><p>Satu ucapan syukur, satu bintang.</p></header>
 <form id="f" novalidate>
-<label for="isi">Tahun ini aku bersyukur untuk<textarea id="isi" maxlength="140" placeholder="Tulis satu hal saja"></textarea></label>
+<label for="isi">Tahun ini saya bersyukur untuk<textarea id="isi" maxlength="140" placeholder="Tulis satu hal saja"></textarea></label>
 <label for="nama">Nama<input id="nama" maxlength="30" autocomplete="name" placeholder="Boleh dikosongkan"></label>
 <div class="jb" aria-hidden="true"><label>Situs<input id="situs" tabindex="-1" autocomplete="off"></label></div>
 <p class="er" id="er" role="alert"></p>
-<button class="p" id="k">Nyalakan bintangku</button>
-<small>Tulisan dan nama tampil di layar gereja dan di halaman ini setelah dibaca gembala atau yang ditugaskan.</small>
+<button class="p" id="k">Nyalakan bintang</button>
+<small>Tulisan dan nama ditampilkan saat ibadah dan di halaman ini setelah dibaca gembala atau yang ditugaskan.</small>
 <button type="button" data-lihat>Lihat langitnya</button>
 </form>
-<div class="isi" id="ok" hidden tabindex="-1"><q id="oq"></q><p>Terima kasih. Bintangmu sudah menyala. Tulisannya tampil setelah disetujui.</p><button class="p" data-lihat>Lihat langitnya</button><button id="lagi">Tulis satu lagi</button></div>
+<div class="isi" id="ok" hidden tabindex="-1"><q id="oq"></q><p>Terima kasih. Bintang Anda sudah menyala. Tulisannya tampil setelah disetujui.</p><button class="p" data-lihat>Lihat langitnya</button><button id="lagi">Tulis satu lagi</button></div>
 <div id="kata" class="pergi" hidden><q id="kt"></q><span id="kn"></span></div>
 <div id="pd" hidden><p id="pn" role="status">Memuat bintang…</p><small id="pk" hidden>Ketuk bintang emas untuk membaca ucapannya</small><button class="p" id="kb">Tulis ucapan syukur</button></div>
 <footer><img src="logo-gpia.png" alt=""><span>GPIA Blessings<br>Yogyakarta</span></footer>
@@ -93,35 +93,41 @@ $('isi').value=s.g('bh_syukur')||'';$('nama').value=s.g('bh_syukur_nama')||'';
 $('isi').addEventListener('input',()=>{s.s('bh_syukur',$('isi').value);$('er').textContent=''});
 $('f').addEventListener('submit',async e=>{
  e.preventDefault();const isi=$('isi').value.trim().replace(/\s+/g,' '),nama=$('nama').value.trim(),k=$('k');
- if(isi.length<3){$('er').textContent='Tulis dulu ucapan syukurmu.';$('isi').focus();return}
+ if(isi.length<3){$('er').textContent='Tuliskan ucapan syukur Anda dulu.';$('isi').focus();return}
  k.disabled=true;k.textContent='Mengirim…';$('er').textContent='';
  const c=new AbortController(),t=setTimeout(()=>c.abort(),30000);
  try{
-  let j;try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'syukur_kirim',isi,nama,alat,situs:$('situs').value,umum:true,token:s.g('bh_token')||''}),signal:c.signal});j=await r.json()}catch(x){throw new Error('Belum terkirim. Periksa sinyal, lalu coba lagi. Tulisanmu tidak hilang.')}
+  let j;try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'syukur_kirim',isi,nama,alat,situs:$('situs').value,umum:true,token:s.g('bh_token')||''}),signal:c.signal});j=await r.json()}catch(x){throw new Error('Belum terkirim. Periksa sinyal, lalu coba lagi. Tulisan Anda tidak hilang.')}
   if(!j.ok)throw new Error(j.error||'Belum terkirim. Coba lagi.');
-  s.s('bh_syukur','');s.s('bh_syukur_nama',nama);$('oq').textContent=isi;$('f').hidden=true;$('ok').hidden=false;$('ok').focus({preventScroll:true});milik=Math.min(5,milik+1);s.s('bh_bintangku',milik);punyaku=[{t:isi,n:nama},...punyaku].slice(0,5);s.s('bh_syukurku',JSON.stringify(punyaku));susun();scrollTo(0,0);$('st').className='naik'
- }catch(x){$('er').textContent=x.message}finally{clearTimeout(t);k.disabled=false;k.textContent='Nyalakan bintangku'}
+  s.s('bh_syukur','');s.s('bh_syukur_nama',nama);$('oq').textContent=isi;$('f').hidden=true;$('ok').hidden=false;$('ok').focus({preventScroll:true});milik=Math.min(5,milik+1);jumlah++;s.s('bh_bintangku',milik);punyaku=[{t:isi,n:nama},...punyaku].slice(0,5);s.s('bh_syukurku',JSON.stringify(punyaku));susun();scrollTo(0,0);$('st').className='naik'
+ }catch(x){$('er').textContent=x.message}finally{clearTimeout(t);k.disabled=false;k.textContent='Nyalakan bintang'}
 });
 /* ---------- langit untuk HP dan laptop: jumlah bintang dan ucapan yang sudah disetujui ---------- */
-let punyaku=[],ucapan=[],sorot=null,muncul=0,ke=-1,kotak=null;try{punyaku=JSON.parse(s.g('bh_syukurku')||'[]')}catch(e){}
+let punyaku=[],ucapan=[],sorot=null,muncul=0,tahan=false,antre=null,kotak=null;try{punyaku=JSON.parse(s.g('bh_syukurku')||'[]')}catch(e){}
 let milik=Number(s.g('bh_bintangku'))||0,jumlah=Number(s.g('bh_jml'))||0,B=[],jam=0;
 const cv=$('cv'),g=cv.getContext('2d'),diam=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cahaya=['255,226,168','226,234,255'].map(c=>{const k=document.createElement('canvas');k.width=k.height=64;const x=k.getContext('2d'),l=x.createRadialGradient(32,32,0,32,32,32);l.addColorStop(0,'#fff');l.addColorStop(.12,`rgba(${c},1)`);l.addColorStop(.28,`rgba(${c},.32)`);l.addColorStop(1,`rgba(${c},0)`);x.fillStyle=l;x.fillRect(0,0,64,64);return k});
 const lebar=()=>innerWidth/innerHeight>=.7;let bentuk=lebar();
-function susun(){const L=bentuk=lebar();let n=7;const a=()=>(n=(n*16807)%2147483647)/2147483647;B=[];const tot=Math.min(600,Math.max(jumlah,milik));for(let i=0;i<tot;i++){let b,bd=-1;for(let k=0;k<12;k++){const x=.03+a()*.94,y=.02+a()*.56;if(L?Math.abs(x-.5)<.07&&y<.2||Math.abs(x-.5)<.19&&y>.17||y>.46&&x>.52&&x<.8:Math.abs(x-.5)<.13&&y<.19||Math.abs(x-.5)<.42&&y>.2&&y<.38)continue;let d=9;for(const q of B)d=Math.min(d,Math.hypot((q.x-x)*(L?1.8:1),(q.y-y)*(L?1:1.9)));if(d>bd){bd=d;b={x,y}}}if(b)B.push(Object.assign(b,i===0&&milik?L?{x:.68,y:.2}:{x:.76,y:.12}:{},{r:.8+a()*.5,w:a(),ku:i<milik}))}
- // bintang sendiri memakai tulisan sendiri; ucapan orang lain dibagikan ke bintang berikutnya
- const sisa=ucapan.filter(u=>!punyaku.some(p=>p.t===u.t)),lain=B.filter(b=>!b.ku),lompat=Math.max(1,Math.floor(lain.length/Math.max(1,sisa.length)));B.filter(b=>b.ku).forEach((b,i)=>Object.assign(b,punyaku[i]||{}));sisa.forEach((u,i)=>{const b=lain[i*lompat];if(b)Object.assign(b,u)});
+// letak bintang selalu sama setiap halaman dibuka; bintang baru menempati tempat berikutnya
+const benih=7,dikenal=new Set;
+function susun(){const L=bentuk=lebar();let n=benih;const a=()=>(n=(n*16807)%2147483647)/2147483647;const dulu=B.length;B=[];const tot=Math.min(600,Math.max(jumlah,milik));for(let i=0;i<tot;i++){let b,bd=-1;for(let k=0;k<12||!b&&k<80;k++){const x=.03+a()*.94,y=.02+a()*.56;if(L?Math.abs(x-.5)<.07&&y<.2||Math.abs(x-.5)<.19&&y>.17||y>.46&&x>.52&&x<.8:Math.abs(x-.5)<.13&&y<.19||Math.abs(x-.5)<.42&&y>.2&&y<.38)continue;let d=9;for(const q of B)d=Math.min(d,Math.hypot((q.x-x)*(L?1.8:1),(q.y-y)*(L?1:1.9)));if(d>bd){bd=d;b={x,y}}}if(b)B.push(Object.assign(b,{r:.8+a()*.5,w:a()}))}
+ if(dulu&&B.length>dulu&&document.body.classList.contains('lihat'))for(let i=dulu;i<B.length;i++)B[i].lahir=performance.now()+(i-dulu)*250;   // bintang baru muncul dengan kilau
+ // bintang ke-i untuk ucapan ke-i, jadi letaknya tidak bergeser. Ucapan sendiri yang belum disetujui memakai bintang terakhir
+ for(const u of ucapan){const b=B[u.i]&&!B[u.i].t?B[u.i]:B.find(b=>!b.t);if(!b)break;Object.assign(b,{t:u.t,n:u.n,ku:punyaku.some(p=>p.t===u.t)});if(!dikenal.has(u.t)){dikenal.add(u.t);if(antre)antre.unshift(u.t)}}
+ punyaku.filter(p=>!ucapan.some(u=>u.t===p.t)).forEach(p=>{const b=[...B].reverse().find(b=>!b.t);if(b)Object.assign(b,p,{ku:true})});
  if(sorot)sorot=B.find(b=>b.t===sorot.t)||null;if(!sorot)pergi();$('pk').hidden=!B.some(b=>b.t);
- $('pn').textContent=jumlah||milik?`${Math.max(jumlah,milik)} bintang menyala${milik?', punyamu yang paling terang':''}`:'Belum ada bintang. Jadilah yang pertama.';lukis(performance.now())}
-function lukis(now){const d=Math.min(2,devicePixelRatio||1),W=innerWidth,H=innerHeight;if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);const bs=bentuk?Math.min(2,Math.max(1.1,H/560)):1,penuh=document.body.classList.contains('lihat');g.globalCompositeOperation='lighter';for(const b of B){if(!penuh&&b.y>.34&&!bentuk)continue;const pilih=penuh&&b===sorot,z=(b.ku?19:!penuh?9.5:b.t?15:8.5)*b.r*bs*(pilih?2.1:1);g.globalAlpha=(pilih||!kotak||!penuh?1:b.x*W>kotak.left-10&&b.x*W<kotak.right+10&&b.y*H>kotak.top-10&&b.y*H<kotak.bottom+10?.22:1)*(b.ku||pilih?1:.85)*(diam?1:.82+.18*Math.sin(now/900*(.6+b.w)+b.w*9));g.drawImage(cahaya[b.ku||(penuh?b.t:b.w<.6)?0:1],b.x*W-z,b.y*H-z,z*2,z*2)}g.globalAlpha=1}
-let lalu=0;requestAnimationFrame(function u(t){requestAnimationFrame(u);if(!diam&&!document.hidden&&t-lalu>45){lalu=t;lukis(t)}if(!document.hidden&&document.body.classList.contains('lihat')&&t-muncul>8500){const l=B.filter(b=>b.t);if(l.length){ke=(ke+1)%l.length;if(l[ke]===sorot&&l.length>1)ke=(ke+1)%l.length;baca(l[ke])}}});addEventListener('resize',()=>lebar()!==bentuk?susun():lukis(performance.now()));
+ $('pn').textContent=jumlah||milik?`${Math.max(jumlah,milik)} bintang menyala${B.some(b=>b.ku)?', milik Anda yang paling terang':''}`:'Belum ada bintang. Jadilah yang pertama.';lukis(performance.now())}
+function lukis(now){const d=Math.min(2,devicePixelRatio||1),W=innerWidth,H=innerHeight;if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);const bs=bentuk?Math.min(2,Math.max(1.1,H/560)):1,penuh=document.body.classList.contains('lihat');g.globalCompositeOperation='lighter';for(const b of B){if(!penuh&&b.y>.34&&!bentuk)continue;const lh=b.lahir?(now-b.lahir)/1800:1;if(lh<0)continue;const pilih=penuh&&b===sorot,z=(lh<1?1+2.6*(1-lh)*Math.min(1,lh*6):1)*(b.ku?19:!penuh?9.5:b.t?15:8.5)*b.r*bs*(pilih?2.1:1);g.globalAlpha=(pilih||!kotak||!penuh?1:b.x*W>kotak.left-10&&b.x*W<kotak.right+10&&b.y*H>kotak.top-10&&b.y*H<kotak.bottom+10?.22:1)*(b.ku||pilih?1:.85)*(diam?1:.82+.18*Math.sin(now/900*(.6+b.w)+b.w*9));g.drawImage(cahaya[b.ku||(penuh?b.t:b.w<.6)?0:1],b.x*W-z,b.y*H-z,z*2,z*2)}g.globalAlpha=1}
+let lalu=0;requestAnimationFrame(function u(t){requestAnimationFrame(u);if(!diam&&!document.hidden&&t-lalu>45){lalu=t;lukis(t)}if(!document.hidden&&document.body.classList.contains('lihat')&&t-muncul>(tahan?20000:6500))lanjut()});addEventListener('resize',()=>lebar()!==bentuk?susun():lukis(performance.now()));
 // ucapan muncul bergantian, atau langsung saat bintangnya diketuk
 function pergi(){$('kata').classList.add('pergi');kotak=null}
-function baca(b){muncul=performance.now();if(b===sorot&&!$('kata').classList.contains('pergi'))return;const jeda=$('kata').classList.contains('pergi')?0:500;sorot=b;pergi();clearTimeout(baca.t);baca.t=setTimeout(()=>{if(!sorot)return;$('kt').textContent=sorot.t;$('kn').textContent=sorot.ku?(sorot.n?sorot.n+' (kamu)':'Punyamu'):sorot.n||'';$('kn').hidden=!$('kn').textContent;$('kata').classList.toggle('pjg',sorot.t.length>70);$('kata').classList.remove('pergi');kotak=$('kt').getBoundingClientRect();if(diam)lukis(performance.now())},jeda)}
-document.addEventListener('click',e=>{if(!document.body.classList.contains('lihat')||e.target.closest('button,a'))return;let p=null,d=44;for(const b of B){if(!b.t)continue;const j=Math.hypot(b.x*innerWidth-e.clientX,b.y*innerHeight-e.clientY);if(j<d){d=j;p=b}}if(p)baca(p)});
-document.addEventListener('keydown',e=>{const a=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0,l=B.filter(b=>b.t);if(!a||!l.length||!document.body.classList.contains('lihat'))return;ke=(l.indexOf(sorot)+a+l.length)%l.length;baca(l[ke])});
-async function hitung(){clearTimeout(jam);if(!document.hidden)try{const j=await(await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:'{"action":"langit_umum"}'})).json();if(j.ok){const u=j.syukur||[];if(j.bintang!==jumlah||JSON.stringify(u)!==JSON.stringify(ucapan)){jumlah=j.bintang;ucapan=u;s.s('bh_jml',jumlah);susun()}}}catch(e){}if(document.body.classList.contains('lihat'))jam=setTimeout(hitung,20000)}
-function lihat(v){document.body.classList.toggle('lihat',v);$('pd').hidden=$('kata').hidden=!v;sorot=null;pergi();muncul=performance.now()-7000;$('st').className='';if(v)hitung();else{$('ok').hidden=true;$('f').hidden=false;$('isi').value=s.g('bh_syukur')||''}scrollTo(0,0);lukis(performance.now())}
+// bergantian terus dengan urutan acak. Kalau bintang diketuk, ucapan itu ditahan 20 detik atau sampai langit kosong diketuk
+function lanjut(){tahan=false;const l=B.filter(b=>b.t);if(!l.length)return;for(;;){if(!antre||!antre.length){antre=l.map(b=>b.t);for(let i=antre.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[antre[i],antre[j]]=[antre[j],antre[i]]}if(antre.length>1&&sorot&&antre[0]===sorot.t)antre.push(antre.shift())}const t=antre.shift(),b=l.find(q=>q.t===t);if(b){baca(b);return}}}
+function baca(b){muncul=performance.now();if(b===sorot&&!$('kata').classList.contains('pergi'))return;const jeda=$('kata').classList.contains('pergi')?0:500;sorot=b;pergi();clearTimeout(baca.t);baca.t=setTimeout(()=>{if(!sorot)return;$('kt').textContent=sorot.t;$('kn').textContent=sorot.ku?(sorot.n?sorot.n+' (Anda)':'Ucapan Anda'):sorot.n||'';$('kn').hidden=!$('kn').textContent;$('kata').classList.toggle('pjg',sorot.t.length>70);$('kata').classList.remove('pergi');kotak=$('kt').getBoundingClientRect();if(diam)lukis(performance.now())},jeda)}
+document.addEventListener('click',e=>{if(!document.body.classList.contains('lihat')||e.target.closest('button,a'))return;let p=null,d=44;for(const b of B){if(!b.t)continue;const j=Math.hypot(b.x*innerWidth-e.clientX,b.y*innerHeight-e.clientY);if(j<d){d=j;p=b}}if(p){baca(p);tahan=true}else if(tahan)lanjut()});
+document.addEventListener('keydown',e=>{const a=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0,l=B.filter(b=>b.t);if(!a||!l.length||!document.body.classList.contains('lihat'))return;baca(l[(l.indexOf(sorot)+a+l.length)%l.length]);tahan=true});
+async function hitung(){clearTimeout(jam);if(!document.hidden)try{const j=await(await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:'{"action":"langit_umum"}'})).json();if(j.ok){const u=j.syukur||[];if(j.bintang!==jumlah||JSON.stringify(u)!==JSON.stringify(ucapan)){jumlah=j.bintang;ucapan=u;s.s('bh_jml',jumlah);susun()}}}catch(e){}if(document.body.classList.contains('lihat'))jam=setTimeout(hitung,12000)}
+function lihat(v){document.body.classList.toggle('lihat',v);$('pd').hidden=$('kata').hidden=!v;sorot=null;tahan=false;pergi();muncul=performance.now()-5500;$('st').className='';if(v)hitung();else{$('ok').hidden=true;$('f').hidden=false;$('isi').value=s.g('bh_syukur')||''}scrollTo(0,0);lukis(performance.now())}
 document.querySelectorAll('[data-lihat]').forEach(b=>b.addEventListener('click',()=>lihat(true)));$('kb').addEventListener('click',()=>lihat(false));
 susun();hitung();if(/^#langit/.test(location.hash))lihat(true);
 if(location.hash==='#langit-app'){$('kmb').hidden=false;$('kmb').addEventListener('click',e=>{if(document.referrer.startsWith(location.origin)&&history.length>1){e.preventDefault();history.back()}})}
