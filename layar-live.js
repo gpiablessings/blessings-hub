@@ -2,7 +2,7 @@
 'use strict';
 const LIVE = (() => {
   const W = 1280, H = 720, APPS = (self.BSApp && self.BSApp.siar) || null, cv = document.createElement('canvas'), x = cv.getContext('2d', { alpha: false }); cv.width = W; cv.height = H; cv.className = 'lvc';
-  const st = { on: false, sumber: 'logo', tata: 'otomatis', nama: '', jabatan: '', logo: true, mic: '', kuat: 1 }, V = document.createElement('video'); V.muted = true; V.playsInline = true;
+  const st = { on: false, sumber: 'logo', tata: 'otomatis', nama: '', jabatan: '', logo: true, mic: '', kuat: 1, tunda: 0 }, V = document.createElement('video'); V.muted = true; V.playsInline = true;
   let arus = null, teks = { b: [], t: 0 }, lama = { b: [], t: 0 }, aksen = '#f2d28a', slide = null, slideLama = null, slideT = 0, jenis = '', namaT = 0, namaOn = false, kabarF = () => {}, dgn = null, ket = '', jalan = false, terakhir = 0;
   const lg = new Image(); lg.src = 'logo-gpia.png';
   const lembut = t => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); }, kotakR = (a, b, w, h, r) => { x.beginPath(); x.roundRect(a, b, w, h, r); };
@@ -21,7 +21,7 @@ const LIVE = (() => {
     const lh = f * 1.3, w = Math.max(...l.map(t => x.measureText(t).width)) + 72, h = l.length * lh + 40, a = (W - w) / 2, b = H - 44 - h + geser; x.globalAlpha = alfa; x.fillStyle = 'rgba(8,14,34,.76)'; kotakR(a, b, w, h, 16); x.fill(); x.fillStyle = aksen; kotakR(W / 2 - 60, b + h - 5, 120, 5, 2); x.fill();
     x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; l.forEach((t, i) => x.fillText(t, W / 2, b + 19 + lh * (i + .5))); x.globalAlpha = 1; return h + 44;
   }
-  const tataKini = () => st.tata === 'otomatis' ? (['foto', 'teks', 'khotbah', 'beri', 'musisi'].includes(jenis) && slide ? 'samping' : 'bawah') : st.tata;
+  const tataKini = () => st.tata === 'otomatis' ? (['foto', 'teks', 'ayat', 'khotbah', 'beri', 'musisi'].includes(jenis) && slide ? 'samping' : 'bawah') : st.tata;
   function gambar(t) {
     const m = tataKini(), s = lembut((t - teks.t) / 380), ls = lembut((t - slideT) / 420); let bwh = 0;
     const lukisSlide = (a, b, w, h) => { if (slideLama && ls < 1) muat(slideLama, a, b, w, h); if (slide) { x.globalAlpha = ls; muat(slide, a, b, w, h); x.globalAlpha = 1; } };
@@ -49,10 +49,13 @@ const LIVE = (() => {
       a.getVideoTracks()[0].onended = () => { if (arus !== a) return; lepas(); st.sumber = 'logo'; kabarF('Gambar kamera terputus. Siaran memakai logo dulu.'); }; V.srcObject = a; await V.play().catch(() => {}); kabarF();
     } catch (e) { if (ke !== urutS) return; st.gagal = { NotReadableError: 'pakai', AbortError: 'pakai', NotAllowedError: 'izin' }[e.name] || 'lain'; kabarF(st.gagal === 'pakai' ? 'Kamera sedang dipakai aplikasi lain.' : st.gagal === 'izin' ? 'Kamera belum diizinkan.' : 'Kamera tidak bisa dibuka.'); }
   }
-  let ac = null, tuju, gain, ukur, masuk = null, micA = null; const buf = new Uint8Array(512);
-  function suara() { if (ac) return; ac = new AudioContext({ sampleRate: 48000 }); tuju = ac.createMediaStreamDestination(); gain = ac.createGain(); gain.gain.value = st.kuat; ukur = ac.createAnalyser(); ukur.fftSize = 1024; const k = ac.createDynamicsCompressor(); k.threshold.value = -10; k.ratio.value = 8; gain.connect(k); k.connect(ukur); k.connect(tuju); const o = ac.createOscillator(), z = ac.createGain(); z.gain.value = 0; o.connect(z); z.connect(tuju); o.start(); }
-  async function mic(id) { suara(); ac.resume(); if (masuk) masuk.disconnect(); masuk = null; if (micA) micA.getTracks().forEach(t => t.stop()); micA = null; st.mic = ''; if (!id) return kabarF(); try { micA = await navigator.mediaDevices.getUserMedia({ audio: { deviceId: { exact: id }, echoCancellation: false, noiseSuppression: false, autoGainControl: false }, video: false }); masuk = ac.createMediaStreamSource(micA); masuk.connect(gain); st.mic = id; kabarF(); } catch (e) { kabarF('Suara dari alat itu tidak bisa dibuka.'); } }
-  const kuat = v => { st.kuat = v; if (gain) gain.gain.value = v; }, level = () => { if (!ukur || !st.mic) return 0; ukur.getByteTimeDomainData(buf); let m = 0; for (const b of buf) m = Math.max(m, Math.abs(b - 128)); return Math.min(1, m / 110); };
+  let ac = null, tuju, gain, tnd, ukur = null, masuk = null, micA = null, pompa = null, uM = 0; const buf = new Float32Array(2048);
+  function suara() { if (ac) return; ac = new AudioContext({ sampleRate: 48000 }); tuju = ac.createMediaStreamDestination(); gain = ac.createGain(); gain.gain.value = st.kuat; gain.channelCount = 2; gain.channelCountMode = 'explicit'; tnd = ac.createDelay(1); tnd.delayTime.value = st.tunda / 1000; const pj = ac.createChannelSplitter(2); ukur = [0, 1].map(i => { const a = ac.createAnalyser(); a.fftSize = 2048; pj.connect(a, i); return a; }); const k = ac.createDynamicsCompressor(); k.threshold.value = -10; k.ratio.value = 8; gain.connect(tnd); tnd.connect(k); tnd.connect(pj); k.connect(tuju); const o = ac.createOscillator(), z = ac.createGain(); z.gain.value = 0; o.connect(z); z.connect(tuju); o.start(); }
+  async function mic(id, luar) { const u = ++uM; suara(); ac.resume(); if (masuk) masuk.disconnect(); masuk = null; if (micA) micA.getTracks().forEach(t => t.stop()); micA = null; st.mic = ''; if (pompa) { pompa.srcObject = null; pompa = null; } if (!id || id === 'hp' && !luar) return kabarF();
+    if (luar) { pompa = new Audio(); pompa.muted = true; pompa.srcObject = luar; pompa.play().catch(() => {}); masuk = ac.createMediaStreamSource(luar); masuk.connect(gain); st.mic = id; return kabarF(); }   // Chrome baru mengalirkan suara WebRTC kalau ada elemen yang memutarnya
+    try { const mA = await navigator.mediaDevices.getUserMedia({ audio: { deviceId: { exact: id }, echoCancellation: false, noiseSuppression: false, autoGainControl: false }, video: false }); if (u !== uM) return mA.getTracks().forEach(t => t.stop()); micA = mA; masuk = ac.createMediaStreamSource(micA); masuk.connect(gain); st.mic = id; kabarF(); } catch (e) { kabarF('Suara dari alat itu tidak bisa dibuka.'); } }
+  const kuat = v => { st.kuat = v; if (gain) gain.gain.value = v; }, tunda = ms => { st.tunda = ms; if (tnd) tnd.delayTime.setTargetAtTime(ms / 1000, ac.currentTime, .05); },
+    level = () => [0, 1].map(i => { if (!ukur || !st.mic) return -90; ukur[i].getFloatTimeDomainData(buf); let m = 0; for (const b of buf) m = Math.max(m, Math.abs(b)); return m > 3e-5 ? 20 * Math.log10(m) : -90; });   // puncak kiri dan kanan, dalam dB
   /* ---------- rekam dan siaran ---------- */
   let kanal = null; const alir = () => { suara(); ac.resume(); kanal = kanal || cv.captureStream(30); return new MediaStream([kanal.getVideoTracks()[0], tuju.stream.getAudioTracks()[0]]); };
   const cocok = l => l.find(t => MediaRecorder.isTypeSupported(t)), H264 = ['video/webm;codecs=avc1.42E01F,opus', 'video/webm;codecs=h264,opus'];
@@ -79,10 +82,10 @@ const LIVE = (() => {
     if (m.st === 'putus') { if (sR && sR.state !== 'inactive') { sR.ondataavailable = null; sR.stop(); } sR = null; sr.coba++; if (!sr.mulai && sr.coba >= 3) { sr.on = false; sr.st = ''; return kabarF(m.pesan || 'Tidak bisa tersambung. Cek internet dan kode siarannya.'); } sr.st = 'ulang'; kabarF(sr.coba === 1 && sr.mulai ? 'Siaran terputus. Menyambung ulang.' : ''); clearTimeout(ulangT); ulangT = setTimeout(() => sr.on && sambung().catch(e => kabarF(e.message)), Math.min(15000, 2000 * sr.coba)); }
   });
   return {
-    cv, st, rk, sr, bisaSiar: !!APPS, app: APPS, level, kuat, sumber, mic, rekamMulai, rekamHenti, siarMulai, siarHenti, ket: () => ket, kabar: f => { kabarF = f; }, tataKini,
-    hidupkan(v) { st.on = v; if (v && !jalan) { jalan = true; requestAnimationFrame(putar); } if (!v) { jalan = false; urutS++; st.gagal = ''; lepas(); if (micA) micA.getTracks().forEach(t => t.stop()); micA = null; st.mic = ''; } },
+    cv, st, rk, sr, bisaSiar: !!APPS, app: APPS, level, kuat, tunda, sumber, mic, rekamMulai, rekamHenti, siarMulai, siarHenti, ket: () => ket, kabar: f => { kabarF = f; }, tataKini,
+    hidupkan(v) { st.on = v; if (v && !jalan) { jalan = true; requestAnimationFrame(putar); } if (!v) { jalan = false; urutS++; st.gagal = ''; lepas(); if (micA) micA.getTracks().forEach(t => t.stop()); micA = null; if (pompa) { pompa.srcObject = null; pompa = null; } if (masuk) masuk.disconnect(); masuk = null; uM++; st.mic = ''; } },
     teks(b, ak) { aksen = ak || aksen; if (b.join('|') === teks.b.join('|')) return; lama = teks; teks = { b, t: performance.now() }; },
     slide(g, j) { jenis = j; if (g === slide) return; slideLama = slide; slide = g; slideT = performance.now(); },
-    nama(v) { if (v === namaOn) return; namaOn = v; namaT = performance.now(); }, namaOn: () => namaOn, perluSlide: t => st.tata === 'slide' || st.tata === 'otomatis' && ['foto', 'teks', 'khotbah', 'beri', 'musisi'].includes(t)
+    nama(v) { if (v === namaOn) return; namaOn = v; namaT = performance.now(); }, namaOn: () => namaOn, perluSlide: t => st.tata === 'slide' || st.tata === 'otomatis' && ['foto', 'teks', 'ayat', 'khotbah', 'beri', 'musisi'].includes(t)
   };
 })();
