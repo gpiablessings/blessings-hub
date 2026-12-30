@@ -16,7 +16,7 @@ const SUASANA = [
   ['Kemenangan', { huruf: 'poster', latar: 'gl:sinar:merah', animasi: 'jatuh', aksen: '#f2d28a' }, 'p'], ['Sukacita', { huruf: 'sorot', latar: 'gl:bokeh:ungu', animasi: 'pantul', aksen: '#ffb067' }, 'p'],
   ['Bintang timur', { huruf: 'emas', latar: 'gl:bintang:ungu', animasi: 'kabut', aksen: '#f2d28a' }, 'n'], ['Kidung', { huruf: 'kuas', latar: 'gl:bokeh:merah', animasi: 'kata', aksen: '#f2d28a' }, 'n'],
   ['Palungan', { huruf: 'elegan', latar: 'gl:sinar:emas', animasi: 'kabut', aksen: '#f2d28a' }, 'n'], ['Natal ceria', { gerak: 'meriah', palet: 'merah', animasi: 'pantul' }, 'n']];
-const GAYA_AWAL = { latar: 'gl:aurora:biru', animasi: 'kata', slide: 'halus', huruf: 'tegas', ukuran: 'besar', posisi: 'tengah', aksen: '#f2d28a', hidup: true, gerak: '', palet: 'navy', bpm: 90, urut: 'kata', kec: 1 };
+const GAYA_AWAL = { latar: 'gl:aurora:biru', animasi: 'kata', slide: 'halus', huruf: 'tegas', ukuran: 'besar', posisi: 'tengah', aksen: '#f2d28a', hidup: true, gerak: '', palet: 'navy', bpm: 90, urut: 'kata', kec: 1, ganti: 'auto' };
 let GAYA = Object.assign({}, GAYA_AWAL);
 const URUT = [['kata', 'Per kata'], ['baris', 'Per baris'], ['acak', 'Acak'], ['semua', 'Bersamaan']], KEC = [[.6, 'Cepat'], [1, 'Normal'], [1.7, 'Santai']];
 // Nomor urut munculnya satu kata, menurut pilihan urutan

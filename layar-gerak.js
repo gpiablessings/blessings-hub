@@ -1,9 +1,20 @@
 /* Blessings Screen: lirik bergerak penuh layar dan hitung mundur sebelum ibadah */
 'use strict';
+// 3D sungguhan (layar-3d.js); kalau laptop tidak sanggup, diganti gaya ringan yang mirip
+const GERAKD = [['3pesta', 'Pesta 3D'], ['3studio', 'Studio 3D'], ['3emas', 'Emas 3D']], tigaD = k => /^3/.test(k || ''), GANTI3 = { '3pesta': 'balon', '3studio': 'balok', '3emas': 'gema' };
+let janji3; const muat3 = () => janji3 || (janji3 = new Promise(ok => { const s = document.createElement('script'); s.src = 'layar-3d.js'; s.onload = () => ok(true); s.onerror = () => { janji3 = null; ok(false); }; document.head.appendChild(s); }));
 const GERAK3 = [['balok', 'Balok'], ['balon', 'Balon'], ['ayun', 'Ayun'], ['lipat', 'Lipat'], ['kubus', 'Kubus'], ['meriah', 'Meriah']];   // tulisan timbul
 const GERAK = [['blok', 'Blok'], ['jalan', 'Jalan'], ['pita', 'Pita'], ['keliling', 'Keliling'], ['gema', 'Gema'], ['lompat', 'Lompat']];
-const PALET_GERAK = { balok: 'navy', balon: 'ungu', ayun: 'laut', lipat: 'merah', kubus: 'navy', meriah: 'emas', blok: 'navy', jalan: 'merah', pita: 'emas', keliling: 'ungu', gema: 'terang', lompat: 'laut' };
-const KAT = [['semua', 'Semua'], ['p', 'Praise'], ['w', 'Worship'], ['n', 'Natal']], katGerak = k => k === 'gema' || k === 'keliling' ? 'w' : 'p';
+const PALET_GERAK = { '3pesta': 'ungu', '3studio': 'merah', '3emas': 'navy', balok: 'navy', balon: 'ungu', ayun: 'laut', lipat: 'merah', kubus: 'navy', meriah: 'emas', blok: 'navy', jalan: 'merah', pita: 'emas', keliling: 'ungu', gema: 'terang', lompat: 'laut' };
+// Ganti warna tiap slide: urutan palet yang tetap terbaca untuk gaya itu, dimulai dari warna yang dipilih
+const PUTAR_CERIA = ['ungu', 'navy', 'laut'], PUTAR = { '3pesta': PUTAR_CERIA, balon: PUTAR_CERIA, ayun: PUTAR_CERIA, kubus: PUTAR_CERIA, '3emas': ['navy', 'merah', 'ungu', 'laut'] };
+const gantiW = g => g.ganti === 'ya' || g.ganti !== 'tidak' && !!g.gerak;
+function gayaKe(g, i) {
+  if (!(i > 0) || !gantiW(g)) return g; const geser = (l, x) => { l = l.includes(x) ? l : [x].concat(l); return l[(l.indexOf(x) + i) % l.length]; };
+  if (g.gerak) return Object.assign({}, g, { palet: geser(PUTAR[g.gerak] || ['navy', 'emas', 'merah', 'terang', 'laut', 'ungu'], g.palet) });
+  const [a, b, c] = String(g.latar).split(':'); return a === 'gl' ? Object.assign({}, g, { latar: `gl:${b}:${geser(Object.keys(WARNA_GL), c)}` }) : g;
+}
+const KAT = [['semua', 'Semua'], ['p', 'Praise'], ['w', 'Worship'], ['n', 'Natal']], katGerak = k => k === 'gema' || k === 'keliling' || k === '3emas' ? 'w' : 'p';
 // Tiap palet: dasar, tulisan redup di belakang, tulisan utama, aksen, tulisan di atas aksen
 const PALET = { navy: ['#0c1a4a', '#1b2d6b', '#ffffff', '#f2c14e', '#0c1a4a'], merah: ['#a3182a', '#bd3242', '#fff6e8', '#f7cf6b', '#5d0a16'], emas: ['#f0bb45', '#e2a92f', '#101c4c', '#a3182a', '#fff6e8'], terang: ['#f3f5fb', '#dfe4f3', '#0c1a4a', '#b3202f', '#ffffff'], ungu: ['#33176b', '#472686', '#ffffff', '#ff9d6e', '#2a0f5a'], laut: ['#04494f', '#0d5f66', '#ffffff', '#9be8c4', '#04383d'] };
 const paletDari = k => PALET[k] || PALET.navy;
