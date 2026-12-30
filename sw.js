@@ -2,7 +2,7 @@
 // dari server walau aplikasi sedang ditutup.
 importScripts('config.js');
 const API = (self.BH_CONFIG || {}).API_URL || '';
-const CACHE = 'blessings-hub-v121';
+const CACHE = 'blessings-hub-v124';
 const FILES = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'logo-gpia.png', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'favicon-32.png', 'icon-maskable-512.png', 'langit-kartu.jpg', 'langit-tegak.jpg', 'syukur.html'];
 // Hanya untuk laptop yang membuka Blessings Screen, supaya HP jemaat tidak ikut mengunduhnya
 const LAYAR = ['layar.html', 'lib/qrcode.js', 'lib/pdf.min.js', 'lib/pdf.worker.min.js', 'langit.html', 'langit-lebar.jpg', 'layar-gaya.css', 'layar-gaya.js', 'layar-gerak.js', 'layar-impor.js', 'layar-3d.js', 'layar-live.js', 'logo-screen.svg', 'layar-gerak.css', 'huruf/montserrat-latin-800-normal.woff2', 'huruf/montserrat-latin-900-normal.woff2', 'huruf/anton-latin-400-normal.woff2', 'huruf/playfair-display-latin-700-normal.woff2', 'huruf/playfair-display-latin-600-italic.woff2', 'huruf/titan-one-latin-400-normal.woff2', 'huruf/kaushan-script-latin-400-normal.woff2'];

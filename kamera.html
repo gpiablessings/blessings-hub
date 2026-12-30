@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05080f"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Kamera, Blessings Screen</title>
+<link rel="icon" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{color-scheme:dark;--emas:#f2dca6;--ink:#f7f2e4;--redup:#b9c3e0}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:#05080f;color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:3px solid var(--emas);outline-offset:3px}
+#awal{position:fixed;inset:0;overflow:auto;padding:max(24px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:16px;text-align:center;background:#0b1533}
+#awal img{width:64px;height:64px}h1{margin:0;font-size:26px;line-height:1.2}#awal p{margin:0;max-width:34ch;color:var(--redup)}
+.p{background:var(--emas);color:#1b1730;font-weight:700;min-height:56px;padding:0 28px;border-radius:28px}
+#salah{color:#ffc9c9!important}
+video{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#05080f}video.depan{transform:scaleX(-1)}
+#st{position:fixed;top:max(14px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:9px;padding:9px 16px;border-radius:22px;background:#05080fd9;font-weight:600;font-size:15px;max-width:calc(100% - 28px)}
+#st i{flex:none;width:10px;height:10px;border-radius:50%;background:#ffc48a}#st.ok i{background:#7fe0a8}#st.bad i{background:#ff9b9b}
+#alat{position:fixed;left:0;right:0;bottom:0;padding:14px 18px max(16px,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+#alat button{min-height:50px;padding:0 20px;border-radius:25px;background:#142049e6;font-weight:600}
+#zm{display:flex;align-items:center;gap:10px;background:#142049e6;border-radius:25px;min-height:50px;padding:0 18px}#z{width:min(38vw,220px);accent-color:var(--emas)}
+#pt{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#05080fe6;border-radius:18px;padding:16px 22px;text-align:center;font-weight:600;max-width:80vw}@media(orientation:landscape){#pt{display:none}}
+</style>
+</head>
+<body>
+<video id="v" playsinline muted autoplay hidden></video>
+<div id="st" role="status" hidden><i></i><span></span></div><div id="pt" hidden>Putar HP menjadi mendatar supaya gambarnya penuh</div>
+<div id="alat" hidden><label id="zm" hidden>Zoom<input id="z" type="range"></label><button id="ganti">Ganti kamera</button><button id="ulang" hidden>Sambungkan lagi</button></div>
+<main id="awal"><img src="logo-screen.svg" alt=""><h1>HP ini jadi kamera</h1><p>Gambarnya dikirim ke Blessings Screen di laptop. Pastikan HP dan laptop memakai WiFi yang sama.</p><button class="p" id="mulai">Nyalakan kamera</button><p id="salah" role="alert"></p></main>
+<script src="config.js"></script>
+<script>
+'use strict';
+const $ = s => document.querySelector(s), API = (self.BH_CONFIG || {}).API_URL, ID = (/^#([0-9a-f]{32})$/.exec(location.hash) || [])[1] || '', ALAT = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, '0')).join('');
+const tidur = ms => new Promise(k => setTimeout(k, ms));
+let arus = null, arah = 'environment', pc = null, ke = 0, kunci = null, coba = 0, selesai = false;
+const st = (t, k) => { const e = $('#st'); e.hidden = false; e.className = k || ''; e.lastElementChild.textContent = t; $('#ulang').hidden = k !== 'bad'; };
+async function kirim(action, x) { const c = new AbortController(), t = setTimeout(() => c.abort(), 20000); let j; try { const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action, id: ID, alat: ALAT }, x)), signal: c.signal }); j = await r.json(); } catch (e) { throw new Error('Internet di HP belum tersambung.'); } finally { clearTimeout(t); } if (!j.ok) { const e = new Error(j.error || 'Terjadi kesalahan.'); e.habis = !!j.habis; throw e; } return j; }
+async function buka() {
+  if (arus) arus.getTracks().forEach(t => { t.onended = null; t.stop(); });
+  arus = await navigator.mediaDevices.getUserMedia({ video: { facingMode: arah, width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 } }, audio: false });
+  const t = arus.getVideoTracks()[0]; try { t.contentHint = 'motion'; } catch (e) {} t.onended = () => { if (document.visibilityState === 'visible') pulih(); };
+  const v = $('#v'); v.srcObject = arus; v.classList.toggle('depan', arah === 'user'); v.play().catch(() => {});
+  const c = t.getCapabilities ? t.getCapabilities() : {}, z = $('#z'); $('#zm').hidden = !c.zoom; if (c.zoom) { z.min = c.zoom.min; z.max = Math.min(c.zoom.max, 8); z.step = 0.1; z.value = (t.getSettings() || {}).zoom || 1; }
+  const s = pc && pc.getSenders().find(x => x.track && x.track.kind === 'video' || !x.track); if (s) await s.replaceTrack(t).catch(() => {});
+}
+async function pulih() { try { await buka(); } catch (e) { st('Kamera berhenti. Tekan Sambungkan lagi.', 'bad'); } }
+const siapIce = p => new Promise(k => { if (p.iceGatheringState === 'complete') return k(); const t = setTimeout(k, 2500); p.addEventListener('icegatheringstatechange', () => { if (p.iceGatheringState === 'complete') { clearTimeout(t); k(); } }); });
+async function sambung() {
+  if (selesai) return; const n = ++ke; if (pc) { pc.onconnectionstatechange = null; pc.close(); } const p = pc = new RTCPeerConnection({ iceServers: [] }), nomor = Date.now(); st(coba ? 'Menyambungkan lagi…' : 'Menyambungkan ke laptop…');
+  const lagi = async (t, ms) => { if (n !== ke) return; if (++coba > 8) return st(t, 'bad'); await tidur(ms); if (n === ke) sambung(); };
+  let putus = 0; p.onconnectionstatechange = () => { if (n !== ke) return; clearTimeout(putus); const s = p.connectionState; if (s === 'connected') { coba = 0; st('Tersambung ke laptop', 'ok'); } if (s === 'failed') lagi('Laptop tidak terjangkau. Pastikan WiFi-nya sama.', 1500); if (s === 'disconnected') { st('Sambungan lemah…'); putus = setTimeout(() => lagi('Sambungan terputus.', 0), 5000); } };
+  try {
+    const s = p.addTrack(arus.getVideoTracks()[0], arus); await p.setLocalDescription(await p.createOffer());
+    try { const a = s.getParameters(); if (a.encodings && a.encodings[0]) { a.encodings[0].maxBitrate = 5e6; a.degradationPreference = 'maintain-resolution'; await s.setParameters(a); } } catch (e) {}
+    await siapIce(p); if (n !== ke) return; await kirim('kam_tawar', { n: nomor, sdp: p.localDescription.sdp }); const batas = Date.now() + 90000;
+    while (n === ke) { await tidur(1200); if (n !== ke) return; const j = await kirim('kam_cek', { n: nomor }); if (j.sdp) { await p.setRemoteDescription({ type: 'answer', sdp: j.sdp }); break; } if (Date.now() > batas) return st('Laptop belum menjawab. Pastikan Blessings Screen masih terbuka.', 'bad'); }
+    setTimeout(() => { if (n === ke && ['new', 'connecting'].includes(p.connectionState)) lagi('Laptop tidak terjangkau. Pastikan WiFi-nya sama.', 0); }, 15000);
+  } catch (e) { if (n !== ke) return; if (e.habis) { selesai = true; st(e.message, 'bad'); $('#ulang').hidden = true; } else lagi(e.message, 3000); }
+}
+const terang = async () => { try { if (navigator.wakeLock && document.visibilityState === 'visible') kunci = await navigator.wakeLock.request('screen'); } catch (e) {} };
+$('#mulai').onclick = async e => {
+  const b = e.currentTarget; $('#salah').textContent = ''; b.disabled = true;
+  try { await buka(); } catch (x) { $('#salah').textContent = x.name === 'NotAllowedError' ? 'Kamera belum diizinkan. Muat ulang halaman ini, lalu pilih Izinkan. Kalau tidak muncul pertanyaan, izinkan kamera di pengaturan browser.' : x.name === 'NotReadableError' ? 'Kamera sedang dipakai aplikasi lain. Tutup dulu aplikasinya.' : 'Kamera tidak bisa dibuka di HP ini.'; b.disabled = false; return; }
+  $('#awal').hidden = true; $('#v').hidden = $('#alat').hidden = $('#pt').hidden = false; setTimeout(() => { $('#pt').hidden = true; }, 7000); $('#v').play().catch(() => {}); terang(); sambung();
+};
+$('#ganti').onclick = async e => { const b = e.currentTarget, l = arah; b.disabled = true; arah = l === 'user' ? 'environment' : 'user'; try { await buka(); } catch (x) { arah = l; await pulih(); } b.disabled = false; };
+$('#z').oninput = e => arus.getVideoTracks()[0].applyConstraints({ advanced: [{ zoom: +e.target.value }] }).catch(() => {});
+$('#ulang').onclick = async () => { coba = 0; if (arus.getVideoTracks()[0].readyState !== 'live') await pulih(); sambung(); };
+document.addEventListener('visibilitychange', async () => { if (document.visibilityState !== 'visible' || !arus) return; terang(); if (arus.getVideoTracks()[0].readyState !== 'live') await pulih(); if (!pc || !['connected', 'connecting', 'new'].includes(pc.connectionState)) { coba = 0; sambung(); } });
+addEventListener('pagehide', () => { if (pc) pc.close(); });
+if (!ID || !API || !navigator.mediaDevices || !self.RTCPeerConnection) { $('#mulai').hidden = true; $('#salah').textContent = ID ? 'Browser ini tidak bisa dipakai. Buka lewat Safari atau Chrome.' : 'Scan QR dari Blessings Screen di laptop, tab Live.'; }
+</script>
+</body>
+</html>

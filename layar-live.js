@@ -36,12 +36,18 @@ const LIVE = (() => {
   const putar = t => { if (!jalan) return; requestAnimationFrame(putar); if (t - terakhir < 31) return; terakhir = t; gambar(performance.now()); };
   /* ---------- sumber gambar dan suara ---------- */
   const lepas = () => { if (arus) arus.getTracks().forEach(t => { t.onended = null; t.stop(); }); arus = null; V.srcObject = null; };
+  // Webcam kadang belum siap sesaat setelah dilepas, dan sebagian menolak ukuran tertentu: dicoba beberapa kali dengan cara berbeda
+  let urutS = 0; async function bukaKamera(id) {
+    const pas = { deviceId: { exact: id } }, hd = Object.assign({ width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 } }, pas); let salah;
+    for (const [v, tunda] of [[hd, 0], [hd, 900], [pas, 900]]) { if (tunda) await new Promise(k => setTimeout(k, tunda)); try { return await navigator.mediaDevices.getUserMedia({ video: v, audio: false }); } catch (e) { salah = e; if (e.name === 'NotAllowedError') break; } }
+    throw salah;
+  }
   async function sumber(id, siap) {   // 'logo', id kamera, atau 'jendela' (siap = arus yang sudah dipilih)
-    lepas(); st.sumber = 'logo'; if (id === 'logo') return kabarF();
+    lepas(); st.sumber = 'logo'; st.gagal = ''; const ke = ++urutS; if (id === 'logo') return kabarF();
     try {
-      const a = siap || await navigator.mediaDevices.getUserMedia({ video: { deviceId: { exact: id }, width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 } }, audio: false }); arus = a; st.sumber = siap ? 'jendela' : id; ket = (a.getVideoTracks()[0] || {}).label || '';
+      const a = siap || await bukaKamera(id); if (ke !== urutS) return a.getTracks().forEach(t => t.stop()); arus = a; st.sumber = id; ket = (a.getVideoTracks()[0] || {}).label || '';
       a.getVideoTracks()[0].onended = () => { if (arus !== a) return; lepas(); st.sumber = 'logo'; kabarF('Gambar kamera terputus. Siaran memakai logo dulu.'); }; V.srcObject = a; await V.play().catch(() => {}); kabarF();
-    } catch (e) { kabarF(e.name === 'NotReadableError' ? 'Kamera sedang dipakai aplikasi lain.' : e.name === 'NotAllowedError' ? 'Kamera belum diizinkan.' : 'Kamera tidak bisa dibuka.'); }
+    } catch (e) { if (ke !== urutS) return; st.gagal = { NotReadableError: 'pakai', AbortError: 'pakai', NotAllowedError: 'izin' }[e.name] || 'lain'; kabarF(st.gagal === 'pakai' ? 'Kamera sedang dipakai aplikasi lain.' : st.gagal === 'izin' ? 'Kamera belum diizinkan.' : 'Kamera tidak bisa dibuka.'); }
   }
   let ac = null, tuju, gain, ukur, masuk = null, micA = null; const buf = new Uint8Array(512);
   function suara() { if (ac) return; ac = new AudioContext({ sampleRate: 48000 }); tuju = ac.createMediaStreamDestination(); gain = ac.createGain(); gain.gain.value = st.kuat; ukur = ac.createAnalyser(); ukur.fftSize = 1024; const k = ac.createDynamicsCompressor(); k.threshold.value = -10; k.ratio.value = 8; gain.connect(k); k.connect(ukur); k.connect(tuju); const o = ac.createOscillator(), z = ac.createGain(); z.gain.value = 0; o.connect(z); z.connect(tuju); o.start(); }
@@ -74,7 +80,7 @@ const LIVE = (() => {
   });
   return {
     cv, st, rk, sr, bisaSiar: !!APPS, app: APPS, level, kuat, sumber, mic, rekamMulai, rekamHenti, siarMulai, siarHenti, ket: () => ket, kabar: f => { kabarF = f; }, tataKini,
-    hidupkan(v) { st.on = v; if (v && !jalan) { jalan = true; requestAnimationFrame(putar); } if (!v) { jalan = false; lepas(); if (micA) micA.getTracks().forEach(t => t.stop()); micA = null; st.mic = ''; } },
+    hidupkan(v) { st.on = v; if (v && !jalan) { jalan = true; requestAnimationFrame(putar); } if (!v) { jalan = false; urutS++; st.gagal = ''; lepas(); if (micA) micA.getTracks().forEach(t => t.stop()); micA = null; st.mic = ''; } },
     teks(b, ak) { aksen = ak || aksen; if (b.join('|') === teks.b.join('|')) return; lama = teks; teks = { b, t: performance.now() }; },
     slide(g, j) { jenis = j; if (g === slide) return; slideLama = slide; slide = g; slideT = performance.now(); },
     nama(v) { if (v === namaOn) return; namaOn = v; namaT = performance.now(); }, namaOn: () => namaOn, perluSlide: t => st.tata === 'slide' || st.tata === 'otomatis' && ['foto', 'teks', 'khotbah', 'beri', 'musisi'].includes(t)

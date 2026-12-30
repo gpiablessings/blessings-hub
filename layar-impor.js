@@ -42,14 +42,19 @@ const EW = (() => {
       return lagu.values.map(x => { const o = kelagu(rtfTeks(x[1]), w[x[0]]); if (x[2]) o.pencipta = rapi(rtfTeks(x[2])).slice(0, 120); return o; });
     } finally { buka.forEach(d => d.close()); }
   }
-  // Tandai: baru, sudah ada di bank, kembar di dalam file, atau kosong
+  // Berapa bagian lagu yang judulnya muncul di liriknya sendiri. Rendah = Songs.db dan SongWords.db bukan sepasang
+  function sepasang(l) {
+    const u = t => kunciLagu(t).replace(/ /g, ''); let n = 0, j = 0; l.forEach(x => { const a = kunciLagu(x.judul).split(' ').filter(y => y.length > 2), z = u(x.lirik); if (!a.length || z.length < 30) return; j++; if (a.filter(y => z.includes(y)).length >= a.length * .6) n++; });
+    return j < 8 ? 1 : n / j;
+  }
+  // Tandai: baru, sudah ada di bank, sudah ada tapi liriknya beda, kembar di dalam file, atau kosong
   function periksa(l, adaKunci) {
-    const n = {}; return l.slice().sort((a, b) => b.panjang - a.panjang).map(x => {
+    const n = {}, ganda = {}; return l.slice().sort((a, b) => b.panjang - a.panjang).map(x => {
       const k = kunciLagu(x.judul); if (!k || x.panjang < 2 || kunciLagu(x.lirik).length < 15) return Object.assign(x, { st: 'kosong' });
-      if (adaKunci.has(k)) return Object.assign(x, { st: 'ada' });
+      if (adaKunci.has(k)) { const lama = adaKunci.get ? adaKunci.get(k) : null; if (lama != null && !ganda[k] && !l.some(y => kunciLagu(y.judul) === k && kunciLagu(y.lirik) === kunciLagu(lama))) { ganda[k] = 1; return Object.assign(x, { st: 'beda' }); } return Object.assign(x, { st: 'ada' }); }
       if (n[k]) { if (n[k].some(y => kunciLagu(y) === kunciLagu(x.lirik))) return Object.assign(x, { st: 'kosong' }); n[k].push(x.lirik); return Object.assign(x, { st: 'kembar', judul: x.judul + ' versi ' + n[k].length }); }
       n[k] = [x.lirik]; return Object.assign(x, { st: 'baru' });
     }).sort((a, b) => a.judul.localeCompare(b.judul));
   }
-  return { baca, periksa, kelagu };
+  return { baca, periksa, kelagu, sepasang };
 })();
