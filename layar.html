@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0b1533">
 <title>Blessings Screen</title>
-<link rel="icon" href="favicon-32.png">
+<link rel="icon" href="logo-screen.svg" type="image/svg+xml">
 <style>
 :root{--bg:#0b1533;--s1:#13234c;--s2:#1a2c5a;--s3:#24397a;--ink:#f4efe4;--soft:#dde2f2;--mut:#aab4d2;--gold:#e6cf98;--goldg:linear-gradient(180deg,#ead39d,#dcbd80);--on:#1b1730;--line:rgba(255,255,255,.12);--ok:#9fe3b8;--warn:#f3c39a;--bad:#f0a9b6;
   --sans:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--serif:Georgia,"Times New Roman",serif;color-scheme:dark}
@@ -132,7 +132,7 @@ body.pr{background:#000;overflow:hidden;cursor:none}body.pr.bg{cursor:auto}
 <script src="layar-gerak.js"></script>
 <script>
 'use strict';
-const VERSI = '0.49.0', APP = self.BSApp || null;   // APP hanya ada di aplikasi Windows
+const VERSI = '0.50.0', APP = self.BSApp || null;   // APP hanya ada di aplikasi Windows
 const PROY = location.hash === '#proyektor', PANGGUNG = location.hash === '#panggung';
 const API = (self.BH_CONFIG || {}).API_URL || '';
 const $ = (s, r) => (r || document).querySelector(s);
@@ -314,7 +314,7 @@ if (PANGGUNG) {
 /* ==================== operator ==================== */
 if (!PROY && !PANGGUNG) {
 const kn = new BroadcastChannel('bh-layar');
-const token = (() => { try { return localStorage.getItem('bh_token'); } catch (e) { return null; } })();
+const token = (() => { try { return localStorage.getItem('bh_layar') || localStorage.getItem('bh_token'); } catch (e) { return null; } })();
 let D = null, susunan = [], sisip = [], videoku = [], baris = [], pilih = '', aktif = null, nomor = 0, mode = '', notif = null, pesanP = '', ke = 'jemaat', bukaTampilan = false, detakP = 0, atur = false, tertunda = false;
 const TRANSISI = [['halus', 'Halus'], ['naik', 'Naik'], ['geser', 'Geser'], ['zoom', 'Zoom'], ['fokus', 'Fokus'], ['tanpa', 'Langsung']];
 const lipat = new Set(); let katK = 'p', ringan = 'auto', beratP = false; const contoh = {};
@@ -331,7 +331,19 @@ async function api(action, body, batas) {
   const c = new AbortController(), t = setTimeout(() => c.abort(), batas || 30000); let j;
   try { const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action, token }, body)), signal: c.signal }); j = await r.json(); setDaring(true); }
   catch (e) { setDaring(false); throw new Error('Tidak tersambung ke internet. Tampilan tetap jalan dari laptop.'); } finally { clearTimeout(t); }
+  if (j.relogin && !dg.open && !mqMinta && Date.now() - detak > 3500) { mqMinta = true; dialog('Masuk lagi', '<div id="mqr"></div>', d => masukQr(d.querySelector('#mqr'))); }
   if (!j.ok) throw new Error(j.error || 'Terjadi kesalahan.'); return j;
+}
+const akunLaptop = () => { try { return !!localStorage.getItem('bh_layar'); } catch (e) { return false; } };
+/* Masuk dengan QR: HP yang sudah masuk Blessings Hub menyetujui laptop ini */
+let mqT = 0, mqMinta = false; async function masukQr(el) {
+  clearTimeout(mqT); const kirimQ = async (action, x) => { const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action }, x)) }), j = await r.json(); if (!j.ok) throw new Error(j.error || 'Terjadi kesalahan.'); return j; };
+  const kerangka = isi => { el.innerHTML = `<div class="mq"><h2>Masuk dengan HP</h2>${isi}<a class="mql" href="./">Pakai email dan kata sandi</a></div>`; };
+  kerangka('<div class="mqk"></div><p class="hint">Menyiapkan QR…</p>'); let q; try { if (!window.qrcode) await pasangSkrip('lib/qrcode.js'); q = await kirimQ('qr_masuk_buat'); } catch (e) { kerangka(`<p>${esc(/fetch|JSON|network/i.test(e.message) ? 'Tidak tersambung ke internet.' : e.message)}</p><button class="b p" data-mq>Coba lagi</button>`); el.querySelector('[data-mq]').onclick = () => masukQr(el); return; }
+  const k = qrcode(0, 'M'); k.addData(new URL('./', location.href).href.replace(/[?#].*$/, '') + '#/laptop/' + q.id); k.make(); const habis = Date.now() + q.detik * 1000;
+  kerangka(`<div class="mqk">${k.createSvgTag({ cellSize: 4, margin: 0, scalable: true })}</div><div class="mqa"><span>Angka di HP harus sama</span><b>${q.angka}</b></div><ol><li>Buka <b>Blessings Hub</b> di HP dengan akun pelayanan.</li><li>Ketuk <b>foto akun</b> di kanan atas, lalu <b>Masuk di laptop dengan QR</b>.</li><li>Arahkan kamera ke QR ini, lalu pilih angkanya.</li></ol>`);
+  const cek = async () => { if (!el.isConnected) return; if (Date.now() < habis) { try { const j = await kirimQ('qr_masuk_cek', { id: q.id, rahasia: q.rahasia }); if (j.st === 'ya') { localStorage.setItem('bh_layar', j.token); kerangka(`<p>Selamat datang, ${esc(j.nama)}.</p>`); return setTimeout(() => location.reload(), 700); } if (j.st === 'tunggu') return mqT = setTimeout(cek, 2500); } catch (e) { return mqT = setTimeout(cek, 4000); } } kerangka('<p>QR ini sudah kedaluwarsa.</p><button class="b p" data-mq>QR baru</button>'); el.querySelector('[data-mq]').onclick = () => masukQr(el); };
+  mqT = setTimeout(cek, 3000);
 }
 function setDaring(v) { if (v === daring) return; daring = v; status(); if (v && tertunda) simpanSusunan(); }
 
@@ -464,8 +476,8 @@ function setPesanP(t) { pesanP = t || ''; kirimP(); gambarNotif(); }
 const PESAN_CEPAT = ['Waktu hampir habis', 'Ulangi reff', 'Lanjut lagu berikutnya', 'Mic belum menyala', 'Mic terlalu jauh'];
 
 /* ---------- tampilan operator ---------- */
-document.body.insertAdjacentHTML('beforeend', `<div class="op"><header class="atas"><span class="nm"><img src="logo-gpia.png" alt=""><span style="min-width:0"><b>Blessings Screen</b><small id="ibd">Memuat…</small></span></span>
-  <span class="st" id="stp"><i></i><span></span></span><span class="st" id="stg"><i></i><span></span></span><span class="st" id="stl" hidden><i></i><span></span></span><span class="st" id="sts"><i></i><span></span></span>
+document.body.insertAdjacentHTML('beforeend', `<div class="op"><header class="atas"><span class="nm"><img src="logo-screen.svg" alt=""><span style="min-width:0"><b>Blessings Screen</b><small id="ibd">Memuat…</small></span></span>
+  <span class="st" id="stp"><i></i><span></span></span><span class="st" id="stg"><i></i><span></span></span><button class="b k" id="upd" data-a="baru" hidden></button><span class="st" id="stl" hidden><i></i><span></span></span><span class="st" id="sts"><i></i><span></span></span>
   <button class="b" data-a="siapkan">${ic('save')}<span>Siapkan ibadah</span></button><button class="b" data-a="unduh">Unduh</button><button class="b" data-a="lirik">${ic('music')}Bank lirik</button>${APP ? `<button class="b" data-a="remote">${ic('remote')}<span id="rmt">Remote HP</span></button>` : ''}<button class="b p" data-a="layar">${ic('screen')}Buka layar</button></header>
   <main class="isi"><section class="kol" id="kr"></section><section class="kol kt" id="kt"></section><section class="kol" id="kn"></section></main></div><dialog id="dg"></dialog><div id="kabar" role="status"></div>`);
 function status() {
@@ -545,7 +557,7 @@ function gambarNotif() {
       <h3>Video, foto, dan kamera</h3><div class="lat">${latarku.map(l => [l.k, l.n]).concat([['kamera', 'Kamera'], ['navy', 'Biru polos'], ['hitam', 'Hitam']]).map(([k, n]) => `<button data-lat="${esc(k)}" aria-pressed="${gaya.latar === k}"><span>${esc(n)}</span></button>`).join('')}</div>
       ${gaya.latar === 'kamera' ? '<select class="in" id="kmr" aria-label="Pilih kamera"><option value="">Kamera utama</option></select><p class="hint">Tekan Tanpa teks untuk menampilkan kameranya saja.</p>' : ''}
       <button class="b k" data-a="latarku">${ic('plus')}Tambah video atau foto</button>${/^lokal:/.test(gaya.latar) ? '<button class="b k" data-a="latarbuang">Hapus latar ini</button>' : ''}</div>
-    <div class="kc sek"><h3>Untuk laptop lambat</h3><div class="sgm">${[['auto', 'Otomatis'], ['ya', 'Ringan'], ['tidak', 'Penuh']].map(([k, n]) => `<button data-rg="${k}" aria-pressed="${ringan === k}">${n}</button>`).join('')}</div><p class="hint">${beratP && ringan === 'auto' ? 'Laptop terasa berat, jadi gerakan latar dan tulisan dihentikan. Lirik tetap tampil dan tetap berganti dengan animasi.' : 'Otomatis: gerakan latar dan tulisan berhenti sendiri kalau laptop mulai berat.'}</p><h3>Transisi slide lain</h3><div class="tr">${TRANSISI.map(([k, j]) => `<button data-anim="${k}" data-g="slide" aria-pressed="${gaya.slide === k}">${j}</button>`).join('')}</div></div>` };
+    <div class="kc sek"><h3>Untuk laptop lambat</h3><div class="sgm">${[['auto', 'Otomatis'], ['ya', 'Ringan'], ['tidak', 'Penuh']].map(([k, n]) => `<button data-rg="${k}" aria-pressed="${ringan === k}">${n}</button>`).join('')}</div><p class="hint">${beratP && ringan === 'auto' ? 'Laptop terasa berat, jadi gerakan latar dan tulisan dihentikan. Lirik tetap tampil dan tetap berganti dengan animasi.' : 'Otomatis: gerakan latar dan tulisan berhenti sendiri kalau laptop mulai berat.'}</p><h3>Transisi slide lain</h3><div class="tr">${TRANSISI.map(([k, j]) => `<button data-anim="${k}" data-g="slide" aria-pressed="${gaya.slide === k}">${j}</button>`).join('')}</div></div>${akunLaptop() ? `<button class="b k" data-a="keluarakun" style="margin-top:4px">Keluarkan akun dari laptop ini</button>` : ''}` };
   const gulK = kn2.scrollTop;
   kn2.innerHTML = `<div class="tab"><div class="sgm" role="group" aria-label="Panel">${[['tampil', 'Tampilan'], ['waktu', 'Waktu'], ['pesan', ps.length ? 'Pesan (' + ps.length + ')' : 'Pesan'], ['siaran', 'Live']].map(([k, n]) => `<button data-tab="${k}" aria-pressed="${tabK === k}">${n}</button>`).join('')}</div></div>` + (tabK !== 'waktu' && jalanW ? `<div class="kc" style="flex-direction:row;align-items:center"><span class="wk ${h.w}" id="wk" style="font-size:24px">${h.teks}</span><span style="font-weight:600">${esc(jalanW.nama)}</span></div>` : '') + T[tabK]() + `<p class="hint">Tombol: panah kanan atau spasi lanjut, panah kiri mundur. B hitam, C tanpa teks, L logo, S Langit Syukur. Di lagu: 1 sampai 4 ke bait, R ke reff, G ke bridge. Clicker presentasi juga bisa.</p>`;
   kn2.scrollTop = gulK;
@@ -564,6 +576,15 @@ function gambar() {
   gambarBaris(); gambarTengah(); status(); lapor(); const l = $('#kr .live'); l && l.scrollIntoView({ block: 'nearest' });
 }
 
+/* ---------- pembaruan aplikasi Windows ---------- */
+let barU = null, barP = -1;
+async function cekBaru(diam) { if (!APP || !APP.baru) return; const j = await APP.baru.cek().catch(() => ({ ok: false })); if (!j.ok) { if (!diam) kabar(j.error || 'Belum bisa memeriksa versi baru.'); return; } barU = j.baru; const b = $('#upd'); b.hidden = !barU; if (barU) b.textContent = 'Versi baru ' + barU.versi; return j; }
+function baruDialog() {
+  if (!barU) return; const p = self.LIVE_ON && (LIVE.sr.on || LIVE.rk.on), t = Date.now() - detak < 3500 && aktif;
+  dialog('Versi baru ' + esc(barU.versi), `<div class="tt"><p>Kamu memakai versi ${esc(APP.versi)}. Ukuran unduhannya ${barU.mb} MB.</p>${barU.isi ? `<p style="white-space:pre-line">${esc(barU.isi)}</p>` : ''}<p>Aplikasi akan tertutup sekitar satu menit, lalu terbuka lagi sendiri.</p>${p ? '<p class="awas">Selesaikan siaran atau rekaman dulu.</p>' : t ? '<p class="awas">Layar jemaat sedang tampil. Sebaiknya perbarui setelah ibadah selesai.</p>' : ''}<div class="mtr" id="bum" hidden><i></i></div><button class="b p" id="bup"${p ? ' disabled' : ''}>Unduh dan pasang</button></div>`, d => {
+    d.querySelector('#bup').onclick = async e => { const b = e.currentTarget; b.disabled = true; b.textContent = 'Mengunduh…'; d.querySelector('#bum').hidden = false; const j = await APP.baru.pasang().catch(() => ({ ok: false })); if (!j.ok) { kabar(j.error || 'Pembaruan gagal. Coba lagi.'); if (b.isConnected) { b.disabled = false; b.textContent = 'Coba lagi'; } } }; });
+}
+if (APP && APP.baru) { APP.baru.kabar(m => { barP = m.persen; const b = $('#bup'), i = $('#bum i'); if (i) i.style.transform = `scaleX(${barP / 100})`; if (b) b.textContent = barP >= 100 ? 'Memasang…' : 'Mengunduh ' + barP + '%'; }); setTimeout(() => cekBaru(true), 8000); setInterval(() => cekBaru(true), 6 * 36e5); }
 /* ---------- layar live streaming ---------- */
 let lvS = { on: false, sumber: 'logo', mic: '', tata: 'otomatis', nama: '', jabatan: '', logo: true, kuat: 1 }, lvA = { v: [], a: [] }, lvSl = '', lvG = '';
 const simpanLv = () => kv.set('live', Object.assign({}, lvS)).catch(() => {});
@@ -846,7 +867,8 @@ kn.onmessage = e => { const m = e.data || {}; if (m.j === 'halo') { detak = Date
 
 /* ---------- klik dan tombol ---------- */
 const AKSI = {
-  remote: () => remoteDialog(), ketuk: ketukTempo, cobaan: () => { if (!aktif || mode) return kabar('Tampilkan satu lirik dulu.'); nomor++; kirim(); },
+  remote: () => remoteDialog(), baru: () => baruDialog(), ketuk: ketukTempo, cobaan: () => { if (!aktif || mode) return kabar('Tampilkan satu lirik dulu.'); nomor++; kirim(); },
+  keluarakun: () => dialog('Keluarkan akun?', '<div class="tt"><p>Untuk memakai Blessings Screen lagi, scan QR dari HP. Susunan dan video tetap tersimpan di laptop.</p><button class="b w p" id="kla">Keluarkan akun</button></div>', d => { d.querySelector('#kla').onclick = async () => { try { await api('keluar'); } catch (e) {} localStorage.removeItem('bh_layar'); location.reload(); }; }),
   siapkan: () => siapkan(), salib: () => { salib = !salib; knL.postMessage({ akhir: salib }); gambarTengah(); }, layar: layarDialog, aturw: waktuDialog, wmulai: b => mulaiW(b.dataset.id), wjeda: jedaW, wtambah: () => geserW(1), wkurang: () => geserW(-1), wstop: () => { jalanW = null; simpanW(); kirimP(); gambarNotif(); }, pstop: () => setPesanP(''), mode: b => setMode(b.dataset.m), unduh: () => D && unduhDialog(), lirik: () => D && bankLirik(), maju: () => geser(1), mundur: () => geser(-1),
   atur: () => { atur = true; gambarBaris(); }, selesaiatur: () => { atur = false; gambar(); }, tambah: () => tambahDialog(),
   ubah: b => { const x = susunan.filter(s => s.id === b.dataset.id)[0]; if (x) x.jenis === 'pengumuman' ? beritaDialog(x) : teksDialog(x.jenis, x); },
@@ -914,7 +936,7 @@ let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(gam
     if (d) { D = d; susunan = s || d.susunan; gayaLagu = (await kv.get('gayaLagu')) || {}; if (p) { tata = p.tata || tata; ringan = (await kv.get('ringan').catch(() => '')) || 'auto'; const lvK = await kv.get('live').catch(() => null); if (lvK) { Object.assign(lvS, lvK); if (lvK.on) setTimeout(() => hidupkanLv(true).catch(() => {}), 600); } mdGaya = p.mdGaya || mdGaya; if (p.gaya && p.gaya.huruf) pakaiGaya(gayaUmum = p.gaya); if (p.ibadah === (d.ibadah && d.ibadah.id)) { aktif = p.aktif; nomor = p.nomor || 0; mundur = p.mundur || null; mode = p.mode === 'mundur' && !(mundur && mundur.akhir > Date.now() - 6e5) ? '' : p.mode || ''; sisip = p.sisip || []; } } susunBaris(); if (aktif) { pilih = aktif.kunci; const j = laguKini(); if (j && gayaLagu[j]) pakaiGaya(gayaLagu[j]); } }
   } catch (e) { kabar('Penyimpanan laptop tidak bisa dibuka. Jangan pakai jendela samaran.'); }
   gambar(); gambarNotif();
-  if (!token) { $('#kt').innerHTML = '<div class="kosong"><p>Masuk dulu di Blessings Hub dengan akun multimedia, lalu buka lagi halaman ini.</p><a class="b p" href="./">Buka Blessings Hub</a></div>'; return; }
+  if (!token) { $('#kt').innerHTML = '<div id="mqr"></div>'; masukQr($('#mqr')); return; }
   await siapkan(true);
   setInterval(ambilPesan, 8000);
   setInterval(() => { if (Date.now() - detak > 3500 && !dg.open && !atur && document.visibilityState === 'visible') siapkan(true); }, 180000);   // selama belum ditampilkan, perubahan dari WL ikut masuk sendiri

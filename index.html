@@ -787,7 +787,7 @@ select[name=kelamin]~.pkc [data-v=""]{display:none}
 <script>
 'use strict';
 const CFG = self.BH_CONFIG || {};
-const VERSION = '0.43.1';
+const VERSION = '0.50.0';
 const $ = s => document.querySelector(s);
 const app = $('#app');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -866,6 +866,7 @@ const EN = {
   'Sapa tim gereja lewat WhatsApp': 'Message the church team on WhatsApp', 'Buat akun': 'Create an account', 'Untuk konfirmasi ibadah, pokok doa, dan layanan jemaat': 'To confirm attendance, send prayer requests and more',
   'a.n.': 'Account name', 'Gereja Pantekosta Isa Almasih': 'Gereja Pantekosta Isa Almasih',
   'Poster sudah diisi': 'Poster added', 'Poster belum diisi': 'No poster yet', 'Konfirmasi ikut:': 'Confirmed:', 'Hadir (absen):': 'Checked in:', 'Mode pelayanan': 'Ministry mode', 'Acara & khotbah': 'Events & sermons', 'Kehadiran (QR)': 'Attendance (QR)',
+  'Masuk di laptop dengan QR': 'Sign in on a laptop with QR', 'Masuk di laptop?': 'Sign in on the laptop?', 'Pilih angka yang sama dengan yang tampil di layar laptop.': 'Choose the number shown on the laptop screen.', 'Setujui hanya kalau laptopnya ada di depan Anda. Laptop itu hanya bisa membuka Blessings Screen, bukan isi akun Anda.': 'Approve only if the laptop is in front of you. It can only open Blessings Screen, not the rest of your account.', 'Bukan saya, batalkan': 'Not me, cancel', 'Disetujui': 'Approved', 'Kamera tidak bisa dibuka. Izinkan kamera di pengaturan HP.': 'The camera could not be opened. Allow the camera in your phone settings.', 'Laptop sudah masuk dengan akun Anda.': 'The laptop is now signed in to your account.', 'Arahkan ke QR di laptop': 'Point at the QR code on the laptop', 'Ini bukan QR dari Blessings Screen.': 'This is not a Blessings Screen QR code.',
   'Beranda': 'Home', 'Ibadah': 'Worship', 'Warta': 'News', 'Doa': 'Prayer', 'Lainnya': 'More', 'Tentang': 'About', 'Masuk': 'Sign in', 'Menu utama': 'Main menu',
   'Ringkasan': 'Overview', 'Akses': 'Access', 'Jemaat': 'Member', 'Mode jemaat': 'Member mode', 'Mode pelayanan': 'Ministry mode', 'Pelayanan': 'Ministry',
   'Kelola ibadah': 'Manage services', 'Tulis warta': 'Write news', 'Pokok doa': 'Prayer requests', 'Data jemaat': 'Members', 'Atur akses': 'Access settings',
@@ -1450,7 +1451,7 @@ function doaCard(d) {
 /* ---------- halaman ---------- */
 const V = {}, P_ = {};
 V.masuk = () => {
-  const gReady = CFG.GOOGLE_CLIENT_ID && !/TEMPEL/.test(CFG.GOOGLE_CLIENT_ID);
+  const gReady = !/Electron/.test(navigator.userAgent) && CFG.GOOGLE_CLIENT_ID && !/TEMPEL/.test(CFG.GOOGLE_CLIENT_ID);
   setTimeout(initGoogle, 0);
   return `<section style="min-height:52vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px">
     <img src="logo-gpia.png" alt="Logo GPIA Blessings" style="width:74px;height:116px;object-fit:contain;filter:drop-shadow(0 10px 26px #000a)">
@@ -1468,7 +1469,8 @@ V.masuk = () => {
   </section>`;
 };
 function initGoogle() {
-  const el = $('#gbtn'); if (!el || !window.google || !google.accounts || !CFG.GOOGLE_CLIENT_ID || /TEMPEL/.test(CFG.GOOGLE_CLIENT_ID)) { if (el && !window.google) loadGsi(); return; }
+  const el = $('#gbtn'); if (el && /Electron/.test(navigator.userAgent)) { el.innerHTML = '<a class="btn s w" href="layar.html">Masuk dengan QR dari HP</a>'; return; }
+  if (!el || !window.google || !google.accounts || !CFG.GOOGLE_CLIENT_ID || /TEMPEL/.test(CFG.GOOGLE_CLIENT_ID)) { if (el && !window.google) loadGsi(); return; }
   google.accounts.id.initialize({ client_id: CFG.GOOGLE_CLIENT_ID, callback: async res => {
     el.innerHTML = `<span class="btn s w">${SPIN}Masuk…</span>`;
     try { const j = await api('login_google', { credential: res.credential }); await afterLogin(j.token); if (j.sandiDihapus) setTimeout(() => toast('Email Anda kini terverifikasi lewat Google. Kata sandi lama dihapus. Atur kata sandi baru di Pengaturan akun kalau perlu.'), 800); }
@@ -1481,7 +1483,7 @@ function initGoogle() {
 let gsiLoading = false;
 function loadGsi() { if (gsiLoading) return; gsiLoading = true; const s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.async = true; s.onload = initGoogle; document.head.append(s); }
 async function afterLogin(t) {
-  token = t; store.set('bh_token', t); guest = false; store.set('bh_guest', null); setTimeout(hadirTertunda, 1500);
+  token = t; store.set('bh_token', t); guest = false; store.set('bh_guest', null); setTimeout(hadirTertunda, 1500); setTimeout(laptopTertunda, 600);
   const j = await api('data'); setData(j);
   go(j.me && !j.me.lengkap ? '#/profil' : '#/beranda');
 }
@@ -3483,8 +3485,8 @@ function bukaLaci() {
 function akunMenu() {
   const m = me() || {}, pel = route()[0] === 'p', row = (href, icn, t) => `<a class="row" href="${href}" data-tutup><span class="icb">${ic(icn)}</span><span class="grow"><span class="t">${t}</span></span>${ic('chev')}</a>`;
   sheet(`<div style="display:flex;align-items:center;gap:14px">${avatar(60)}<span style="display:flex;flex-direction:column;gap:2px;min-width:0"><b data-raw style="font-size:19px">${esc(m.nama || '')}</b><span class="small mut" data-raw style="overflow:hidden;text-overflow:ellipsis">${esc(m.email || '')}</span></span></div>
-    <div class="card list">${row('#/notif', 'bell', 'Notifikasi' + (nBaru() ? ' <span class="pill">' + nBaru() + ' baru</span>' : ''))}${(D.tugas || []).length ? row('#/tugas', 'cal', 'Tugas pelayanan saya') : ''}${row('#/akun', 'person', 'Akun saya')}${row('#/pengaturan', 'gear', 'Pengaturan akun')}${row('#/tentang', 'church', 'Tentang gereja')}${anyStaff() ? row(pel ? '#/beranda' : '#/p/ringkasan', 'swap', pel ? 'Pindah ke mode jemaat' : 'Pindah ke mode pelayanan') : ''}</div>
-    <button class="btn s w" data-act="keluar" style="color:var(--danger)">${ic('door')}Keluar dari akun</button>`, (sh, close) => { sh.querySelectorAll('[data-tutup]').forEach(x => x.addEventListener('click', () => close())); }, { asal: false });
+    <div class="card list">${row('#/notif', 'bell', 'Notifikasi' + (nBaru() ? ' <span class="pill">' + nBaru() + ' baru</span>' : ''))}${(D.tugas || []).length ? row('#/tugas', 'cal', 'Tugas pelayanan saya') : ''}${row('#/akun', 'person', 'Akun saya')}${row('#/pengaturan', 'gear', 'Pengaturan akun')}${can('tim_lcd') ? `<button class="row" style="width:100%;text-align:left" data-lapt><span class="icb">${ic('scan')}</span><span class="grow"><span class="t">Masuk di laptop dengan QR</span></span>${ic('chev')}</button>` : ''}${row('#/tentang', 'church', 'Tentang gereja')}${anyStaff() ? row(pel ? '#/beranda' : '#/p/ringkasan', 'swap', pel ? 'Pindah ke mode jemaat' : 'Pindah ke mode pelayanan') : ''}</div>
+    <button class="btn s w" data-act="keluar" style="color:var(--danger)">${ic('door')}Keluar dari akun</button>`, (sh, close) => { sh.querySelectorAll('[data-tutup]').forEach(x => x.addEventListener('click', () => close())); const lp = sh.querySelector('[data-lapt]'); if (lp) lp.addEventListener('click', () => { close(); setTimeout(() => scanQr('', true), 250); }); }, { asal: false });
 }
 /* ---------- kepala ringkas & menu bawah saat digulir ---------- */
 const JUDUL = { notif: 'Notifikasi', tugas: 'Tugas saya', beranda: 'GPIA Blessings', ibadah: 'Ibadah', warta: 'Warta', layanan: 'Layanan', doa: 'Pokok doa', lainnya: 'Lainnya', tentang: 'Tentang gereja', persembahan: 'Persembahan', khotbah: 'Dengar lagi', klip: 'Short Bless', anak: 'Anak saya', kesaksian: 'Kesaksian', akun: 'Akun saya', pengaturan: 'Pengaturan akun', acara: 'Acara', jenis: 'Jenis ibadah', sejarah: 'Sejarah kami', renungan: 'Renungan harian', p: 'Mode pelayanan' };
@@ -3860,22 +3862,39 @@ function siapPembaca() {
     await loadLib('lib/jsqr.js', 'jsQR'); return null;
   })().catch(e => { pembacaQr = null; throw e; }));
 }
-async function scanQr(ibid) {
+// QR dari Blessings Screen: masuk di laptop dengan akun yang ada di HP ini
+const bacaLaptop = t => { const m = /#\/laptop\/([0-9a-f]{24})$/.exec(String(t || '')); return m ? m[1] : ''; };
+async function laptopSheet(id) {
+  let j; try { j = await api('qr_masuk_lihat', { id }); } catch (e) { return toast(e.message); }
+  sheet(`<h2 tabindex="-1" style="outline:none">Masuk di laptop?</h2><p style="margin:0;line-height:1.6">Pilih angka yang sama dengan yang tampil di layar laptop.</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">${j.pilihan.map(n => `<button class="btn s" style="min-height:72px;font-size:28px;font-weight:700" data-angka="${n}">${n}</button>`).join('')}</div>
+    <p class="small mut" style="margin:0;line-height:1.6">Setujui hanya kalau laptopnya ada di depan Anda. Laptop itu hanya bisa membuka Blessings Screen, bukan isi akun Anda.</p><button class="btn s w" data-x2>Bukan saya, batalkan</button>`, (sh, close) => {
+    [60, 450].forEach(t => setTimeout(() => sh.querySelector('h2').focus({ preventScroll: true }), t));   // jangan ada angka yang tampak terpilih
+    sh.querySelector('[data-x2]').addEventListener('click', close);
+    sh.querySelectorAll('[data-angka]').forEach(b => b.addEventListener('click', () => busy(b, async () => { try { await api('qr_masuk_izin', { id, angka: +b.dataset.angka }); } catch (e) { setTimeout(close, 1600); throw e; } setTimeout(() => { close(); toast('Laptop sudah masuk dengan akun Anda.', true); }, 500); }, 'Disetujui')));
+  });
+}
+V.laptop = () => {
+  const id = route()[1] || ''; if (!token) { try { sessionStorage.setItem('bh_laptop', id); } catch (e) {} setTimeout(() => go('#/masuk'), 0); return '<div class="skel"></div>'; }
+  setTimeout(() => { go('#/beranda'); setTimeout(() => laptopSheet(id), 350); }, 0); return '<div class="skel"></div>';
+};
+function laptopTertunda() { try { const id = sessionStorage.getItem('bh_laptop'); if (id && token) { sessionStorage.removeItem('bh_laptop'); setTimeout(() => laptopSheet(id), 800); } } catch (e) {} }
+async function scanQr(ibid, laptop) {
   const el = document.createElement('div'); el.className = 'scn'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Scan QR absen');
   el.innerHTML = `<video playsinline muted></video><div class="scf" aria-hidden="true"><i></i></div>
-    <div class="sct"><b>Arahkan ke QR di layar gereja</b><span id="scs">Menyalakan kamera…</span></div>
-    <button class="scx" data-x aria-label="Tutup">${ic('x')}</button><button class="btn s sm scK" data-k>Ketik kode saja</button>`;
+    <div class="sct"><b>${laptop ? 'Arahkan ke QR di laptop' : 'Arahkan ke QR di layar gereja'}</b><span id="scs">Menyalakan kamera…</span></div>
+    <button class="scx" data-x aria-label="Tutup">${ic('x')}</button>${laptop ? '' : '<button class="btn s sm scK" data-k>Ketik kode saja</button>'}`;
   document.body.append(el); trDom(el); requestAnimationFrame(() => el.classList.add('on'));
   let stream = null, stop = false, busyQ = false;
   const pembaca = siapPembaca(); pembaca.catch(() => {});   // disiapkan bersamaan dengan kamera, bukan bergantian
   const close = () => { stop = true; if (stream) stream.getTracks().forEach(t => t.stop()); el.classList.remove('on'); setTimeout(() => el.remove(), 250); };
   el.querySelector('[data-x]').onclick = close;
-  el.querySelector('[data-k]').onclick = () => { close(); kodeAbsen(ibid); };
+  if (!laptop) el.querySelector('[data-k]').onclick = () => { close(); kodeAbsen(ibid); };
   const st = m => { const x = el.querySelector('#scs'); if (x) x.textContent = trStr(m); };
   try {
     stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1280 } }, audio: false });
     if (stop) { stream.getTracks().forEach(t => t.stop()); return; }
-  } catch (e) { st('Kamera tidak bisa dibuka. Izinkan kamera di pengaturan HP, atau ketik kode.'); return; }
+  } catch (e) { st(laptop ? 'Kamera tidak bisa dibuka. Izinkan kamera di pengaturan HP.' : 'Kamera tidak bisa dibuka. Izinkan kamera di pengaturan HP, atau ketik kode.'); return; }
   const v = el.querySelector('video'); v.srcObject = stream; await v.play().catch(() => {});
   st('Mencari QR…');
   let det = null; try { det = await pembaca; } catch (e) { st(e.message); return; }
@@ -3888,12 +3907,13 @@ async function scanQr(ibid) {
         if (det) { const r = await det.detect(v); txt = r[0] && r[0].rawValue; }
         else { const w = 640, h = Math.round(v.videoHeight * w / v.videoWidth) || 480; c.width = w; c.height = h; x.drawImage(v, 0, 0, w, h); const r = jsQR(x.getImageData(0, 0, w, h).data, w, h, { inversionAttempts: 'dontInvert' }); txt = r && r.data; }
       } catch (e) {}
-      const q = txt && bacaQr(txt);
+      const lp = bacaLaptop(txt); if (lp) { busyQ = true; el.classList.add('got'); if (navigator.vibrate) navigator.vibrate(30); close(); laptopSheet(lp); return; }
+      const q = txt && !laptop && bacaQr(txt);
       if (q) {
         busyQ = true; el.classList.add('got'); st('QR terbaca, mencatat…'); if (navigator.vibrate) navigator.vibrate(30);
         try { await checkin({ ibadah_id: q.id, qr: q.token }); close(); return; }
         catch (e) { st(e.message); el.classList.remove('got'); setTimeout(() => { busyQ = false; }, 1800); }
-      } else if (txt) st('Ini bukan QR absen Blessings Hub.');
+      } else if (txt) st(laptop ? 'Ini bukan QR dari Blessings Screen.' : 'Ini bukan QR absen Blessings Hub.');
     }
     setTimeout(tick, 100);
   };
