@@ -63,7 +63,7 @@ button{font:600 15px/1.2 Figtree,"Segoe UI",system-ui,sans-serif;min-height:44px
 'use strict';
 const $=i=>document.getElementById(i),API=(self.BH_CONFIG||{}).API_URL||'',TAYANG=location.hash==='#tayang',tenang=matchMedia('(prefers-reduced-motion: reduce)');
 const baca=k=>{try{return localStorage.getItem(k)}catch(e){return null}},tulis=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-const token=baca('bh_token'),JEDA=6000;
+let token=baca('bh_token');const JEDA=6000;
 // HP tanpa akun diarahkan ke halaman umum, yang juga memperlihatkan langitnya
 if(!token&&!TAYANG&&innerWidth<innerHeight)location.replace('syukur.html#langit');
 if(TAYANG)document.body.classList.add('diam');
@@ -104,11 +104,13 @@ function terap(d){
  const lama=new Set(B.filter(b=>b.id).map(b=>b.id));let n=0;const tunda=()=>awal?null:n++*450;
  d.syukur.filter(s=>!lama.has(s.id)).forEach(s=>{const b=nyala({id:s.id,t:s.t,n:s.n},tunda());if(!awal&&s.t)tahan.push(b)});
  let h=B.filter(b=>b.h).length;for(;h<d.hadir;h++)nyala({h:1},tunda());while(h>d.hadir){B.splice(B.findLastIndex(b=>b.h),1);h--}
- $('jml').textContent=B.length;$('jk').textContent=d.hadir&&d.syukur.length?`bintang: ${d.hadir} hadir, ${d.syukur.length} syukur`:'bintang menyala';awal=false}
+ $('jml').textContent=B.length;$('jk').textContent=d.hadir&&d.syukur.length?token?`bintang: ${d.hadir} hadir, ${d.syukur.length} syukur`:'bintang menyala':'bintang menyala';awal=false}
 async function ambil(){
  let lanjut=JEDA;
- if(!document.hidden)try{const c=new AbortController(),t=setTimeout(()=>c.abort(),20000),r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'langit_data',token}),signal:c.signal}),j=await r.json();clearTimeout(t);
-  if(j.ok){tulis('bh_langit',JSON.stringify({tanggal:j.tanggal,hadir:j.hadir,syukur:j.syukur}));terap(j);$('ket').textContent=''}else{$('ket').textContent=j.relogin?'Masuk dulu di Blessings Hub, lalu buka lagi halaman ini.':j.error||'';lanjut=30000}}
+ if(!document.hidden)try{const c=new AbortController(),t=setTimeout(()=>c.abort(),20000),r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(token?{action:'langit_data',token}:{action:'langit_umum'}),signal:c.signal}),j=await r.json();clearTimeout(t);
+  // Laptop yang masuk lewat QR memakai data umum: jumlah bintang dan ucapan yang sudah disetujui
+  if(j.ok&&!token){const u=j.syukur||[];j.syukur=u.map(x=>({id:'u'+x.i,t:x.t,n:x.n}));j.hadir=Math.max(0,j.bintang-u.length);j.tanggal=new Date(Date.now()+7*36e5).toISOString().slice(0,10)}
+  if(j.ok){tulis('bh_langit',JSON.stringify({tanggal:j.tanggal,hadir:j.hadir,syukur:j.syukur}));terap(j);$('ket').textContent=''}else if(token&&TAYANG){token='';lanjut=500}else{$('ket').textContent=j.relogin?'Masuk dulu di Blessings Hub, lalu buka lagi halaman ini.':j.error||'';lanjut=30000}}
  catch(e){lanjut=10000}   // internet putus: langit tetap jalan dengan data terakhir
  setTimeout(ambil,lanjut)}
 /* ---------- kendali ---------- */
