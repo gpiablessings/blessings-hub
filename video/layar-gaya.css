@@ -1,0 +1,48 @@
+/* Blessings Screen: huruf, gaya lirik, dan animasi. Semua huruf berlisensi terbuka (SIL OFL) */
+@font-face{font-family:"BS Mont";font-weight:800;src:url(huruf/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:"BS Mont";font-weight:900;src:url(huruf/montserrat-latin-900-normal.woff2)}
+@font-face{font-family:"BS Anton";src:url(huruf/anton-latin-400-normal.woff2)}
+@font-face{font-family:"BS Playfair";font-weight:700;src:url(huruf/playfair-display-latin-700-normal.woff2)}
+@font-face{font-family:"BS Playfair";font-style:italic;font-weight:600;src:url(huruf/playfair-display-latin-600-italic.woff2)}
+@font-face{font-family:"BS Titan";src:url(huruf/titan-one-latin-400-normal.woff2)}
+@font-face{font-family:"BS Kuas";src:url(huruf/kaushan-script-latin-400-normal.woff2)}
+.pg .is.lr{padding:5cqh 5cqw}.pg .is.lr.kp{padding-bottom:9cqh}.pg .is.lr.p-bawah{justify-content:flex-end}.pg .is.lr.p-kiri{align-items:flex-start;text-align:left;justify-content:flex-end}
+.pg .fit .ln{display:block;text-wrap:balance}.pg .fit .kt{display:inline-block}.pg .fit{text-wrap:initial}
+.fit[class*=g-]{text-shadow:0 .03em .06em rgba(0,0,0,.45),0 .08em .5em rgba(0,0,0,.55)}
+.fit.g-tegas{font-family:"BS Mont";font-weight:800;line-height:1.16;letter-spacing:-.012em}
+.fit.g-poster{font-family:"BS Anton";font-weight:400;line-height:1.16;text-transform:uppercase;letter-spacing:.012em}
+.fit.g-elegan{font-family:"BS Playfair";font-weight:700;line-height:1.2}
+.fit.g-kuas{font-family:"BS Kuas";font-weight:400;line-height:1.26}
+.fit.g-duet{font-family:"BS Anton";font-weight:400;line-height:1.14;text-transform:uppercase}
+.fit.g-duet .ln:nth-child(odd):not(:last-child){font-family:"BS Playfair";font-style:italic;font-weight:600;font-size:.66em;line-height:1.24;text-transform:none;color:var(--ak)}
+.fit.g-garis{font-family:"BS Anton";font-weight:400;line-height:1.16;text-transform:uppercase;letter-spacing:.02em}
+.fit.g-garis .ln:nth-child(odd):not(:last-child) .kt{color:transparent;-webkit-text-stroke:.022em #fff;text-shadow:none}
+.fit.g-sorot{font-family:"BS Mont";font-weight:800;line-height:1.5;text-shadow:none}
+.fit.g-sorot .ln>span{background:var(--ak);color:#0b1230;padding:.06em .3em .1em;-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:.1em}
+.fit.g-neon{font-family:"BS Mont";font-weight:800;line-height:1.2;color:#fff;text-shadow:0 0 .05em #fff,0 0 .16em var(--ak),0 0 .42em var(--ak),0 0 .9em var(--ak)}
+.fit.g-emas{font-family:"BS Playfair";font-weight:700;line-height:1.2;text-shadow:none;filter:drop-shadow(0 .04em .08em rgba(0,0,0,.6))}
+.fit.g-emas .kt{background:linear-gradient(178deg,#fff8e2 12%,var(--ak) 52%,#fff3cf 74%,var(--ak));-webkit-background-clip:text;background-clip:text;color:transparent;padding:.06em 0 .16em;margin:-.06em 0 -.16em}
+/* animasi per kata dan per baris: --i urutan kata, --jd jeda antar kata */
+.w-kata .kt{animation:wK calc(.55s*var(--kc,1)) cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*var(--jd)*var(--kc,1))}
+.w-ketuk .kt{animation:wT calc(.42s*var(--kc,1)) cubic-bezier(.3,1.7,.5,1) both;animation-delay:calc(var(--i)*var(--jd)*var(--kc,1))}
+.w-kabut .kt{animation:wB calc(.95s*var(--kc,1)) ease both;animation-delay:calc(var(--i)*var(--jd)*var(--kc,1))}
+.w-miring .kt{transform-origin:50% 100%;animation:wM calc(.6s*var(--kc,1)) cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*var(--jd)*var(--kc,1))}
+.w-sapu .ln{animation:wS calc(.7s*var(--kc,1)) cubic-bezier(.3,.8,.2,1) both;animation-delay:calc(var(--b)*110ms*var(--kc,1))}
+.w-jatuh .kt{animation:wJ calc(.75s*var(--kc,1)) cubic-bezier(.3,1.25,.5,1) both;animation-delay:calc(var(--i)*var(--jd)*var(--kc,1))}.w-pantul .kt{animation:wP calc(.9s*var(--kc,1)) linear both;animation-delay:calc(var(--i)*var(--jd)*var(--kc,1))}.w-balik .kt{animation:wL calc(.7s*var(--kc,1)) cubic-bezier(.2,.9,.3,1.1) both;animation-delay:calc(var(--i)*var(--jd)*var(--kc,1))}.w-putar .kt{animation:wU calc(.8s*var(--kc,1)) cubic-bezier(.2,.9,.2,1) both;animation-delay:calc(var(--i)*var(--jd)*var(--kc,1))}.w-terbang .kt{animation:wT2 calc(.8s*var(--kc,1)) cubic-bezier(.12,.8,.2,1) both;animation-delay:calc(var(--i)*var(--jd)*var(--kc,1))}
+@keyframes wJ{from{opacity:0;transform:translateY(-3em) rotate(-14deg)}30%{opacity:1}}@keyframes wP{0%{opacity:0;transform:translateY(2.4em) scale(.8,1.2)}35%{opacity:1;transform:translateY(-.42em) scale(.96,1.06)}55%{transform:translateY(0) scale(1.08,.9)}72%{transform:translateY(-.14em) scale(.99,1.02)}100%{transform:none}}@keyframes wL{from{opacity:0;transform:perspective(7em) rotateY(-110deg)}}@keyframes wU{from{opacity:0;transform:rotate(-200deg) scale(.1)}}@keyframes wT2{from{opacity:0;transform:perspective(6em) translateZ(4.6em)}}
+@keyframes wK{from{opacity:0;transform:translateY(.5em)}}@keyframes wT{from{opacity:0;transform:scale(.4)}}@keyframes wB{from{opacity:0;filter:blur(.24em)}}
+@keyframes wM{from{opacity:0;transform:perspective(6em) rotateX(-80deg)}}@keyframes wS{from{clip-path:inset(-20% 100% -30% -5%);transform:translateX(-.35em)}to{clip-path:inset(-20% -5% -30% -5%)}}
+.hidup .fit{animation:hd 18s ease-out both}@keyframes hd{from{transform:scale(.985)}to{transform:scale(1.035)}}
+.pg .kap{font-family:"BS Mont",var(--sans);font-weight:800;font-size:2.5cqh}
+/* latar */
+.lt canvas,.lt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.lt[data-j=gl]{background:#070d22}.gerak .lt img.zm{animation:zm 40s ease-in-out infinite alternate}@keyframes zm{to{transform:scale(1.14) translate(1.5%,-1.5%)}}
+.lt[data-j=kamera]{background:linear-gradient(160deg,#26324f,#0b1020)}.lt[data-j=kamera]::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(4,8,20,.6))}.lt .km{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:7cqh;font-weight:700;opacity:.55}
+/* operator */
+.atas .b{min-height:42px}.tab{position:sticky;top:-14px;z-index:3;margin:-14px -14px 12px;padding:12px 14px 10px;background:var(--bg)}.tab .sgm button{min-height:40px;font-size:15px}
+.hr{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.hr button{position:relative;min-height:66px;border:2px solid transparent;border-radius:12px;background:#0f1c42;overflow:hidden;padding:6px 6px 20px;color:#fff;text-align:center}.hr button[aria-pressed=true]{border-color:var(--gold)}.hr .fit{font-size:19px;white-space:nowrap}.hr small{position:absolute;left:8px;bottom:3px;font-size:12px;color:var(--mut)}
+.ss{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.ss button{position:relative;aspect-ratio:16/8;border:2px solid transparent;border-radius:12px;overflow:hidden;padding:0;background:#000}.ss button:hover{border-color:var(--line)}.ss button[aria-pressed=true]{border-color:var(--gold)}
+.sek{display:flex;flex-direction:column;gap:10px}.sek>h3{margin:0;font-size:14px;color:var(--soft)}.ak{display:flex;gap:8px;flex-wrap:wrap}.ak button{width:34px;height:34px;border-radius:50%;border:2px solid transparent;outline-offset:2px;padding:0}.ak button[aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--gold)}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;font-weight:600;cursor:pointer}.sw input{width:20px;height:20px;accent-color:var(--gold)}
+.kon .maju{min-height:64px;font-size:20px}.kon .mundur,.kon .tg{min-height:64px}
+.qrk{background:#fff;border-radius:16px;padding:14px;width:220px;height:220px;flex:none}.qrk svg{display:block;width:100%;height:100%}.almt{user-select:all;font:600 15px/1.4 Consolas,monospace;background:#0f1c42;border-radius:10px;padding:10px 12px;overflow-wrap:anywhere}
+.pg .lr.p-kiri .kap{left:5cqw;text-align:left}
