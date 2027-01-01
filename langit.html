@@ -15,23 +15,25 @@
 #layar{position:fixed;inset:0;container-type:size}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .t{text-shadow:0 0 .9em rgba(8,12,34,.95),0 0 .25em rgba(8,12,34,.85)}
-#sambut{position:absolute;left:5%;right:5%;top:19.5cqh;text-align:center;transition:opacity 1.4s ease}
+#sambut{position:absolute;left:5%;right:5%;top:19.5cqh;text-align:center;transition:opacity 1.2s ease 1.7s}
+/* saat ada ucapan, sambutannya memberi tempat: satu layar untuk satu ucapan */
+#layar:has(#kata:not(.pergi)) #sambut,.nutup #sambut{opacity:0;transition:opacity .6s ease}
 #sambut h1{margin:0;font:700 min(14.5cqh,10.4cqw)/1 var(--serif);letter-spacing:-.01em}
 #sambut p{margin:1.4cqh 0 0;font:600 min(6.2cqh,4.4cqw)/1.15 var(--serif);color:#f6dfa6}
-#kata{position:absolute;left:9%;right:9%;top:48cqh;height:25cqh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:opacity .9s ease,transform .9s ease}
-#kata.pergi{opacity:0;transform:translateY(1.2cqh)}
-#kata q{quotes:none;font:italic 600 min(6.4cqh,4.6cqw)/1.16 var(--serif);text-wrap:balance;overflow-wrap:anywhere}
-#kata.pjg q{font-size:min(5.2cqh,3.8cqw)}
-#kata span{margin-top:1.3cqh;font-size:min(3.2cqh,2.4cqw);font-weight:600;color:#f6dfa6}
+#kata::before{content:"";position:absolute;inset:-8cqh -9cqw;z-index:-1;background:radial-gradient(closest-side,rgba(8,12,34,.72) 35%,rgba(8,12,34,.5) 65%,rgba(8,12,34,0))}
+#kata{position:absolute;left:4.5%;right:4.5%;top:6cqh;height:62cqh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:opacity .9s ease,transform .9s ease}
+#kata.pergi{opacity:0;transform:translateY(-1.6cqh)}#kt b{font-weight:inherit;display:inline-block}
+#kata q{quotes:none;font:700 15cqh/1.08 var(--serif);text-wrap:balance;overflow-wrap:anywhere}
+#kata span{margin-top:2.4cqh;font-size:min(6cqh,4.4cqw);font-weight:600;color:#f6dfa6}
 #akhir{position:absolute;left:5%;right:5%;top:53cqh;text-align:center;font:700 min(9.6cqh,6.6cqw)/1.12 var(--serif);opacity:0;transition:opacity 1.8s ease;text-wrap:balance}
 .selesai #akhir{opacity:1}.selesai #sambut{opacity:0}
 footer{position:absolute;left:3.4cqw;right:3.4cqw;bottom:3.4cqh;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:2.4cqw}
-.gr{display:flex;align-items:center;gap:1.5cqw;font-weight:600;font-size:min(3.4cqh,2.3cqw);line-height:1.2}
+.gr{display:flex;align-items:center;gap:1.5cqw;font-weight:600;font-size:min(4cqh,2.7cqw);line-height:1.2}
 .gr span{white-space:nowrap}
 .gr img{height:15cqh;width:auto;filter:drop-shadow(0 0 1.2cqh rgba(8,12,34,.9))}
-.jm{text-align:center;font-weight:600;font-size:min(3.2cqh,2.2cqw);line-height:1.2}
-.jm b{display:block;font:700 min(9.5cqh,6.4cqw)/1 var(--serif);font-variant-numeric:lining-nums;color:#f3cf7c;margin-bottom:.4cqh}
-.qr{display:flex;align-items:center;justify-content:flex-end;gap:1.4cqw;text-align:right;font-weight:600;font-size:min(3.2cqh,2.2cqw);line-height:1.22}
+.jm{text-align:center;font-weight:600;font-size:min(4cqh,2.7cqw);line-height:1.2}
+.jm b{display:block;font:700 min(12cqh,8cqw)/1 var(--serif);font-variant-numeric:lining-nums;color:#f3cf7c;margin-bottom:.4cqh}
+.qr{display:flex;align-items:center;justify-content:flex-end;gap:1.4cqw;text-align:right;font-weight:600;font-size:min(4.2cqh,2.8cqw);line-height:1.2}
 .qr i{flex:none;display:block;width:min(27cqh,19cqw);height:min(27cqh,19cqw);background:#fff;border-radius:1.6cqh;padding:min(1.7cqh,1.2cqw)}.qr svg{display:block;width:100%;height:100%}
 #ket{position:absolute;left:0;right:0;top:1.4cqh;text-align:center;font-size:15px;color:#ffd9b0}
 #alat{position:fixed;right:16px;top:16px;display:flex;gap:8px;opacity:0;transition:opacity .3s}
@@ -40,7 +42,7 @@ button{font:600 15px/1.2 Figtree,"Segoe UI",system-ui,sans-serif;min-height:44px
 :focus-visible{outline:2px solid #ecc878;outline-offset:3px}
 #mulai{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);min-height:64px;padding:14px 32px;border-radius:34px;background:#ecc878;color:#10183a;font-size:18px;border:0}
 .qr span{white-space:nowrap}#akhir{font-variant-numeric:lining-nums}
-@media (max-aspect-ratio:3/2){footer{grid-template-columns:auto 1fr auto;gap:1.6cqw}#jk{white-space:nowrap}}
+@media (max-aspect-ratio:3/2){footer{grid-template-columns:auto 1fr auto;gap:1.2cqw}.gr,.jm,.qr{font-size:2.25cqw}.qr{gap:1cqw}.gr{gap:1cqw}#jk{white-space:nowrap}}
 @media (orientation:portrait){.qr{display:none}footer{grid-template-columns:1fr auto}}
 .diam #mulai,.diam #alat{display:none}
 </style>
@@ -93,8 +95,13 @@ function gambar(now){
  g.globalAlpha=1;g.globalCompositeOperation='source-over'}
 const ukur=new ResizeObserver(()=>{const r=cv.getBoundingClientRect(),d=Math.min(1.5,devicePixelRatio||1);W=cv.width=Math.max(1,Math.round(r.width*d));H=cv.height=Math.max(1,Math.round(r.height*d));gambar(performance.now())});
 /* ---------- ucapan syukur bergantian ---------- */
-function tampil(b){sorot=b;ganti=performance.now();const k=$('kata');k.classList.add('pergi');clearTimeout(tampil.t);tampil.t=setTimeout(()=>{if(akhir||!B.includes(b))return;$('kt').textContent=b.t;$('kn').textContent=b.n;$('kn').hidden=!b.n;k.classList.toggle('pjg',b.t.length>80);k.classList.remove('pergi')},800)}
-function putar(now){requestAnimationFrame(putar);if(document.hidden)return;if(!akhir){const l=B.filter(b=>b.t&&now-b.lahir>2600);if(tahan.length&&now-ganti>3000&&now-tahan[0].lahir>2300)tampil(tahan.shift());else if(l.length&&!tahan.length&&now-ganti>9000){ke=(ke+1)%l.length;if(l[ke]!==sorot||l.length>1)tampil(l[ke]);else ganti=now}}gambar(now)}
+// huruf sebesar mungkin selama muat di layar
+function pas(){const q=$('kt'),k=$('kata'),T=$('layar').clientHeight;let f=Math.min(T*.2,$('layar').clientWidth*.12);for(;f>T*.05;f*=.96){q.style.fontSize=f+'px';if(q.offsetHeight+($('kn').hidden?0:$('kn').offsetHeight+T*.024)<=k.clientHeight&&q.scrollWidth<=k.clientWidth)break}}
+let berturut=0;
+function tampil(b){sorot=b;ganti=performance.now();const k=$('kata');k.classList.add('pergi');clearTimeout(tampil.t);tampil.t=setTimeout(()=>{if(akhir||!B.includes(b))return;kalimat(b.t);$('kn').textContent=b.n;$('kn').hidden=!b.n;pas();k.classList.remove('pergi')},800)}
+// kata demi kata
+function kalimat(t){const q=$('kt');q.textContent='';t.split(' ').forEach((k,i,a)=>{const s=document.createElement('b');s.textContent=k;q.append(s,i<a.length-1?' ':'');if(!tenang.matches)s.animate([{opacity:0,transform:'translateY(.3em)'},{opacity:1,transform:'none'}],{duration:900,delay:150+Math.min(90,1700/a.length)*i,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'})})}
+function putar(now){requestAnimationFrame(putar);if(document.hidden)return;if(!akhir){const l=B.filter(b=>b.t&&now-b.lahir>2600);if(tahan.length&&now-ganti>3000&&now-tahan[0].lahir>2300)tampil(tahan.shift());else if(l.length&&!tahan.length&&now-ganti>9000){if(sorot&&++berturut>=Math.min(4,l.length)){berturut=0;sorot=null;$('kata').classList.add('pergi');ganti=now}else{ke=(ke+1)%l.length;tampil(l[ke])}}}gambar(now)}
 /* ---------- data dari server ---------- */
 let awal=true;
 function terap(d){
@@ -114,7 +121,7 @@ async function ambil(){
  catch(e){lanjut=10000}   // internet putus: langit tetap jalan dengan data terakhir
  setTimeout(ambil,lanjut)}
 /* ---------- kendali ---------- */
-function penutup(v){if(!!akhir===v)return;akhir=v?performance.now():0;clearTimeout(penutup.t);if(v){sorot=null;clearTimeout(tampil.t);$('kata').classList.add('pergi');penutup.t=setTimeout(()=>document.body.classList.add('selesai'),tenang.matches?0:2600)}else{document.body.classList.remove('selesai');ganti=performance.now()-7000}$('tutupan').textContent=v?'Kembali ke sambutan (S)':'Penutup salib (S)'}
+function penutup(v){if(!!akhir===v)return;akhir=v?performance.now():0;document.body.classList.toggle('nutup',!!v);clearTimeout(penutup.t);if(v){sorot=null;clearTimeout(tampil.t);$('kata').classList.add('pergi');penutup.t=setTimeout(()=>document.body.classList.add('selesai'),tenang.matches?0:2600)}else{document.body.classList.remove('selesai');ganti=performance.now()-7000}$('tutupan').textContent=v?'Kembali ke sambutan (S)':'Penutup salib (S)'}
 $('tutupan').onclick=()=>penutup(!akhir);
 const layarPenuh=()=>{document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{});$('mulai').hidden=true;jaga()};
 $('mulai').onclick=$('penuh').onclick=layarPenuh;

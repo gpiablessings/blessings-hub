@@ -790,7 +790,7 @@ select[name=kelamin]~.pkc [data-v=""]{display:none}
 <script>
 'use strict';
 const CFG = self.BH_CONFIG || {};
-const VERSION = '0.54.1';
+const VERSION = '0.57.0';
 const $ = s => document.querySelector(s);
 const app = $('#app');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -2364,11 +2364,45 @@ P_.syukur = () => {
   const l = syD ? syD[sySaring] : [], tb = (id, st, n, k) => `<button class="btn s" data-act="syatur" data-id="${esc(id)}" data-st="${st}" data-kata="${k}" style="flex:1">${n}</button>`;
   return `<header style="display:flex;flex-direction:column;gap:6px"><h1>Langit Syukur</h1><span class="small mut">Bintangnya langsung menyala. Tulisannya tampil setelah disetujui.</span></header>
     <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn p" data-act="sybagi" style="flex:1">${ic('share')}Bagikan link</button><a class="btn s" href="langit.html" target="_blank" rel="noopener" style="flex:1">${ic('expand')}Buka di proyektor</a></div>
-    ${syD ? `<div class="card" style="padding:4px 16px"><button type="button" class="sw" role="switch" aria-checked="${syD.beranda !== false}" data-act="syberanda"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><b style="font-size:15px">Tampilkan di Beranda</b><span class="xs mut">Muncul 1 Desember sampai 10 Januari</span></span><span class="k"></span></button></div>` : ''}
+    ${syD ? `<div class="card" style="padding:4px 16px"><button type="button" class="sw" role="switch" aria-checked="${syD.beranda !== false}" data-act="syberanda"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><b style="font-size:15px">Tampilkan di Beranda</b><span class="xs mut">Muncul 1 Desember sampai 10 Januari</span></span><span class="k"></span></button></div><button type="button" class="card pad" data-act="syemas" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit"><span class="gold">${ic('star')}</span><span style="flex:1;display:flex;flex-direction:column;gap:2px"><b style="font-size:15px">Ayat emas ${esc(syD.emasTh || '')}</b><span class="xs mut">${syD.emas ? syD.emas.split('\n').length + ' ayat siap dibagikan' : 'Belum ada ayat. Ketuk untuk mengisi.'}</span></span>${ic('chev')}</button>` : ''}
     <div class="chips" role="group" aria-label="Status">${[['baru', 'Belum dibaca'], ['tampil', 'Tampil'], ['simpan', 'Tidak ditampilkan']].map(([k, n]) => `<button class="chip" data-act="sysaring" data-k="${k}" aria-pressed="${sySaring === k}">${n}${syD ? ` (${syD[k].length})` : ''}</button>`).join('')}</div>
     ${!syD ? `<div class="card empty">${syEr ? esc(syEr) : 'Memuat…'}</div>${syEr ? '<button class="btn s w" data-act="symuat">Coba lagi</button>' : ''}` : l.length ? `${sySaring === 'baru' && l.length > 1 ? `<button class="btn s w" data-act="sysemua">Setujui semua (${l.length})</button>` : ''}
     ${l.map(x => `<article class="card pad" style="display:flex;flex-direction:column;gap:12px"><p style="margin:0;font-size:17px;line-height:1.5;overflow-wrap:anywhere" data-raw>${esc(x.t)}</p><span class="small mut"><span data-raw>${esc(x.n || 'Tanpa nama')}</span> · ${esc(dShort(x.waktu.slice(0, 10)))}</span><div style="display:flex;gap:10px">${x && sySaring !== 'simpan' ? tb(x.id, 'simpan', 'Jangan tampilkan', 'Tidak ditampilkan') : ''}${sySaring !== 'tampil' ? tb(x.id, 'tampil', 'Tampilkan', 'Tulisannya tampil di layar').replace('btn s', 'btn p') : ''}</div></article>`).join('')}` : `<div class="card empty">${sySaring === 'baru' ? 'Semua sudah dibaca.' : 'Belum ada tulisan di bagian ini.'}</div>`}`;
 };
+/* ---------- ayat emas: daftar ayat yang dibagikan setelah menyalakan bintang ---------- */
+// Hanya rujukannya. Isi ayat ditempel sendiri dari halaman Alkitab TB. Nomor Mazmur mengikuti label alkitab.mobi, lalu disesuaikan ke nomor TB cetak
+const EMAS_REF = ['Yosua 1:9;Ulangan 31:8;Mazmur 16:8;Mazmur 23:6;Mazmur 27:1;Mazmur 28:7;Mazmur 34:8;Mazmur 37:5;Mazmur 46:1;Mazmur 55:22;Mazmur 84:11;Mazmur 90:12;Mazmur 103:2;Mazmur 118:24;Mazmur 119:105;Mazmur 121:2;Mazmur 121:8',
+  'Mazmur 126:5;Mazmur 138:8;Amsal 3:5;Amsal 3:6;Amsal 16:3;Amsal 18:10;Yesaya 26:3;Yesaya 40:31;Yesaya 41:10;Yesaya 43:19;Yesaya 54:10;Yesaya 60:1;Yeremia 17:7;Yeremia 29:11;Yeremia 33:3;Nahum 1:7;Zefanya 3:17',
+  'Matius 6:33;Matius 11:28;Yohanes 14:27;Yohanes 15:5;Yohanes 16:33;Roma 8:28;Roma 12:12;Roma 15:13;1Korintus 15:58;2Korintus 5:17;2Korintus 12:9;Galatia 6:9;Filipi 1:6;Filipi 4:6;Filipi 4:13;Filipi 4:19;Kolose 3:23;1Tesalonika 5:18;2Timotius 1:7;Ibrani 10:23;Ibrani 13:8;1Petrus 5:7'];
+const emasUrl = g => 'https://alkitab.mobi/tb/passage/' + g.replace(/ /g, '+');
+// Membaca tempelan apa pun: "Rujukan | isi", satu baris "Yosua 1:9 isi", atau salinan satu halaman penuh
+function emasBaca(t) {
+  const mau = EMAS_REF.join(';').split(';').map(r => r.replace(/^([123])(?=[A-Z])/, '$1 ')), buku = [...new Set(mau.map(r => r.replace(/ \d+:\d+$/, '')))], out = new Map(); let pos = 0, kini = '';
+  const rapi = (r, s) => { s = s.replace(/\s+/g, ' ').trim(); for (let i = 0; i < 4; i++) { const m = s.match(/^\(\d+[-:]\d+\)\s*/); if (m) { const n = m[0].match(/(\d+)[-:](\d+)/); if (/^Mazmur/.test(r)) r = 'Mazmur ' + n[1] + ':' + n[2]; s = s.slice(m[0].length); } s = s.replace(/^[|\]\[–—-]+\s*/, '').replace(/^\d+:\d+\]?\s*/, '').replace(/^\d{1,3}\s+(?=\D)/, ''); } if (s.length >= 15 && s.length <= 300 && /[a-z]{3}/.test(s)) out.set(r, s); };
+  for (const baris of String(t || '').replace(/\u00a0/g, ' ').split(/\r?\n/)) {
+    const b = baris.trim(); if (!b) continue; const p = b.indexOf('|');
+    if (p > 2 && /\d+:\d+/.test(b.slice(0, p))) { const r = (ayatCari(b.slice(0, p) + ' ')[0] || {}).ref; if (r) { rapi(r, b.slice(p + 1)); kini = ''; continue; } }
+    const a = b.match(/^((?:[123]\s?)?[A-Z][a-z]+(?:[ -][A-Za-z]+)?)\s+(\d{1,3}):(\d{1,3})\b/), nm = a && a[1].replace(/^([123])\s?/, '$1 ');
+    if (a && buku.indexOf(nm) >= 0) { const r = nm + ' ' + a[2] + ':' + a[3], s = b.slice(a[0].length); if (/^\s*[;,]/.test(s)) continue; kini = r; const k = mau.indexOf(r); if (k >= 0) pos = k; if (s.trim().length > 14) { rapi(r, s); kini = ''; } continue; }
+    const c = b.match(/^\[?(\d{1,3}):(\d{1,3})\]?\s*/);
+    if (c) { const ps = c[1] + ':' + c[2]; if (!kini || !kini.endsWith(' ' + ps)) { let k = -1; for (let i = 0; i < mau.length; i++) { const q = (pos + i) % mau.length; if (mau[q].endsWith(' ' + ps)) { k = q; break; } } if (k < 0) { kini = ''; continue; } kini = mau[k]; pos = k; } const s = b.slice(c[0].length); if (s.trim().length > 14) { rapi(kini, s); kini = ''; } continue; }
+    if (kini && b.length > 14) { rapi(kini, b); kini = ''; }
+  }
+  return [...out].map(([r, s]) => r + ' | ' + s);
+}
+function emasAtur() {
+  const punya = String((syD && syD.emas) || '').split('\n').filter(Boolean);
+  sheet(`<h2>Ayat emas ${esc(syD.emasTh)}</h2><p class="mut" style="margin:0">Setiap orang yang menyalakan bintang mendapat satu ayat. Isinya dari Alkitab TB.</p>
+    <div style="display:flex;flex-direction:column;gap:10px"><b>1. Buka, pilih semua, lalu salin</b><div style="display:flex;gap:10px;flex-wrap:wrap">${EMAS_REF.map((g, i) => `<a class="btn s" style="flex:1" href="${esc(emasUrl(g))}" target="_blank" rel="noopener">Bagian ${i + 1}</a>`).join('')}</div></div>
+    <label class="f"><span>2. Tempel di sini, satu bagian demi satu bagian</span><textarea class="in" name="tempel" rows="3" placeholder="Tempel seluruh halaman, nanti dirapikan sendiri"></textarea></label>
+    <label class="f"><span>3. Baca lagi (<span data-jml></span>)</span><textarea class="in" name="hasil" rows="9" data-raw placeholder="Rujukan | isi ayat"></textarea></label>
+    <span class="hint">Satu ayat per baris. Baris boleh diubah, dihapus, atau ditambah. Kalau dikosongkan, ayat emas tidak dibagikan.</span><button class="btn p w" data-save>Simpan ayat</button>`, (sh, close) => {
+    const t = sh.querySelector('[name=tempel]'), h = sh.querySelector('[name=hasil]'), j = sh.querySelector('[data-jml]'), baris = () => h.value.split('\n').filter(l => /\S\s*\|\s*\S/.test(l)), hit = () => j.textContent = baris().length + ' ayat';
+    h.value = punya.join('\n'); hit(); h.addEventListener('input', hit);
+    t.addEventListener('input', () => { if (t.value.trim().length < 20) return; const l = emasBaca(t.value); if (!l.length) { toast('Ayatnya belum terbaca. Salin seluruh halaman, lalu tempel lagi.'); return; } const m = new Map(baris().concat(l).map(x => [x.split('|')[0].trim(), x.trim()])); const n = m.size - baris().length; h.value = [...m.values()].join('\n'); t.value = ''; hit(); toast(n > 0 ? n + ' ayat ditambahkan' : 'Ayatnya diperbarui', true); });
+    sh.querySelector('[data-save]').addEventListener('click', e => busy(e.currentTarget, async () => { syTerima(await api('emas_simpan', { ayat: baris().join('\n') })); setTimeout(() => { close(); render(); }, 700); }, 'Ayat tersimpan'));
+  });
+}
 function ksDetail(id) {
   const x = (D.kesaksianSemua || []).filter(y => y.id === id)[0]; if (!x) return; const ib = D.ibadah || [], und = x.status === 'undang' || x.status === 'siap';
   sheet(`<h2 data-raw>${esc(x.judul)}</h2><span class="small mut"><span data-raw>${esc(x.dari.lengkap || x.dari.nama)}</span>, ${esc(dLong(x.waktu.slice(0, 10)))}</span>
@@ -4570,6 +4604,7 @@ document.addEventListener('click', async e => {
   else if (act === 'syberanda') { const v = syD.beranda === false; t.disabled = true; api('syukur_beranda', { nyala: v }).then(() => { syD.beranda = v; render(); toast(v ? 'Tampil di Beranda' : 'Disembunyikan dari Beranda', true); return api('data').then(setData); }).catch(e => { t.disabled = false; toast(e.message); }); }
   else if (act === 'symuat') { syEr = ''; syAmbil(); render(); }
   else if (act === 'syatur') { t.disabled = true; syAtur([t.dataset.id], t.dataset.st, t.dataset.kata); }
+  else if (act === 'syemas') emasAtur();
   else if (act === 'sysemua') { const ids = syD.baru.map(x => x.id); sheet(`<h2>Setujui ${ids.length} tulisan?</h2><p class="mut" style="margin:0">Pastikan semuanya sudah dibaca. Tulisan dan namanya akan tampil di layar gereja dan di halaman Langit Syukur, yang bisa dibuka siapa saja.</p><button class="btn p w" data-save>Setujui semua</button>`, (sh, close) => sh.querySelector('[data-save]').addEventListener('click', e => busy(e.currentTarget, async () => { syTerima(await api('syukur_atur', { ids, status: 'tampil' })); setTimeout(() => { close(); render(); }, 700); }, 'Disetujui'))); }
   else if (act === 'sybagi') { const teks = 'Apa saja kebaikan Tuhan Yesus yang Anda rasakan tahun ini? Mari berbagi ucapan syukur di Langit Syukur.', url = syLink(); if (navigator.share) navigator.share({ title: 'Langit Syukur', text: teks, url }).catch(() => {}); else navigator.clipboard.writeText(teks + '\n' + url).then(() => toast('Teks dan link disalin. Tempel di WhatsApp.', true)).catch(() => toast(url)); }
   else if (act === 'kssaring') { ksSaring = t.dataset.k; render(); }
