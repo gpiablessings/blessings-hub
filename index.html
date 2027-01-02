@@ -180,20 +180,22 @@ body.lptbuka:not(.bacalirik) #app{padding-bottom:calc(env(safe-area-inset-bottom
 @media (min-width:1024px){body.bacalirik .side{z-index:1}body.bacalirik.scrolled .topnav::before{opacity:0}.lirik{max-width:820px}.lbk{display:none!important}.lbar{position:static;margin:0;padding:0}.lbar::before{display:none}.lj h1{font-size:28px}}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 @media (min-width:1024px){.wide.khw{grid-template-columns:auto minmax(0,1fr);gap:40px}.khw .vid.tegak{width:calc((100vh - 230px)*9/16);min-width:260px}.wide.khw.datar{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}}
-.rcard.tegak{width:42%;max-width:180px}.rcard.tegak .rmed{aspect-ratio:9/16}.rcard.tegak .rmed .pfg{width:100%;height:100%;object-fit:cover}
-@media (min-width:900px){.rails>.rcard.tegak{width:auto;max-width:none}}
-.klw{position:fixed;inset:0;z-index:45;background:#05070f;color:#fff;--kt:env(safe-area-inset-top,0px);--kb:env(safe-area-inset-bottom,0px);--kw:min(100vw,calc((100dvh - var(--kt))*9/16))}
+.rcard.tegak{width:46%;max-width:200px}.rcard.tegak .rmed{aspect-ratio:9/16}.rcard.tegak .rmed .pfg{width:100%;height:100%;object-fit:cover}
+.klw{position:fixed;inset:0;z-index:45;background:#05070f;color:#fff;overflow:hidden;--ar:1.7778;--vw:100vw;--vh:100dvh;--kt:env(safe-area-inset-top,0px);--kb:env(safe-area-inset-bottom,0px);--kg:0px}
+.klw,.kls{--kw:min(calc(var(--vw) - var(--kg)),calc((var(--vh) - var(--kt))/var(--ar)));--vt:var(--kt)}.klw.lan,.kls.lan{--vt:max(0px,calc((var(--vh) - var(--kw)*var(--ar))/2 - var(--kl,28px)))}
+.kla{position:absolute;inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px);filter:blur(12px) brightness(.82);pointer-events:none}
 .klf{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:none;outline:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .klf::-webkit-scrollbar{display:none}
 body.klipon{overflow:hidden}body.klipon #chead,body.klipon .topnav,body.klipon .side,body.klipon .bkw{display:none!important}
 .kls{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden}
-.klp,.klm,.klv{position:absolute;left:calc(50% - var(--kw)/2);width:var(--kw);height:calc(var(--kw)*16/9);border:0;background:#000;object-fit:cover}
-.klp{top:var(--kt);overflow:hidden}.klp img{width:100%;height:100%;object-fit:cover;display:block}
-.klm,.klv{margin-top:var(--kt);opacity:0;pointer-events:none}.klm.on,.klv.on{opacity:1}.klv.tekan{pointer-events:auto}
-.kls::after{content:"";position:absolute;z-index:2;left:calc(50% - var(--kw)/2);width:var(--kw);bottom:0;height:200px;background:linear-gradient(transparent,rgba(5,7,15,.5) 45%,rgba(5,7,15,.92));pointer-events:none}
-.kls1{position:absolute;z-index:5;top:calc(var(--kt) + 12px);right:calc(50% - var(--kw)/2 + 66px)}.kli{position:absolute;z-index:3;left:calc(50% - var(--kw)/2 + 18px);width:calc(var(--kw) - 100px);bottom:calc(var(--kb) + 26px);display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.klp,.klm,.klv{position:absolute;left:calc(50% - var(--kw)/2);width:var(--kw);height:calc(var(--kw)*var(--ar));border:0;object-fit:cover}
+.klp{top:var(--vt);overflow:hidden}.klp img{width:100%;height:100%;object-fit:cover;display:block}
+.kls.main .klp{opacity:0}.klm,.klv{margin-top:var(--vt);opacity:0;pointer-events:none}.klm.on,.klv.on{opacity:1}.klv.tekan{pointer-events:auto}
+@media (max-width:699px){.klw:not(.lan) .klm,.kls:not(.lan) .klp{-webkit-mask-image:linear-gradient(transparent,#000 18px,#000 calc(100% - 46px),transparent);mask-image:linear-gradient(transparent,#000 18px,#000 calc(100% - 46px),transparent)}}
+.kls::after{content:"";position:absolute;z-index:2;left:calc(50% - var(--kw)/2);width:var(--kw);bottom:0;height:210px;background:linear-gradient(transparent,rgba(5,7,15,.34) 45%,rgba(5,7,15,.72));pointer-events:none}.kls.lan::after{left:0;width:100%}
+.kls1{position:absolute;z-index:5;top:calc(var(--kt) + 12px);right:calc(50% - var(--kw)/2 + 66px)}.kli{position:absolute;z-index:3;left:calc(50% - var(--kw)/2 + 18px);width:calc(var(--kw) - 100px);bottom:calc(var(--kb) + 42px);display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
 .kli b{font-size:16px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.kli span{font-size:13px;color:rgba(255,255,255,.8)}.kli a{font-size:13px;font-weight:700;color:#e6cf98;padding:8px 0 2px}
-.klk{position:absolute;z-index:4;right:calc(50% - var(--kw)/2 + 12px);bottom:calc(var(--kb) + 20px);display:flex;flex-direction:column;gap:10px}
+.klk{position:absolute;z-index:4;right:calc(50% - var(--kw)/2 + 12px);bottom:calc(var(--kb) + 46px);display:flex;flex-direction:column;gap:10px}
 .klk button,.klx,.kls1{width:46px;height:46px;border-radius:50%;border:0;padding:0;display:flex;align-items:center;justify-content:center;color:#fff;background:rgba(10,14,28,.5)}.klk .i,.klx .i,.kls1 .i{width:22px;height:22px}.klk [data-kb] .i{width:25px;height:25px}
 .klk .ang{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:46px;font-size:12px;font-weight:700;line-height:15px;text-shadow:0 1px 5px rgba(0,0,0,.8);font-variant-numeric:tabular-nums}.klk .ang span{min-height:15px}
 .klk [aria-pressed=true][data-kb=suka] .i{fill:#ff4d6d;stroke:#ff4d6d}.klk .detak .i{animation:kldt .32s var(--ease)}@keyframes kldt{40%{transform:scale(1.35)}}
@@ -205,13 +207,18 @@ body.klipon .scrim{z-index:60}body.klipon .sheet{z-index:61}body.klipon .toast{z
 .kmt{display:flex;gap:10px;align-items:flex-end}.kmt textarea.in{flex:1;min-width:0;min-height:48px;height:50px;max-height:120px;resize:none;border-radius:24px;padding:12px 18px;font-size:16px;line-height:1.4}.kmt button{flex:none;width:48px;height:48px;border-radius:50%;padding:0;min-height:0}
 .klk .dsk{display:none}.klk button:disabled{opacity:.35}
 .klx{position:absolute;z-index:5;top:calc(var(--kt) + 12px);right:calc(50% - var(--kw)/2 + 12px)}
-.klg{position:absolute;z-index:5;left:calc(50% - var(--kw)/2);width:var(--kw);bottom:max(calc(var(--kb) - 14px),0px);height:22px;touch-action:none;cursor:pointer}
-.klg::before,.klg i{content:'';position:absolute;left:0;bottom:8px;height:3px;border-radius:2px}.klg::before{right:0;background:rgba(255,255,255,.22)}.klg i{width:0;background:#fff}.klg.seret::before,.klg.seret i{height:6px}
+.klg{position:absolute;z-index:5;left:calc(50% - var(--kw)/2 + 16px);width:calc(var(--kw) - 32px);bottom:var(--kb);height:44px;touch-action:none;cursor:pointer;outline-offset:-6px}
+.klg::before,.klg i{content:'';position:absolute;left:0;bottom:18px;height:4px;border-radius:2px;transition:height .15s,bottom .15s}.klg::before{right:0;background:rgba(255,255,255,.3)}.klg i{width:0;background:#fff}.klg i::after{content:'';position:absolute;right:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.45);transition:transform .15s}.klg.seret::before,.klg.seret i{height:8px;bottom:16px;border-radius:4px}.klg.seret i::after{transform:scale(1.5)}
+.klt{position:absolute;z-index:5;left:0;right:0;bottom:calc(var(--kb) + 62px);text-align:center;font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;text-shadow:0 2px 12px rgba(0,0,0,.7);opacity:0;pointer-events:none;transition:opacity .15s}.klt span{opacity:.6}.klw.geser .klt{opacity:1}.kli,.klk{transition:opacity .15s}.klw.geser .kli,.klw.geser .klk,.klw.geser .klj,.klw.geser .klo,.klw.geser .kll{opacity:0}
+.kll{position:absolute;z-index:5;left:50%;top:calc(var(--vt) + var(--kw)*var(--ar) + 16px);transform:translateX(-50%);min-height:44px;padding:0 18px;border:0;border-radius:22px;background:rgba(10,14,28,.55);color:#fff;font-size:14px;font-weight:700;display:none;align-items:center;gap:8px;white-space:nowrap}.kll .i{width:20px;height:20px}
+@media (max-width:699px) and (orientation:portrait){.klw.lan .kll{display:flex}}
+.klw.miring{inset:auto;left:50%;top:50%;width:100dvh;height:100vw;--vw:100dvh;--vh:100vw;--kt:0px;--kb:0px;--kl:0px;transform:translate(-50%,-50%) rotate(90deg)}.klw.miring .klf{overflow:hidden}.klw.miring .kls>.kli,.klw.miring .klk,.klw.miring .kll,.klw.miring .kls1{display:none}.klw.miring .klx{top:14px;right:calc(14px + env(safe-area-inset-bottom,0px))}.klw.miring .klg{left:60px;width:calc(100% - 120px);bottom:6px}.klw.miring .kls::after{height:90px}.klw.miring .klp,.klw.miring .klm{border-radius:0}
 .klj{position:absolute;z-index:4;left:50%;top:44%;width:76px;height:76px;margin:-38px;border-radius:50%;background:rgba(10,14,28,.5);display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(1.25);transition:opacity .18s,transform .18s var(--ease);pointer-events:none}.klj .i{width:34px;height:34px}.klw.jeda .klj{opacity:1;transform:none}
 .klo{position:absolute;z-index:4;left:50%;top:44%;width:38px;height:38px;margin:-19px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;opacity:0;pointer-events:none}.klw.muat .klo{opacity:1;transition:opacity .2s .35s;animation:klo .9s linear infinite}@keyframes klo{to{transform:rotate(360deg)}}
 .klq{position:absolute;z-index:5;left:50%;bottom:calc(var(--kb) + 128px);transform:translateX(-50%);min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#fff;color:#0b1230;font-size:14px;font-weight:700;display:none;align-items:center;gap:8px;white-space:nowrap}.klw.diam .klq{display:flex}.klq .i{width:18px;height:18px}
 .kle{position:absolute;z-index:3;left:calc(50% - var(--kw)/2 + 32px);width:calc(var(--kw) - 64px);top:40%;margin:0;padding:14px 16px;border-radius:16px;background:rgba(5,7,15,.78);box-sizing:border-box;text-align:center;font-size:15px;line-height:1.5;display:none}.kls.gagal .kle{display:block}
-@media (min-width:700px){.klw{--kt:16px;--kw:min(100vw,calc((100dvh - 32px)*9/16))}.klk .dsk{display:flex}.klp,.klm,.klv{border-radius:18px}.klk{right:calc(50% - var(--kw)/2 - 66px);bottom:24px}.klx{top:20px;right:24px}.kls1{top:20px;right:80px}.klk button,.klx,.kls1{background:rgba(255,255,255,.12)}.klg{bottom:8px;left:calc(50% - var(--kw)/2 + 14px);width:calc(var(--kw) - 28px)}.kli{bottom:44px;width:calc(var(--kw) - 36px)}}
+@media (min-width:700px){.klw{--kt:16px;--kl:0px;--kg:0px}.klw.lan,.kls.lan{--kg:200px}.klw,.kls{--kw:min(calc(var(--vw) - var(--kg)),calc((var(--vh) - 32px)/var(--ar)))}.klk .dsk{display:flex}.klp,.klm,.klv{border-radius:18px}.kla{filter:blur(30px) brightness(.45)}.klk{right:calc(50% - var(--kw)/2 - 66px);bottom:24px}.klx{top:20px;right:24px}.kls1{top:20px;right:80px}.klk button,.klx,.kls1{background:rgba(255,255,255,.12)}.klg{bottom:calc(var(--vh) - var(--vt) - var(--kw)*var(--ar));left:calc(50% - var(--kw)/2 + 18px);width:calc(var(--kw) - 36px)}.kls::after,.kls.lan::after{left:calc(50% - var(--kw)/2);width:var(--kw);bottom:calc(var(--vh) - var(--vt) - var(--kw)*var(--ar));border-radius:0 0 18px 18px}.kli{bottom:calc(var(--vh) - var(--vt) - var(--kw)*var(--ar) + 44px);width:calc(var(--kw) - 36px)}}
+@media (min-width:700px) and (max-height:500px){.klw,.kls{--kw:min(100vw,calc(100dvh/var(--ar)))}.klw{--kt:0px;--kl:0px}.klp,.klm,.klv{border-radius:0}.klk{right:14px}.klw.lan .kli,.klw.lan .klk,.klk .dsk{display:none}.kls.lan .kli{display:none}}
 @media (prefers-reduced-motion:reduce){.klo{animation-duration:2.4s}.klj{transition:none}.klk .detak .i{animation:none}.klhati{animation-name:klhati0}@keyframes klhati0{0%,60%{opacity:1}100%{opacity:0}}}
 .ayt{position:relative;display:inline;padding:0;border:0;background:none;font:inherit;font-weight:600;color:var(--gold);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:4px;cursor:pointer}
 .ayt::after{content:'';position:absolute;inset:-9px -4px}
@@ -578,13 +585,6 @@ details[open] summary::after{transform:rotate(225deg) translateY(-2px)}
 /* judul halaman: huruf berkait besar */
 h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.05;letter-spacing:0}
 /* tombol akun / masuk di kanan atas */
-.iosh{position:fixed;inset:0;z-index:75;background:rgba(5,8,21,.55);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 16px calc(env(safe-area-inset-bottom,0px) + 12px);opacity:0;transition:opacity .25s var(--ease)}
-.iosh.on{opacity:1}
-.iosc{position:relative;width:100%;max-width:420px;padding:20px 52px 20px 20px;border-radius:22px;background:var(--surface);border:1px solid rgba(var(--o),.2);box-shadow:0 20px 50px -10px #000a;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.5;color:var(--soft)}
-.iosc b{font-size:16px;color:var(--ink);line-height:1.45}.iosc b svg.i{width:20px;height:20px;vertical-align:-4px;color:var(--gold)}
-.iosc .x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(var(--o),.08);color:var(--mut);display:flex;align-items:center;justify-content:center}
-.iosa{color:var(--gold);margin-top:6px;animation:nudge 1.2s var(--ease) infinite}
-.iosa svg.i{width:30px;height:30px}
 @keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 .scn{position:fixed;inset:0;z-index:85;background:#000;opacity:0;transition:opacity .25s var(--ease)}
 .scn.on{opacity:1}
@@ -674,10 +674,9 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.05;lett
 @keyframes vtOutL{to{opacity:0;transform:translateX(-36px)}}@keyframes vtOutR{to{opacity:0;transform:translateX(36px)}}
 @keyframes vtInR{from{opacity:0;transform:translateX(44px)}}@keyframes vtInL{from{opacity:0;transform:translateX(-44px)}}
 /* ---------- layar pembuka: logo di tengah, lalu terbang ke kiri atas ---------- */
-#gate{position:fixed;inset:0;z-index:38;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px 28px calc(28px + env(safe-area-inset-bottom,0px));text-align:center;background:var(--bg,#0a1230);overflow:auto}
-#gate img{width:92px;height:auto}#gate h1{font-size:30px;margin:6px 0 0}#gate p{margin:0;max-width:340px;line-height:1.6;color:var(--soft)}
-#gate ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;max-width:340px;text-align:left;width:100%}
-#gate li{display:flex;gap:12px;align-items:flex-start;line-height:1.5;font-size:15px}#gate li b.n{flex:none;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(var(--g),0.18);color:var(--gold);font-size:13px}
+#gate{position:fixed;inset:0;z-index:38;display:flex;flex-direction:column;align-items:center;gap:14px;padding:calc(28px + env(safe-area-inset-top,0px)) 24px calc(24px + env(safe-area-inset-bottom,0px));text-align:center;background:var(--bg,#0a1230);overflow:auto}#gate::before,#gate::after{content:"";margin:auto}
+#gate>img{width:76px;height:auto}#gate h1{font-size:30px;margin:0}#gate p{margin:0;max-width:340px;line-height:1.55;color:var(--soft)}
+.lp{margin:4px 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;max-width:360px;width:100%;text-align:left}.lp li{display:flex;gap:14px;align-items:center;line-height:1.4;font-size:16px;color:var(--ink)}.lp svg.g{flex:none;width:116px;height:74px;border-radius:14px;display:block;background:#dfe5f3}.lp small{display:block;margin-top:3px;font-size:13.5px;line-height:1.45;color:var(--soft)}.lp li>span b{font-weight:700}
 #gate .btn{width:100%;max-width:340px}#gate .lanjut{background:none;border:0;color:var(--mut);text-decoration:underline;padding:10px;min-height:44px;font-size:14px}
 #splash{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 #splash::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 80% 40% at 90% 0%,#3b5bb355,transparent 70%),linear-gradient(178deg,#0b1533,#13284f 55%,#0e1d3d);transition:opacity .55s ease}
@@ -747,13 +746,32 @@ details.inf>summary::after{content:'';position:absolute;inset:-10px;width:auto;h
 details.inf[open]>summary::after{transform:none}
 details.inf[open]>summary{background:rgba(var(--g),.16);border-color:rgba(var(--g),.5)}
 details.inf>summary~*{display:block;margin-top:8px}
+/* Poster bergerak */
+[data-gerak]>video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .5s;pointer-events:none}[data-gerak]>video.on{opacity:1}.rails .rmed[data-gerak]>video{transform:scale(var(--rz,1))}
+.gvd .gvs video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* Arti logo */
+.alg{position:relative;width:172px;aspect-ratio:407/640;margin:0 auto}.alw{border-radius:24px;padding:26px 20px;background:radial-gradient(90% 70% at 50% 20%,#24398a,#0d1a4a)}.alg img{position:absolute;inset:0;width:100%;height:100%}.alg .rd{opacity:.2}.alg .tr{transition:opacity .3s;opacity:0}.alg .tr.on{opacity:1}.alg button{position:absolute;left:0;width:100%;padding:0;border:0;background:none;border-radius:10px}
+.alt{min-height:92px;display:flex;flex-direction:column;gap:5px;text-align:center}.alt b{font-size:20px}.alt span{font-size:16px;line-height:1.5;color:var(--soft)}
+.alr{display:flex;flex-direction:column;gap:12px}.alr div{display:flex;gap:14px;align-items:center;font-size:15px;line-height:1.45;color:var(--soft)}.alr i{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid rgba(var(--o),.22)}.alr b{color:var(--ink)}
+/* Rak video. Khotbah: gambar di atas, keterangan di bawah. Short Bless: poster tegak, judul menyatu di gambarnya */
+.vr .rplay{left:auto;top:auto;right:10px;bottom:10px;width:36px;height:36px;z-index:2;transition:transform .2s var(--ease),background .2s}.vr .rplay svg.i{width:20px;height:20px}
+.vr .rt>span{white-space:normal}
+.rcard.tegak .rmed::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,21,0) 62%,rgba(5,8,21,.55) 79%,rgba(5,8,21,.92))}
+.rcard.tegak .rplay{bottom:auto;top:10px}
+.rj{position:absolute;z-index:2;left:14px;right:14px;bottom:14px;display:flex;flex-direction:column;gap:3px;color:#fff;text-align:left}.rj small{font-size:12px;line-height:1.35;color:rgba(255,255,255,.8)}.rj b{font-size:16px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.rcard.tegak video{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}.rcard.tegak video.on{opacity:1}
+.rcard.semua .rmed{gap:12px;color:var(--gold);background:rgba(var(--o),.05);box-shadow:none}.rcard.semua .rmed::after{display:none}.rcard.semua .rmed b{color:var(--ink);font-size:16px}.rcard.semua .rmed svg.i{width:30px;height:30px}
+@media (max-width:899px){.rcard.semua{display:none}}
+@media (min-width:900px){.rails.vr{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 26px}.rails.vr>.rcard.lebar{grid-column:auto;gap:14px}.rails.vr.ps{grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}.rails.vr>.rcard.tegak{width:auto;max-width:none}
+.vr .rt b{font-size:19px}.vr .rt>span{font-size:15px}.vr .rplay{right:14px;bottom:14px;width:44px;height:44px}.rcard.tegak .rplay{bottom:auto;top:14px}.rj{left:18px;right:18px;bottom:18px}.rj small{font-size:13px}.rj b{font-size:19px}}
+@media (hover:hover){.vr .rcard:hover .rplay{background:var(--gold);color:#10183a;transform:scale(1.08)}.vr .rcard .pfg{transition:transform .5s var(--ease)}.vr .rcard:hover .pfg{transform:scale(1.035)}.rcard.semua:hover .rmed{background:rgba(var(--o),.1)}}
+@media (prefers-reduced-motion:reduce){.vr .rplay,.vr .rcard .pfg{transition:none}.vr .rcard:hover .pfg,.vr .rcard:hover .rplay{transform:none}}
 /* v0.21: di laptop, deretan yang isinya sedikit memakai seluruh lebar */
 @media (min-width:900px){
-.rails:not(:has(>:nth-child(5))){grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
-.rails:not(:has(>:nth-child(5)))>.rcard{display:flex;flex-direction:row;align-items:center;gap:16px;grid-column:auto}
-.rails:not(:has(>:nth-child(5)))>.rcard>.rmed{flex:none;width:132px}
-.rails:not(:has(>:nth-child(5)))>.rcard.lebar>.rmed{width:200px}
-.rails:not(:has(>:nth-child(5)))>.rcard>.rt{flex:1;min-width:0}
+.rails:not(.vr):not(:has(>:nth-child(5))){grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
+.rails:not(.vr):not(:has(>:nth-child(5)))>.rcard{display:flex;flex-direction:row;align-items:center;gap:16px;grid-column:auto}
+.rails:not(.vr):not(:has(>:nth-child(5)))>.rcard>.rmed{flex:none;width:132px}
+.rails:not(.vr):not(:has(>:nth-child(5)))>.rcard>.rt{flex:1;min-width:0}
 /* Poster ibadah dan acara. 1-2: poster di kiri, keterangan bersusun. 3-4: poster besar sejajar, keterangan di bawah */
 .rails:not(:has(>.lebar,>.tegak)):not(:has(>:nth-child(3))){grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
 .rails:not(:has(>.lebar,>.tegak)):not(:has(>:nth-child(3)))>.rcard{gap:24px}
@@ -790,7 +808,7 @@ select[name=kelamin]~.pkc [data-v=""]{display:none}
 <script>
 'use strict';
 const CFG = self.BH_CONFIG || {};
-const VERSION = '0.57.0';
+const VERSION = '0.57.5';
 const $ = s => document.querySelector(s);
 const app = $('#app');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -838,7 +856,7 @@ const EN = {
   'Sudah hadir': 'Checked in', 'Catat manual (tanpa HP)': 'Record manually (no phone)', 'Ketik nama jemaat': 'Type a member’s name', 'Belum ada yang hadir.': 'Nobody has checked in yet.',
   'dicatat usher': 'recorded by usher', 'kode': 'code', 'scan QR': 'QR scan', 'Batalkan': 'Undo', 'Dibatalkan': 'Undone', 'Tidak ada jemaat dengan nama itu.': 'No member with that name.',
   'Hari ini tidak ada jadwal ibadah. Tambahkan dulu di Kelola ibadah.': 'There is no service today. Add one in Manage services first.', 'Konfirmasi ikut': 'Confirmed',
-  'Pasang Blessings Hub di HP': 'Install Blessings Hub on your phone', 'Pasang': 'Install', 'Buka lebih cepat dari layar utama, dan bisa menerima notifikasi.': 'Open it faster from your home screen and get notifications.', 'Blessings Hub terpasang': 'Blessings Hub installed', 'Buka di Safari dulu': 'Open in Safari first', 'Hanya sekali. Setelah itu Blessings Hub ada di layar HP seperti aplikasi biasa.': 'Only once. After that Blessings Hub sits on your home screen like any app.', 'Pasang aplikasi': 'Install app', 'Buka lebih cepat dari layar utama. Di iPhone, notifikasi baru bisa aktif setelah aplikasi dipasang.': 'Open it faster from your home screen. On iPhone, notifications only work once the app is installed.',
+  'Putar semua': 'Play all', 'Arti logo': 'Meaning of the logo', 'Merpati': 'Dove', 'Mahkota': 'Crown', 'Salib': 'Cross', 'Penyertaan dan pengurapan Roh Kudus, serta ketulusan hati dalam melayani.': 'The presence and anointing of the Holy Spirit, and sincerity of heart in serving.', 'Kemuliaan Tuhan yang senantiasa menyertai pelayanan.': 'The glory of God that always accompanies the ministry.', 'Pengorbanan Tuhan Yesus Kristus menjadi motivasi pengorbanan kita dalam melayani.': 'The sacrifice of the Lord Jesus Christ moves us to give of ourselves in serving.', 'Firman Tuhan, satu-satunya dasar kebenaran dalam melayani.': 'The Word of God, the only foundation of truth in serving.', 'Putih': 'White', 'Kuning emas': 'Golden yellow', 'Merah': 'Red', 'Kesucian dan ketulusan hati dalam melayani.': 'Holiness and sincerity of heart in serving.', 'Kemuliaan, keagungan, dan kebesaran Tuhan.': 'The glory, majesty and greatness of God.', 'Keberanian menyatakan kebenaran, dan pengorbanan dalam pelayanan.': 'Courage to declare the truth, and sacrifice in ministry.', 'Video poster (opsional)': 'Poster video (optional)', 'Foto saja': 'Photo only', 'Layar penuh': 'Full screen', 'Pasang Blessings Hub di HP': 'Install Blessings Hub on your phone', 'Cukup sekali. Setelah itu buka dari ikonnya di layar HP, dan masuk dengan Google satu kali saja.': 'Only once. After that, open it from the icon on your home screen and sign in with Google one time.', 'Cara pasang': 'How to install', 'Menyiapkan': 'Getting ready', 'Buka di Chrome': 'Open in Chrome', 'Pasang aplikasi dulu': 'Install the app first', 'Pasang sekarang': 'Install now', 'Lanjut di browser saja': 'Continue in the browser', 'Ketuk': 'Tap', 'Tambah': 'Add', 'Ketuk ikon': 'Tap the icon', 'Bagikan': 'Share', 'di kanan atas': 'at the top right', 'di bawah layar': 'at the bottom of the screen', 'titik tiga': 'three dots', 'di dekat alamat web': 'next to the web address', 'Kalau ikon Bagikan sudah terlihat, langsung ke langkah berikutnya.': 'If you already see the Share icon, go to the next step.', 'Geser ke bawah, pilih': 'Scroll down, choose', 'Tambah ke Layar Utama': 'Add to Home Screen', 'Buka dari': 'Open it from', 'ikonnya': 'its icon', 'di layar HP': 'on your home screen', 'Instal aplikasi': 'Install app', 'Tambahkan ke layar utama': 'Add to Home screen', 'Sudah ada di HP Anda': 'Already on your phone', 'Tutup halaman ini, lalu buka Blessings Hub dari ikonnya di layar HP.': 'Close this page, then open Blessings Hub from its icon on your home screen.', 'Tunggu sebentar sampai ikonnya muncul di layar HP. Mulai sekarang, buka dari ikon itu.': 'Wait a moment for the icon to appear on your home screen. From now on, open it from there.', 'Pasang': 'Install', 'Buka lebih cepat dari layar utama, dan bisa menerima notifikasi.': 'Open it faster from your home screen and get notifications.', 'Blessings Hub terpasang': 'Blessings Hub installed', 'Buka di Safari dulu': 'Open in Safari first', 'Hanya sekali. Setelah itu Blessings Hub ada di layar HP seperti aplikasi biasa.': 'Only once. After that Blessings Hub sits on your home screen like any app.', 'Pasang aplikasi': 'Install app', 'Buka lebih cepat dari layar utama. Di iPhone, notifikasi baru bisa aktif setelah aplikasi dipasang.': 'Open it faster from your home screen. On iPhone, notifications only work once the app is installed.',
   'Buka lebih cepat dari layar utama, seperti aplikasi biasa.': 'Open it faster from your home screen, like any other app.', 'Cara pasang': 'How to install', 'Nanti saja': 'Not now',
   'Nyalakan notifikasi': 'Turn on notifications', 'Pengingat ibadah, warta baru, dan pokok doa langsung muncul di HP Anda.': 'Service reminders, new announcements and prayer requests, straight to your phone.', 'Nyalakan': 'Turn on',
   'Pasang di iPhone': 'Install on iPhone', 'Pasang di HP': 'Install on your phone', 'Mengerti': 'Got it', 'Setelah dibuka dari ikon, Anda bisa menyalakan notifikasi di Pengaturan akun.': 'Once opened from the icon, you can turn on notifications in Account settings.',
@@ -992,7 +1010,7 @@ applyTheme();
 /* ---------- ikon ---------- */
 const P = {
   hati: '<path d="M12 20s-7.6-4.6-9.1-9.3C1.9 7.4 4 4.7 7.1 4.7c2 0 3.8 1.1 4.9 3 1.1-1.9 2.9-3 4.9-3 3.1 0 5.2 2.7 4.2 6C19.6 15.4 12 20 12 20z"/>', komen: '<path d="M12 4.2c4.9 0 8.8 3.2 8.8 7.3s-3.9 7.3-8.8 7.3c-1 0-2-.1-2.9-.4L4.6 20l1.1-3.6c-1.6-1.3-2.5-3-2.5-4.9 0-4.1 3.9-7.3 8.8-7.3z"/>', kirimk: '<path d="M5 12h13M12.5 6l6 6-6 6"/>',
-  kvol: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11"/>', kvolx: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>',
+  putarhp: '<rect x="3" y="8" width="18" height="11" rx="2.5"/><path d="M8 4.500h6a3 3 0 0 1 3 3M10 2.500l-2.500 2 2.500 2"/>', kvol: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11"/>', kvolx: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>',
   home: '<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/>', wallet: '<path d="M4 7h15a1 1 0 0 1 1 1v11H5a1 1 0 0 1-1-1z"/><path d="M4 7l11-3v3"/><circle cx="16" cy="13" r="1.3"/>', music: '<path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>', up: '<path d="M5 15l7-7 7 7"/>', cross: '<path d="M12 3v18M7 8h10"/>',
   news: '<rect x="3.5" y="4" width="17" height="16" rx="3"/><path d="M7.5 9h9M7.5 13h9M7.5 17h5"/>',
   hands: '<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>',
@@ -1395,7 +1413,7 @@ function ibadahHero(ib, full) {
   const rel = relDay(ib.tanggal);
   const maps = petaLink(ib.maps, ib.tempat);
   return `<section class="hero" aria-label="${esc(ib.jenis || 'Ibadah')}">
-    ${fotoSrc(ib.banner) ? `<button class="pmedia${full ? ' full' : ''}" data-poster="${esc(ib.id)}" aria-label="Lihat poster ${esc(ib.tema || ib.jenis || 'ibadah')}"><img class="pbg" ${fotoAttr(ib.banner, 400)} alt="" aria-hidden="true"><img class="pfg" ${fotoAttr(ib.banner, 1000)} alt=""><span class="pzoom">${ic('expand')}<span>Lihat poster</span></span></button>` : ''}
+    ${fotoSrc(ib.banner) ? `<button class="pmedia${full ? ' full' : ''}" data-poster="${esc(ib.id)}"${atGerak(ib.gerak)} aria-label="Lihat poster ${esc(ib.tema || ib.jenis || 'ibadah')}"><img class="pbg" ${fotoAttr(ib.banner, 400)} alt="" aria-hidden="true"><img class="pfg" ${fotoAttr(ib.banner, 1000)} alt=""><span class="pzoom">${ic('expand')}<span>Lihat poster</span></span></button>` : ''}
     <div style="display:flex;justify-content:space-between;gap:10px"><span class="eyebrow">${esc(ib.jenis || 'Ibadah')}</span>${rel ? `<b class="small">${rel}</b>` : ''}</div>
     <h2 class="t"${ib.tema ? ' data-raw' : ''}>${esc(ib.tema || 'Tema menyusul')}</h2>
     <div class="meta">${ic('clock')}<span><b>${esc(dLong(ib.tanggal))}</b>${ib.jam ? ' · ' + esc(jam(ib.jam)) : ''}</span>
@@ -1644,12 +1662,14 @@ function dengarLagi() {
 const klFile = x => /^video\/[\w.-]+\.mp4$/i.test(x.link || '') ? x.link : '';
 const klGambar = x => klFile(x) ? x.link.replace(/\.mp4$/i, '.jpg') : `https://i.ytimg.com/vi/${ytIdC(x.link)}/hqdefault.jpg`;
 const klNama = v => { v = String(v || '').trim(); if (!v || ytIdC(v)) return v; v = v.replace(/^https?:\/\/[^?#]*\/(?=video\/)/i, '').replace(/^\/?video\//i, ''); return 'video/' + (/\.mp4$/i.test(v) ? v : v + '.mp4'); };
+// Link YouTube biasa (bukan Shorts) dianggap video mendatar. Untuk file sendiri, bentuknya dibaca dari videonya.
+const klDatar = x => !klFile(x) && !/\/shorts\/|#tegak/.test(x.link || '');
 const klMedia = x => klFile(x) ? `<span class="rmed"><img class="pfg" src="${esc(klGambar(x))}" alt="" loading="lazy"></span>` : media(klGambar(x), '', ic('play'));
 V.klip = () => {
   if (!D) return '<div class="skel"></div>';
   const l = D.klip || [];
   if (!l.length) return `${topbar('Short Bless', '#/ibadah')}<h1>Short Bless</h1><div class="card empty">Belum ada video.</div>`;
-  return `<div class="klw muat"><div class="klf" tabindex="-1" aria-label="Short Bless">${l.map(x => { const k = x.khotbah && (D.khotbah || []).filter(q => q.id === x.khotbah)[0], v = klFile(x); return `<section class="kls" ${v ? `data-v="${esc(v)}"` : `data-yt="${esc(ytIdC(x.link))}"`} data-id="${esc(x.id)}">
+  return `<div class="klw muat"><canvas class="kla" width="40" height="80" aria-hidden="true"></canvas><div class="klf" tabindex="-1" aria-label="Short Bless">${l.map(x => { const k = x.khotbah && (D.khotbah || []).filter(q => q.id === x.khotbah)[0], v = klFile(x); return `<section class="kls${klDatar(x) ? ' lan' : ''}"${klDatar(x) ? ' style="--ar:.5625"' : ''} ${v ? `data-v="${esc(v)}"` : `data-yt="${esc(ytIdC(x.link))}"`} data-id="${esc(x.id)}">
       <div class="klp"><img src="${esc(klGambar(x))}" alt="" loading="lazy"></div>
       <p class="kle">Video belum bisa diputar. Periksa sinyal, lalu ketuk layar untuk mencoba lagi.</p>
       <div class="kli"><b data-raw>${esc(x.judul)}</b>${x.pengkhotbah ? `<span data-raw>${esc(x.pengkhotbah)}</span>` : ''}${k ? `<a ${khHref(k)}>Khotbah lengkap</a>` : ''}</div></section>`; }).join('')}<video class="klm" playsinline webkit-playsinline loop preload="auto" disablepictureinpicture></video>${l.some(x => !klFile(x)) ? '<iframe class="klv" title="Short Bless" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>' : ''}</div>
@@ -1657,7 +1677,7 @@ V.klip = () => {
     <button type="button" class="klq" data-kb="suara">${ic('kvolx')}<span>Ketuk untuk suara</span></button>
     <button type="button" class="kls1" data-kb="suara" aria-label="Suara" aria-pressed="true">${ic('kvol')}</button><a class="klx" href="${balikKe('#/ibadah')}" aria-label="Tutup">${ic('x')}</a>
     <div class="klk"><button type="button" class="dsk" data-kb="-1" aria-label="Video sebelumnya"><span class="flip" style="display:inline-flex">${ic('chevd')}</span></button><button type="button" class="dsk" data-kb="1" aria-label="Video berikutnya">${ic('chevd')}</button><div class="ang"><button type="button" data-kb="suka" aria-label="Suka" aria-pressed="false">${ic('hati')}</button><span data-ka="suka"></span></div><div class="ang"><button type="button" data-kb="komen" aria-label="Komentar">${ic('komen')}</button><span data-ka="komen"></span></div><button type="button" data-kb="bagi" aria-label="Bagikan">${ic('share')}</button></div>
-    <div class="klg" role="slider" tabindex="0" aria-label="Posisi video" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div></div>`;
+    <div class="klg" role="slider" tabindex="0" aria-label="Posisi video" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><div class="klt" aria-hidden="true"></div><button type="button" class="kll" data-kb="miring">${ic('putarhp')}<span>Layar penuh</span></button></div>`;
 };
 let ytSiap = null;
 const muatYT = () => ytSiap || (ytSiap = new Promise((ok, no) => {
@@ -1731,6 +1751,20 @@ function pasangKlip() {
   const f = w.querySelector('.klf'), sl = [...f.querySelectorAll('.kls')], vd = f.querySelector('.klm'), fr = f.querySelector('.klv'), bar = w.querySelector('.klg'), isi = bar.firstElementChild;
   let n = -1, pl = null, plSiap = false, plJalan = false, tunda = 0, jeda = false, paksa = false, seret = false;
   const kls = (c, on) => w.classList.toggle(c, on), yt = () => !!sl[n].dataset.yt, bisu = () => klBisu || paksa;
+  const wk = d => Math.floor(d / 60) + ':' + String(Math.floor(d % 60)).padStart(2, '0'), jam1 = w.querySelector('.klt'), ab = w.querySelector('.kla'), ax = ab.getContext('2d');
+  const panjang = () => yt() ? (plSiap && pl.getDuration ? pl.getDuration() || 0 : 0) : vd.duration || 0;
+  const bentuk = (s, ar) => { if (!ar || !isFinite(ar)) return; const d = ar < 1.2; [s, s === sl[n] ? w : null].forEach(e => { if (!e) return; e.style.setProperty('--ar', ar.toFixed(4)); e.classList.toggle('lan', d); }); if (s === sl[n] && !d && w.classList.contains('miring')) miring(false); };
+  // Latar: tepi atas dan bawah video dicerminkan lalu dikaburkan, jadi gambarnya seperti menyambung sampai ujung layar
+  const latar = g => {
+    const gw = g.videoWidth || g.naturalWidth, gh = g.videoHeight || g.naturalHeight; if (!gw || !gh) return;
+    const W = 40, L = w.clientWidth, T = w.clientHeight, H = Math.max(10, Math.round(W * T / L)); if (ab.height !== H) ab.height = H;
+    const p = W / L, r = sl[n].querySelector('.klp'), x = r.offsetLeft * p, y = r.offsetTop * p, lw = r.offsetWidth * p, lh = r.offsetHeight * p;
+    try {
+      const k = Math.max(W / gw, H / gh); ax.drawImage(g, (W - gw * k) / 2, (H - gh * k) / 2, gw * k, gh * k);
+      if (lw > W * .96 && lh > H * .6) { for (const t of [y, y + lh]) { ax.save(); ax.translate(0, 2 * t); ax.scale(1, -1); ax.drawImage(g, x, y, lw, lh); ax.restore(); } ax.drawImage(g, x, y, lw, lh); }
+    } catch (e) {}
+  };
+  const miring = on => { w.classList.toggle('miring', on); requestAnimationFrame(() => { w.klip && w.klip.ukur(); }); };
   const ikonSuara = () => { const b = w.querySelector('.kls1'); b.innerHTML = ic(bisu() ? 'kvolx' : 'kvol'); b.setAttribute('aria-pressed', String(!bisu())); kls('diam', paksa); };
   const kini = () => klIsi(sl[n].dataset.id);
   const angka = () => { const x = kini(); if (!x) return; const b = w.querySelector('[data-kb=suka]'); b.setAttribute('aria-pressed', String(klSaya(x))); w.querySelector('[data-ka=suka]').textContent = klAngka(x.suka); w.querySelector('[data-ka=komen]').textContent = klAngka(x.komen); };
@@ -1758,7 +1792,7 @@ function pasangKlip() {
   };
   const ke = i => {
     i = Math.max(0, Math.min(sl.length - 1, i)); if (i === n) return;
-    n = i; const s = sl[n], t = s.offsetTop + 'px'; s.classList.remove('gagal'); garis(0); tahan(false); vd.classList.remove('on'); bar.style.display = yt() ? 'none' : ''; angka();
+    sl.forEach(q => q.classList.remove('main')); n = i; const s = sl[n], t = s.offsetTop + 'px'; s.classList.remove('gagal'); garis(0); tahan(false); vd.classList.remove('on'); angka(); { const im = s.querySelector('.klp img'); bentuk(s, yt() ? klDatar(kini() || {}) ? .5625 : 1.7778 : im && im.naturalWidth ? im.naturalHeight / im.naturalWidth : +s.dataset.ar || 1.7778); if (im) latar(im); }
     { const x = kini(), g = x && klSlug(x); if (g && !(g in klSampul)) { klSampul[g] = false; fetch('video/' + g + '.html', { method: 'HEAD' }).then(q => { klSampul[g] = q.ok; }).catch(() => {}); } }
     w.querySelector('[data-kb="-1"]').disabled = !n; w.querySelector('[data-kb="1"]').disabled = n === sl.length - 1;
     if (yt()) {
@@ -1770,11 +1804,17 @@ function pasangKlip() {
     }
   };
   const geser = i => f.scrollTo({ top: i * f.clientHeight, behavior: reduce.matches ? 'auto' : 'smooth' });
-  vd.addEventListener('playing', () => { vd.classList.add('on'); kls('muat', false); });
+  vd.addEventListener('loadedmetadata', () => { if (vd.videoWidth && !yt()) { sl[n].dataset.ar = vd.videoHeight / vd.videoWidth; bentuk(sl[n], +sl[n].dataset.ar); } });
+  const detak = setInterval(() => {
+    if (!w.isConnected) { clearInterval(detak); return; } if (document.hidden) return;
+    if (!yt()) { if (!vd.paused && vd.readyState > 1 && vd.classList.contains('on') && !reduce.matches) latar(vd); }
+    else if (!seret && plSiap && pl.getCurrentTime) { const d = panjang(); if (d) garis(pl.getCurrentTime() / d); }
+  }, 140);
+  vd.addEventListener('playing', () => { vd.classList.add('on'); if (!yt()) sl[n].classList.add('main'); kls('muat', false); });
   vd.addEventListener('waiting', () => { if (!jeda) kls('muat', true); });
   vd.addEventListener('timeupdate', () => { if (!seret && vd.duration) garis(vd.currentTime / vd.duration); });
   vd.addEventListener('error', () => { if (!yt()) { sl[n].classList.add('gagal'); kls('muat', false); } });
-  f.querySelectorAll('.klp img').forEach(im => im.addEventListener('error', () => im.remove()));
+  f.querySelectorAll('.klp img').forEach(im => { const s = im.closest('.kls'), a = () => { if (!im.naturalWidth) return; if (s.dataset.v && !s.dataset.ar) bentuk(s, im.naturalHeight / im.naturalWidth); if (s === sl[n]) latar(im); }; im.addEventListener('load', a); if (im.complete) a(); im.addEventListener('error', () => im.remove()); });
   f.addEventListener('scroll', () => { clearTimeout(tunda); tunda = setTimeout(() => ke(Math.round(f.scrollTop / f.clientHeight)), 110); }, { passive: true });
   let ketuk = 0, nanti = 0;
   f.addEventListener('click', e => {
@@ -1786,26 +1826,32 @@ function pasangKlip() {
     clearTimeout(nanti);
     if (Date.now() - ketuk < 320) {   // ketuk dua kali: suka
       ketuk = Date.now(); const x = kini(); if (x) klSuka(x, true);
-      const h = document.createElement('span'); h.className = 'klhati'; h.innerHTML = ic('hati'); h.style.left = e.clientX + 'px'; h.style.top = e.clientY + 'px'; w.append(h); setTimeout(() => h.remove(), 820); return;
+      const h = document.createElement('span'); h.className = 'klhati'; h.innerHTML = ic('hati'); const mr = w.classList.contains('miring'); h.style.left = (mr ? e.clientY : e.clientX) + 'px'; h.style.top = (mr ? innerWidth - e.clientX : e.clientY) + 'px'; w.append(h); setTimeout(() => h.remove(), 820); return;
     }
     ketuk = Date.now(); nanti = setTimeout(jp, 260);
   });
   w.addEventListener('click', e => {
     const b = e.target.closest('[data-kb]'); if (!b) return; const a = b.dataset.kb;
-    if (a === 'suara') suara(bisu()); else if (a === 'bagi') { const x = kini(); if (x) klBagi(x); }
+    if (a === 'suara') suara(bisu()); else if (a === 'miring') miring(true); else if (a === 'bagi') { const x = kini(); if (x) klBagi(x); }
     else if (a === 'suka') { const x = kini(); if (x) { b.classList.remove('detak'); void b.offsetWidth; b.classList.add('detak'); klSuka(x, !klSaya(x)); } }
     else if (a === 'komen') { const x = kini(); if (x) klKomentar(x); } else geser(n + +a);
   });
-  const ps = e => { const r = bar.getBoundingClientRect(), p = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); garis(p); return p; };
-  bar.addEventListener('pointerdown', e => { if (!vd.duration) return; seret = true; bar.classList.add('seret'); bar.setPointerCapture(e.pointerId); ps(e); });
+  w.querySelector('.klx').addEventListener('click', e => { if (w.classList.contains('miring')) { e.preventDefault(); e.stopPropagation(); miring(false); } });
+  // Geser garis di bawah untuk pindah menit: gambarnya ikut berubah selama digeser
+  let akhirCari = 0, main0 = false;
+  let cariNanti = 0; const cari = (d, pasti) => { clearTimeout(cariNanti); const sisa = 110 - (Date.now() - akhirCari); if (!pasti && sisa > 0) { cariNanti = setTimeout(() => { if (seret) cari(d); }, sisa); return; } akhirCari = Date.now(); if (yt()) pl.seekTo(d, !!pasti); else vd.currentTime = Math.min(d, vd.duration - .1); };
+  const ps = (e, pasti) => { const r = bar.getBoundingClientRect(), mr = w.classList.contains('miring'), p = Math.max(0, Math.min(1, mr ? (e.clientY - r.top) / r.height : (e.clientX - r.left) / r.width)), d = panjang(); garis(p); jam1.innerHTML = `${wk(p * d)} <span>/ ${wk(d)}</span>`; cari(p * d, pasti); };
+  const usai = () => { seret = false; bar.classList.remove('seret'); kls('geser', false); if (main0) putar(); };
+  bar.addEventListener('pointerdown', e => { if (!panjang()) return; e.preventDefault(); seret = true; main0 = !jeda; if (!yt()) vd.pause(); bar.classList.add('seret'); kls('geser', true); bar.setPointerCapture(e.pointerId); ps(e); });
   bar.addEventListener('pointermove', e => { if (seret) ps(e); });
-  bar.addEventListener('pointerup', e => { if (!seret) return; seret = false; bar.classList.remove('seret'); vd.currentTime = ps(e) * vd.duration; });
-  bar.addEventListener('pointercancel', () => { seret = false; bar.classList.remove('seret'); });
+  bar.addEventListener('pointerup', e => { if (seret) { ps(e, true); usai(); } });
+  bar.addEventListener('pointercancel', () => { if (seret) usai(); });
+  vd.addEventListener('seeked', () => { if (seret || jeda) latar(vd); });
   w.klip = {
     angka,
     geser: d => geser(Math.max(0, Math.min(sl.length - 1, n + d))), jeda: () => f.click(),
-    maju: d => { if (vd.duration && !yt()) vd.currentTime = Math.max(0, Math.min(vd.duration - .2, vd.currentTime + d)); },
-    ukur: () => { f.scrollTop = n * f.clientHeight; const t = sl[n].offsetTop + 'px'; vd.style.top = t; if (fr) fr.style.top = t; },
+    maju: d => { const t = panjang(); if (t) cari(Math.max(0, Math.min(t - .2, (yt() ? pl.getCurrentTime() : vd.currentTime) + d)), true); },
+    ukur: () => { f.scrollTop = n * f.clientHeight; const t = sl[n].offsetTop + 'px'; vd.style.top = t; if (fr) fr.style.top = t; const g = !yt() && vd.readyState > 1 ? vd : sl[n].querySelector('.klp img'); if (g) latar(g); },
     layar: sembunyi => { if (yt()) return; if (sembunyi) vd.pause(); else if (!jeda) putar(); }
   };
   const awal = Math.max(0, sl.findIndex(s => s.dataset.id === route()[1] || (s.dataset.v || '').toLowerCase() === 'video/' + String(route()[1] || '').toLowerCase() + '.mp4'));
@@ -2123,6 +2169,21 @@ V.sejarah = () => {
       ${list.length > 1 ? `<button class="pjp kr" data-act="sjgeser" data-d="-1" aria-label="Sebelumnya" disabled>${ic('back')}</button><button class="pjp kn" data-act="sjgeser" data-d="1" aria-label="Berikutnya">${ic('back')}</button><div class="sjt" role="group" aria-label="Pilih tahun">${list.map((x, n) => `<button data-act="sjke" data-n="${n}" aria-pressed="${n === 0}" aria-label="${esc(x.tahun || x.judul)}"></button>`).join('')}</div>` : ''}</section>` : '<div class="card empty">Sejarah gereja belum ditulis.</div>'}
     <a class="btn s w" href="#/tentang">Kembali ke Tentang kami</a>${token ? '' : kaki()}`;
 };
+// Arti lambang dan warna: dari Anggaran Dasar Sinode GPIA, Pasal 2
+const ARTI_LOGO = [
+  ['Merpati', 'Penyertaan dan pengurapan Roh Kudus, serta ketulusan hati dalam melayani.', 'inset(0 0 76.7% 0)', 0, 23],
+  ['Mahkota', 'Kemuliaan Tuhan yang senantiasa menyertai pelayanan.', 'polygon(16% 23.3%,84% 23.3%,84% 38%,64.500% 46.1%,57% 43.9%,50% 42.9%,43% 43.9%,36% 46.1%,16% 38%)', 23, 20],
+  ['Salib', 'Pengorbanan Tuhan Yesus Kristus menjadi motivasi pengorbanan kita dalam melayani.', 'polygon(43.500% 43.6%,56.500% 43.6%,56.500% 46.3%,84.700% 46.3%,84.700% 53.4%,56.800% 53.4%,56.800% 61.6%,50.1% 62.7%,50.1% 84.500%,55% 86%,57% 86%,57% 100%,43% 100%,43% 86%,45% 86%,49.9% 84.500%,49.9% 62.7%,43.2% 61.6%,43.2% 53.4%,15.4% 53.4%,15.4% 46.3%,43.500% 46.3%)', 43, 19],
+  ['Alkitab', 'Firman Tuhan, satu-satunya dasar kebenaran dalam melayani.', 'polygon(9% 87.500%,18% 65%,20% 64.9%,43% 61.2%,50% 62.6%,57% 61.2%,80% 64.9%,82% 65%,91.500% 87.500%,60% 85%,60% 88.700%,55% 85.500%,45% 85.500%,40% 88.700%,40% 85%)', 62, 27]];
+function artiLogo() {
+  sheet(`<h2>Arti logo</h2><div class="alw"><div class="alg"><img class="rd" src="logo-gpia.png" alt="">${ARTI_LOGO.map((x, n) => `<img class="tr" data-aln="${n}" src="logo-gpia.png" alt="" style="clip-path:${x[2]}">`).join('')}${ARTI_LOGO.map((x, n) => `<button type="button" data-al="${n}" aria-label="${x[0]}" style="top:${x[3]}%;height:${x[4]}%"></button>`).join('')}</div></div>
+    <div class="seg">${ARTI_LOGO.map((x, n) => `<button type="button" data-al="${n}" aria-pressed="${!n}">${x[0]}</button>`).join('')}</div><div class="alt" aria-live="polite"></div>
+    <div class="alr"><div><i style="background:#fff"></i><span><b>Putih</b><br>Kesucian dan ketulusan hati dalam melayani.</span></div><div><i style="background:#ffd21c"></i><span><b>Kuning emas</b><br>Kemuliaan, keagungan, dan kebesaran Tuhan.</span></div><div><i style="background:#e32626"></i><span><b>Merah</b><br>Keberanian menyatakan kebenaran, dan pengorbanan dalam pelayanan.</span></div></div>
+    <button class="btn s w" data-close>Tutup</button>`, sh => {
+    const pilih = n => { sh.querySelectorAll('[data-aln]').forEach(e => e.classList.toggle('on', +e.dataset.aln === n)); sh.querySelectorAll('.seg [data-al]').forEach(e => e.setAttribute('aria-pressed', String(+e.dataset.al === n))); const t = sh.querySelector('.alt'); t.innerHTML = `<b>${ARTI_LOGO[n][0]}</b><span>${ARTI_LOGO[n][1]}</span>`; trDom(t); try { segSync(); } catch (e) {} };
+    sh.addEventListener('click', e => { const b = e.target.closest('[data-al]'); if (b) pilih(+b.dataset.al); }); pilih(0);
+  });
+}
 V.tentang = () => {
   if (!D) return '<div class="skel"></div>';
   const i = D.info || {};
@@ -2133,9 +2194,9 @@ V.tentang = () => {
   return `${token ? topbar('Tentang gereja', '#/lainnya') : ''}
   ${fotoSrc(i.foto_sampul) ? `<button data-foto="sampul" style="padding:0;border:0;background:none;display:block;width:100%"><img class="cover" ${fotoAttr(i.foto_sampul, 1600)} alt="Foto jemaat ${esc(i.nama_gereja || 'GPIA Blessings')}"></button>` : ''}
   <section style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding-top:4px">
-    <img src="logo-gpia.png" alt="Logo GPIA Blessings" style="width:58px;height:90px;object-fit:contain">
+    <button type="button" data-act="artilogo" aria-label="Arti logo" style="padding:0;border:0;background:none"><img src="logo-gpia.png" alt="Logo GPIA Blessings" style="width:58px;height:90px;object-fit:contain"></button>
     <h1 class="serif" style="font-weight:600;font-size:40px;line-height:1">${esc(i.nama_gereja || 'GPIA Blessings')}</h1>
-    <span class="small mut">Gereja Pantekosta Isa Almasih · <span data-raw>${esc(i.kota || 'Yogyakarta')}</span></span></section>
+    <span class="small mut">Gereja Pantekosta Isa Almasih · <span data-raw>${esc(i.kota || 'Yogyakarta')}</span></span><button type="button" class="btn s sm" data-act="artilogo">Arti logo</button></section>
   ${i.tentang ? `<section class="sec"><h2>Tentang kami</h2><p data-raw style="margin:0;font-size:16px;line-height:1.65;color:var(--soft);white-space:pre-line">${esc(i.tentang)}</p></section>` : ''}
   ${(D.sejarah || []).length ? `<section class="sec"><div class="card list"><a class="row" href="#/sejarah"><span class="icb gold">${ic('clock')}</span><span class="grow"><span class="t">Sejarah kami</span><span class="s">Dari Jogja Family Care sampai sekarang</span></span>${ic('chev')}</a></div></section>` : ''}
   ${i.visi || misi.length ? `<section class="card pad" style="display:flex;flex-direction:column;gap:14px">
@@ -2257,8 +2318,8 @@ const nanti = k => { const t = +store.get(k) || 0; return Date.now() - t < 7 * 8
 function pengingatKartu() {
   const card = (key, icn, t, sub, btn, act) => `<section class="card pad" style="display:flex;flex-direction:column;gap:14px" data-remind="${key}">
     <div style="display:flex;gap:14px;align-items:flex-start"><span class="icb gold">${ic(icn)}</span><span style="display:flex;flex-direction:column;gap:3px"><b style="font-size:16px">${t}</b><span class="small mut" style="line-height:1.5">${sub}</span></span></div>
-    <div style="display:flex;gap:10px"><button class="btn p sm" style="flex:1" data-act="${act}">${btn}</button><button class="btn s sm" data-later="${key}">Nanti saja</button></div></section>`;
-  if (isMobile && !standalone() && !nanti('bh_ins_later'))
+    <div style="display:flex;gap:10px"><button class="btn p sm" style="flex:1" data-act="${act}">${btn}</button>${act === 'install' && isAndroid ? '' : `<button class="btn s sm" data-later="${key}">Nanti saja</button>`}</div></section>`;
+  if (isMobile && !standalone() && (isAndroid || !nanti('bh_ins_later')))
     return card('bh_ins_later', 'download', 'Pasang Blessings Hub di HP', isIOS ? 'Buka lebih cepat dari layar utama, dan bisa menerima notifikasi.' : 'Buka lebih cepat dari layar utama, seperti aplikasi biasa.', 'Pasang', 'install');
   // Di HP yang sudah terpasang: tampil setiap hari sampai notifikasinya menyala. "Nanti saja" hanya berlaku untuk hari itu.
   const st = token ? pushState() : '', tunda = isMobile ? isoD(new Date(+store.get('bh_notif_later') || 0)) === isoD(new Date()) : nanti('bh_notif_later');
@@ -2271,23 +2332,60 @@ function pengingatKartu() {
     return card('bh_notif_later', 'bell', 'Aktifkan notifikasi', 'Pengingat ibadah, warta baru, dan pokok doa langsung muncul di HP Anda.', 'Aktifkan', 'pushon');
   return '';
 }
-function installSheet() {
-  // Android / laptop: langsung muncul jendela pasang dari Chrome
-  if (deferredInstall) { const d = deferredInstall; deferredInstall = null; d.prompt(); d.userChoice.then(c => { if (c.outcome === 'accepted') toast('Blessings Hub terpasang', true); render(); }); return; }
-  // iPhone tidak mengizinkan aplikasi web memasang dirinya sendiri: tunjukkan satu langkah saja
-  if (isIOS) {
-    const el = document.createElement('div'); el.className = 'iosh'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
-    el.innerHTML = `<div class="iosc"><button class="x" data-x aria-label="Tutup">${ic('x')}</button>
-      ${inApp ? `<b>Buka di Safari dulu</b><span>Ketuk <b>•••</b> di pojok layar, pilih <b>Buka di Safari</b>, lalu ketuk Pasang lagi.</span>`
-        : `<b>Ketuk ${ic('ishare')} di bawah, lalu pilih <span style="white-space:nowrap">“Tambah ke Layar Utama”</span></b><span>Hanya sekali. Setelah itu Blessings Hub ada di layar HP seperti aplikasi biasa.</span>`}</div>
-      ${inApp ? '' : `<div class="iosa" aria-hidden="true">${ic('down')}</div>`}`;
-    const close = () => { el.classList.remove('on'); setTimeout(() => el.remove(), 250); };
-    el.addEventListener('click', e => { if (e.target === el || e.target.closest('[data-x]')) close(); });
-    document.body.append(el); trDom(el); requestAnimationFrame(() => el.classList.add('on'));
-    return;
+// Langkah pasang bergambar, sesuai HP dan browser yang sedang dipakai. Letak tombolnya berbeda-beda, jadi petunjuknya ikut berbeda.
+const iosChrome = /CriOS/.test(UA), samsungNet = /SamsungBrowser/i.test(UA);
+const ios26 = isIOS && !iosChrome && (+((/Version\/(\d+)/.exec(UA) || [])[1]) || 0) >= 26;   // mulai iOS 26 tombol Bagikan pindah ke dalam •••
+const GB = (() => {
+  const abu = '#aab4cc', tua = '#1b2547', emas = '#e0a92e', ring = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${emas}" stroke-width="3.5"/>`;
+  const svg = t => `<svg class="g" viewBox="0 0 132 84" aria-hidden="true">${t}</svg>`, isi = '<rect x="14" y="0" width="104" height="84" fill="#fff"/>';
+  const garis = (y, w) => `<rect x="24" y="${y}" width="${w}" height="5" rx="2.5" fill="#dbe1ee"/>`;
+  const bagi = (x, y, c) => `<g transform="translate(${x - 9} ${y - 10}) scale(.76)" fill="none" stroke="${c}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M7 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1"/></g>`;
+  const titik = (x, y, tegak) => [-6, 0, 6].map(d => `<circle cx="${tegak ? x : x + d}" cy="${tegak ? y + d : y}" r="2.1" fill="${tua}"/>`).join('');
+  const daftar = (gambar) => isi + `<rect x="24" y="8" width="84" height="18" rx="6" fill="#eef1f8"/><rect x="32" y="14.500" width="40" height="5" rx="2.5" fill="${abu}"/><rect x="20" y="31" width="92" height="24" rx="8" fill="#fff" stroke="${emas}" stroke-width="3.5"/><rect x="30" y="40.500" width="46" height="5" rx="2.5" fill="${tua}"/>${gambar}<rect x="24" y="61" width="84" height="18" rx="6" fill="#eef1f8"/><rect x="32" y="67.500" width="32" height="5" rx="2.5" fill="${abu}"/>`;
+  const plus = `<rect x="92" y="36" width="14" height="14" rx="4" fill="none" stroke="${tua}" stroke-width="2"/><path d="M99 39.500v7M95.500 43h7" stroke="${tua}" stroke-width="2" stroke-linecap="round"/>`;
+  return {
+    titikBawah: svg(isi + garis(10, 70) + garis(21, 52) + `<rect x="22" y="48" width="60" height="22" rx="11" fill="#eef1f8"/><rect x="34" y="56.500" width="36" height="5" rx="2.5" fill="${abu}"/>` + ring(100, 59, 14) + titik(100, 59)),
+    bagikan: svg(daftar(bagi(99, 43.5, tua))),
+    bagiBawah: svg(isi + garis(10, 70) + garis(21, 52) + `<path d="M14 46h104" stroke="#dbe1ee" stroke-width="2"/><circle cx="31" cy="63" r="3" fill="${abu}"/><circle cx="101" cy="63" r="3" fill="${abu}"/>` + ring(66, 63, 14.5) + bagi(66, 63, tua)),
+    bagiAtas: svg(isi + `<rect x="22" y="12" width="60" height="22" rx="11" fill="#eef1f8"/><rect x="34" y="20.500" width="36" height="5" rx="2.5" fill="${abu}"/>` + ring(100, 23, 14) + bagi(100, 23, tua) + garis(50, 70) + garis(62, 52)),
+    layar: svg(daftar(plus)),
+    tambah: svg(isi + `<path d="M26 17l8 8M34 17l-8 8" stroke="${abu}" stroke-width="2.4" stroke-linecap="round"/><rect x="66" y="9" width="44" height="24" rx="12" fill="${emas}"/><rect x="77" y="18.500" width="22" height="5" rx="2.5" fill="${tua}"/><rect x="24" y="44" width="28" height="28" rx="8" fill="#0d1a4a"/><image href="logo-gpia.png" x="27" y="47" width="22" height="22"/><rect x="60" y="50" width="46" height="5" rx="2.5" fill="${tua}"/><rect x="60" y="61" width="32" height="5" rx="2.5" fill="#dbe1ee"/>`),
+    titikAtas: svg(isi + `<rect x="22" y="12" width="60" height="22" rx="11" fill="#eef1f8"/><rect x="34" y="20.500" width="36" height="5" rx="2.5" fill="${abu}"/>` + ring(100, 23, 14) + titik(100, 23, true) + garis(50, 70) + garis(62, 52)),
+    menuBawah: svg(isi + garis(10, 70) + garis(21, 52) + `<path d="M14 46h104" stroke="#dbe1ee" stroke-width="2"/><circle cx="31" cy="63" r="3" fill="${abu}"/><circle cx="66" cy="63" r="3" fill="${abu}"/>` + ring(99, 63, 13) + `<path d="M93 58h12M93 63h12M93 68h12" stroke="${tua}" stroke-width="2.4" stroke-linecap="round"/>`),
+    ikon: svg(`<rect width="132" height="84" fill="#dfe5f3"/>` + [[16, 10], [91, 10], [16, 49], [54, 49], [91, 49]].map(([x, y]) => `<rect x="${x}" y="${y}" width="25" height="25" rx="7" fill="#c3cce0"/>`).join('') + `<rect x="50.500" y="6.500" width="32" height="32" rx="9" fill="#0d1a4a" stroke="${emas}" stroke-width="3.5"/><image href="logo-gpia.png" x="55" y="11" width="23" height="23"/>`)
+  };
+})();
+function langkahPasang() {
+  const akhir = ['ikon', 'Buka dari <b>ikonnya</b> di layar HP'], layar = ['layar', 'Geser ke bawah, pilih <b>Tambah ke Layar Utama</b>'], tambah = ['tambah', 'Ketuk <b>Tambah</b> di kanan atas'];
+  const l = isIOS ? iosChrome ? [['bagiAtas', 'Ketuk ikon <b>Bagikan</b> di kanan atas'], layar, tambah, akhir]
+    : ios26 ? [['titikBawah', 'Ketuk <b>titik tiga</b> di dekat alamat web', 'Kalau ikon Bagikan sudah terlihat, langsung ke langkah berikutnya.'], ['bagikan', 'Pilih <b>Bagikan</b>'], layar, tambah, akhir]
+    : [['bagiBawah', 'Ketuk ikon <b>Bagikan</b> di bawah layar'], layar, tambah, akhir]
+    : samsungNet ? [['menuBawah', 'Ketuk <b>menu</b> di kanan bawah'], ['layar', 'Pilih <b>Tambahkan halaman ke</b>, lalu <b>Layar depan</b>'], akhir]
+    : [['titikAtas', 'Ketuk <b>titik tiga</b> di kanan atas'], ['layar', 'Pilih <b>Instal aplikasi</b> atau <b>Tambahkan ke layar utama</b>'], akhir];
+  return `<ol class="lp">${l.map(x => `<li>${GB[x[0]]}<span>${x[1]}${x[2] ? `<small>${x[2]}</small>` : ''}</span></li>`).join('')}</ol>`;
+}
+// Link dibuka di dalam Instagram, Facebook, atau LINE: pemasangan hanya bisa dari browser aslinya
+const keChrome = () => 'intent://' + location.host + location.pathname + '?pasang=1#Intent;scheme=https;package=com.android.chrome;end';
+const bukaChrome = () => `<a class="btn ${inApp ? 'p' : 's'} w" href="${esc(keChrome())}">Buka di Chrome</a>`;
+const iosDalam = `<p>Halaman ini sedang dibuka di dalam aplikasi lain. Ketuk <b>titik tiga</b> di pojok layar, pilih <b>Buka di Safari</b> atau <b>Buka di browser</b>, lalu ikuti petunjuknya di sana.</p>`;
+// Chrome kadang baru siap beberapa detik setelah halaman terbuka: tunggu sebentar sebelum beralih ke cara manual
+const tungguPasang = () => new Promise(ok => { const t0 = Date.now(), cek = () => deferredInstall || Date.now() - t0 > 4000 ? ok(!!deferredInstall) : setTimeout(cek, 150); cek(); });
+let pasangJalan = false;
+async function installSheet(btn) {
+  if (isAndroid && !inApp && !deferredInstall && !samsungNet) {
+    if (pasangJalan) return; pasangJalan = true; const h = btn && btn.innerHTML; if (btn) { btn.setAttribute('aria-busy', 'true'); btn.innerHTML = SPIN + 'Menyiapkan'; trDom(btn); }
+    await tungguPasang(); pasangJalan = false; if (btn) { btn.removeAttribute('aria-busy'); btn.innerHTML = h; trDom(btn); }
   }
-  // Android tanpa jendela pasang (misalnya dibuka dari WhatsApp)
-  sheet(`<h2>Pasang aplikasi</h2><p style="margin:0;line-height:1.6">Ketuk <b>⋮</b> di kanan atas Chrome, lalu pilih <b>Instal aplikasi</b>.${inApp ? ' Kalau sedang dibuka dari WhatsApp, pilih dulu <b>Buka di Chrome</b>.' : ''}</p><button class="btn s w" data-close>Mengerti</button>`);
+  // Android / laptop: langsung muncul jendela pasang dari Chrome
+  if (deferredInstall) { const d = deferredInstall; deferredInstall = null; d.prompt(); d.userChoice.then(c => { if (c.outcome === 'accepted') sudahPasang(); render(); }); return; }
+  // iPhone tidak mengizinkan aplikasi web memasang dirinya sendiri, dan sebagian browser Android tidak punya jendela pasang: tunjukkan langkahnya
+  sheet(`<h2>Cara pasang</h2>${isIOS ? inApp ? iosDalam : langkahPasang() : inApp ? `<p style="margin:0;line-height:1.6">Halaman ini sedang dibuka di dalam aplikasi lain. Buka dulu di Chrome, lalu ketuk <b>Pasang sekarang</b>.</p>${bukaChrome()}` : langkahPasang() + (isAndroid ? bukaChrome() : '')}<button class="btn ${isIOS ? 'p' : 's'} w" data-close>Mengerti</button>`);
+}
+// Selesai dipasang, atau ternyata sudah pernah dipasang: arahkan ke ikonnya supaya tidak terus membuka lewat browser
+function sudahPasang(lama) {
+  const g = document.getElementById('gate'); if (!g) { toast('Blessings Hub terpasang', true); return; }
+  g.innerHTML = `<img src="logo-gpia.png" alt=""><h1 id="gateT" class="serif">${lama ? 'Sudah ada di HP Anda' : 'Blessings Hub terpasang'}</h1><p>${lama ? 'Tutup halaman ini, lalu buka Blessings Hub dari ikonnya di layar HP.' : 'Tunggu sebentar sampai ikonnya muncul di layar HP. Mulai sekarang, buka dari ikon itu.'}</p>
+    <div class="lp" style="align-items:center">${GB.ikon}</div><button class="lanjut" type="button" data-g="lanjut">Lanjut di browser saja</button>`; trDom(g);
 }
 if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => { const d = e.data || {}; if (d.go) go('#' + d.go); if (d.refresh) refresh(true); });
 
@@ -3225,10 +3323,25 @@ function kasUnduhSheet() {
 }
 
 /* ---------- deretan geser di Beranda: jadwal ibadah, acara, rekaman khotbah ---------- */
-const rail = (judul, sub, more, items) => items.length ? `<section class="sec rail"><div class="sech"><span style="display:flex;flex-direction:column;gap:2px"><h2>${judul}</h2><span class="small mut">${sub}</span></span>${more || ''}</div><div class="rails">${items.join('')}</div></section>` : '';
-const media = (v, alt, fb) => fotoSrc(v) ? `<span class="rmed"><img class="pbg" ${fotoAttr(v, 300)} alt="" aria-hidden="true"><img class="pfg" ${fotoAttr(v, 700)} alt="${esc(alt)}" loading="lazy"></span>` : `<span class="rmed rph">${fb}</span>`;
+const rail = (judul, sub, more, items, jenis) => items.length ? `<section class="sec rail"><div class="sech"><span style="display:flex;flex-direction:column;gap:2px"><h2>${judul}</h2><span class="small mut">${sub}</span></span>${more || ''}</div><div class="rails${jenis ? ' ' + jenis : ''}">${items.join('')}</div></section>` : '';
+// Judul "BlessTalks Eps 8 - Musik Gereja Ribet?" dipecah: nama acaranya kecil, topiknya besar
+const pecahJudul = t => { const m = /^(.{2,40}?)\s+[-–—:|]\s+(.+)$/.exec(String(t || '').trim()); return m ? `<small data-raw>${esc(m[1])}</small><b data-raw>${esc(m[2])}</b>` : `<b data-raw>${esc(t)}</b>`; };
+const diMedia = (m, isi) => m.replace(/<\/span>$/, isi + '</span>');
+// Laptop: kursor di atas Short Bless memutar cuplikannya tanpa suara
+let intip = null;
+const intipTutup = () => { if (!intip) return; clearTimeout(intip.j); if (intip.v) { const v = intip.v; v.classList.remove('on'); v.pause(); v.removeAttribute('src'); v.load(); v.remove(); } intip = null; };
+document.addEventListener('mouseover', e => {
+  const k = e.target.closest && e.target.closest('.rcard[data-cuplik]'); if (intip && intip.k === k) return;
+  intipTutup(); if (!k || reduce.matches || !matchMedia('(hover:hover) and (pointer:fine)').matches || (navigator.connection || {}).saveData) return;
+  const x = intip = { k: k };
+  x.j = setTimeout(() => { const v = x.v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('aria-hidden', 'true'); v.src = k.dataset.cuplik; v.addEventListener('playing', () => v.classList.add('on')); k.querySelector('.rmed').append(v); const p = v.play(); if (p) p.catch(() => {}); }, 250);
+});
+window.addEventListener('hashchange', intipTutup);
+// Poster bergerak: video pendek dari folder video/, fotonya tetap tampil sampai videonya siap
+const atGerak = g => /^video\/[\w.-]+\.mp4$/i.test(g || '') ? ` data-gerak="${esc(g)}"` : '';
+const media = (v, alt, fb, g) => fotoSrc(v) ? `<span class="rmed"${atGerak(g)}><img class="pbg" ${fotoAttr(v, 300)} alt="" aria-hidden="true"><img class="pfg" ${fotoAttr(v, 700)} alt="${esc(alt)}" loading="lazy"></span>` : `<span class="rmed rph"${atGerak(g)}>${fb}</span>`;
 const tglBesar = t => { const d = pd(t); return `<b class="serif" style="font-size:52px;line-height:1;color:var(--gold)">${d.getDate()}</b><span style="font-size:13px;font-weight:700;letter-spacing:.06em;color:rgba(255,255,255,.8)">${esc(B_()[d.getMonth()].slice(0, 3))}</span>`; };
-// Scroll reveal ke samping: kartu di kanan masih redup dan kecil, lalu terbuka mengikuti geseran jari
+// Scroll reveal ke samping: kartu di kedua tepi redup dan kecil, lalu terbuka mengikuti geseran jari
 const lipatBuka = new Set();
 function lipatPengaturan() {
   const pf = $('#pf'), simpan = pf && pf.querySelector('[data-act=simpanprofil]');
@@ -3269,15 +3382,55 @@ function pasangSejarah() {
   g.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); sejarahKe((+g.dataset.n || 0) + (e.key === 'ArrowRight' ? 1 : -1)); } });
 }
 function sejarahKe(n) { const g = $('.tl'); if (g && g.children[n]) g.scrollTo({ left: n * g.clientWidth, behavior: reduce.matches ? 'auto' : 'smooth' }); }
+let gerakIO = null;
+function pasangGerak() {
+  if (gerakIO) gerakIO.disconnect(); gerakIO = null;
+  const l = app.querySelectorAll('[data-gerak]'); if (!l.length || reduce.matches || (navigator.connection || {}).saveData || !window.IntersectionObserver) return;
+  // Hanya poster yang sedang terlihat yang memuat dan memutar videonya, supaya hemat kuota dan baterai
+  gerakIO = new IntersectionObserver(es => es.forEach(e => {
+    let v = e.target.querySelector('video');
+    if (!e.isIntersecting) { if (v) v.pause(); return; }
+    if (!v) {
+      v = document.createElement('video'); v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.setAttribute('aria-hidden', 'true'); v.disablePictureInPicture = true; v.src = e.target.dataset.gerak;
+      v.addEventListener('playing', () => v.classList.add('on')); v.addEventListener('error', () => v.remove()); e.target.append(v);
+    }
+    const p = v.play(); if (p) p.catch(() => {});
+  }), { threshold: .45 });
+  l.forEach(e => gerakIO.observe(e));
+}
+// Tampilan memilih video poster, dipakai di formulir ibadah dan acara
+async function frameVideo(src) {   // gambar sampul diambil dari videonya sendiri
+  const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = src;
+  const tunggu = n => new Promise((ok, no) => { const t = setTimeout(() => no(new Error(n)), 15000); v.addEventListener(n, () => { clearTimeout(t); ok(); }, { once: true }); v.addEventListener('error', () => { clearTimeout(t); no(new Error('video')); }, { once: true }); });
+  const siap = tunggu('loadeddata'); v.load(); await siap; const geser = tunggu('seeked'); v.currentTime = Math.max(.1, (v.duration || 1) * .6); await geser;
+  const k = Math.min(1, 1600 / Math.max(v.videoWidth, v.videoHeight)), c = document.createElement('canvas'); c.width = Math.round(v.videoWidth * k); c.height = Math.round(v.videoHeight * k); c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', .86);
+}
+function pilihGerak(sh, awal, perluSampul, setSampul) {
+  const box = sh.querySelector('[data-gerakf]'), g = box.querySelector('.gvd'), ket = box.querySelector('[data-gket]'), ket0 = ket.textContent; let kini = awal || '', urut = 0;
+  klGithub(true).catch(() => null).then(l => {
+    if (!sh.isConnected) return;
+    const nama = (l || []).map(x => 'video/' + x.file); if (kini && !nama.includes(kini)) nama.unshift(kini);
+    if (!nama.length) { g.remove(); if (!l) ket.textContent = trStr('Daftar video GitHub belum bisa dibuka. Coba lagi nanti.'); return; }
+    g.innerHTML = `<button type="button" aria-pressed="${!kini}" data-gp=""><span class="gvs">${ic('cam')}</span><span>Foto saja</span></button>` + nama.map(n => `<button type="button" aria-pressed="${n === kini}" data-gp="${esc(n)}"><span class="gvs">${ic('play')}<video src="${esc(n)}#t=0.5" muted playsinline preload="metadata" tabindex="-1" aria-hidden="true"></video></span><span data-raw>${esc(n.slice(6).replace(/\.mp4$/i, ''))}</span></button>`).join(''); trDom(g);
+  });
+  g.addEventListener('click', async e => {
+    const b = e.target.closest('[data-gp]'); if (!b) return; kini = b.dataset.gp; const u = ++urut;
+    g.querySelectorAll('[data-gp]').forEach(z => z.setAttribute('aria-pressed', String(z === b))); ket.textContent = ket0; if (!kini) return;
+    fetch(kini, { method: 'HEAD' }).then(q => { const mb = +q.headers.get('content-length') / 1048576; if (u === urut && mb > 5) ket.textContent = trStr('Video ini cukup berat untuk kuota jemaat. Sebaiknya di bawah 4 MB.') + ' (' + mb.toFixed(1).replace('.', LANG === 'en' ? '.' : ',') + ' MB)'; }).catch(() => {});
+    if (perluSampul()) try { const d = await frameVideo(kini); if (u === urut && perluSampul() && sh.isConnected) { setSampul(d); toast('Gambar sampul diambil dari videonya', true); } } catch (x) { toast('Pilih juga poster fotonya, untuk ditampilkan sebelum video siap.'); }
+  });
+  return () => kini;
+}
 function pasangGeser() {
   app.querySelectorAll('.rails').forEach(baris => {
     const kartu = [...baris.children];
     let tunggu = false;
     const hitung = () => {
       tunggu = false;
-      const geser = !reduce.matches && baris.scrollWidth > baris.clientWidth + 1, kanan = baris.getBoundingClientRect().right;
+      const geser = !reduce.matches && baris.scrollWidth > baris.clientWidth + 1, kb = baris.getBoundingClientRect(), kanan = kb.right, kiri = kb.left + (parseFloat(getComputedStyle(baris).paddingLeft) || 0);
       kartu.forEach(k => {
-        const r = k.getBoundingClientRect(), tampak = Math.max(0, Math.min(1, (kanan - r.left) / r.width));
+        const r = k.getBoundingClientRect(), tampak = Math.max(0, Math.min(1, (kanan - r.left) / r.width, (r.right - kiri) / r.width));   // kartu yang keluar di kiri maupun kanan sama-sama meredup dan mengecil
         const p = geser ? Math.max(0, Math.min(1, (tampak - .5) / .5)) : 1;
         k.style.setProperty('--rs', (.95 + .05 * p).toFixed(3)); k.style.setProperty('--ro', (.6 + .4 * p).toFixed(3));
         k.style.setProperty('--rz', (1.1 - .1 * p).toFixed(3)); k.style.setProperty('--rtx', (.5 + .5 * p).toFixed(3));
@@ -3290,13 +3443,13 @@ function pasangGeser() {
 function railsBeranda() {
   // Satu baris di HP, bersusun di laptop
   const rinci = (t, j, tp) => [t, j, tp && `<span data-raw>${esc(tp)}</span>`].map((x, k) => x && `<span class="rl">${k < 2 ? esc(x) : x}</span>`).filter(Boolean).join('<i class="rp"> · </i>');
-  const ib = (D.ibadah || []).map(x => `<a class="rcard" href="#/ibadah">${media(x.banner, 'Poster ' + (x.tema || x.jenis || ''), tglBesar(x.tanggal))}<span class="rt"><b data-raw>${esc(x.tema || x.jenis || 'Ibadah')}</b><span>${rinci(dShort(x.tanggal), x.jam ? jam(x.jam) : '', x.tempat)}</span></span></a>`);
-  const ac = (D.acara || []).map(x => `<a class="rcard" href="#/acara/${esc(x.id)}">${media(x.poster, 'Poster ' + x.judul, tglBesar(x.tanggal))}${x.daftar ? `<span class="rbadge">${x.saya ? 'Terdaftar' : 'Daftar'}</span>` : ''}<span class="rt"><b data-raw>${esc(x.judul)}</b><span>${rinci(dShort(x.tanggal), '', x.tempat)}</span></span></a>`);
-  const kh = (D.khotbah || []).slice(0, 6).map(x => `<a class="rcard lebar" ${khHref(x)}>${media(x.gambar, x.judul, ic('play'))}<span class="rplay" aria-hidden="true">${ic('play')}</span><span class="rt"><b data-raw>${esc(x.judul)}</b><span data-raw>${esc([x.pengkhotbah, x.tanggal ? dShort(x.tanggal) : ''].filter(Boolean).join(' · '))}</span></span></a>`);
+  const ib = (D.ibadah || []).map(x => `<a class="rcard" href="#/ibadah">${media(x.banner, 'Poster ' + (x.tema || x.jenis || ''), tglBesar(x.tanggal), x.gerak)}<span class="rt"><b data-raw>${esc(x.tema || x.jenis || 'Ibadah')}</b><span>${rinci(dShort(x.tanggal), x.jam ? jam(x.jam) : '', x.tempat)}</span></span></a>`);
+  const ac = (D.acara || []).map(x => `<a class="rcard" href="#/acara/${esc(x.id)}">${media(x.poster, 'Poster ' + x.judul, tglBesar(x.tanggal), x.gerak)}${x.daftar ? `<span class="rbadge">${x.saya ? 'Terdaftar' : 'Daftar'}</span>` : ''}<span class="rt"><b data-raw>${esc(x.judul)}</b><span>${rinci(dShort(x.tanggal), '', x.tempat)}</span></span></a>`);
+  const kh = (D.khotbah || []).slice(0, 6).map(x => `<a class="rcard lebar" ${khHref(x)}>${diMedia(media(x.gambar, x.judul, ic('play')), `<span class="rplay" aria-hidden="true">${ic('play')}</span>`)}<span class="rt"><b data-raw>${esc(x.judul)}</b><span data-raw>${esc([x.pengkhotbah, x.tanggal ? dShort(x.tanggal) : ''].filter(Boolean).join(' · '))}</span></span></a>`);
   return rail('Jadwal ibadah', 'Ibadah dan tempatnya minggu-minggu ini.', '<a href="#/ibadah">Semua</a>', ib)
     + rail('Acara', 'Informasi dan pendaftaran acara gereja.', '', ac)
-    + rail('Dengar lagi', 'Dengarkan lagi firman yang sudah disampaikan.', '<a href="#/khotbah">Semua</a>', kh)
-    + rail('Short Bless', 'Video pendek, tinggal geser.', '<a href="#/klip">Semua</a>', (D.klip || []).slice(0, 8).map(x => `<a class="rcard tegak" href="#/klip/${esc(x.id)}">${klMedia(x)}<span class="rplay" aria-hidden="true">${ic('play')}</span><span class="rt"><b data-raw>${esc(x.judul)}</b></span></a>`));
+    + rail('Dengar lagi', 'Dengarkan lagi firman yang sudah disampaikan.', '<a href="#/khotbah">Semua</a>', kh, 'vr')
+    + rail('Short Bless', 'Video pendek, tinggal geser.', '<a href="#/klip">Semua</a>', (l => l.length && l.length < 5 ? l.concat(`<a class="rcard tegak semua" href="#/klip"><span class="rmed">${ic('play')}<b>Putar semua</b></span></a>`) : l)((D.klip || []).slice(0, isMobile ? 8 : 5).map(x => `<a class="rcard tegak" href="#/klip/${esc(x.id)}"${klFile(x) ? ` data-cuplik="${esc(klFile(x))}"` : ''}>${diMedia(klMedia(x), `<span class="rplay" aria-hidden="true">${ic('play')}</span><span class="rj">${pecahJudul(x.judul)}</span>`)}</a>`)), 'vr ps');
 }
 /* ---------- kaki halaman: info gereja ---------- */
 function kaki() {
@@ -3319,7 +3472,7 @@ V.acara = () => {
   const maps = petaLink(x.maps, x.tempat);
   const penuh = x.kuota && x.terdaftar >= x.kuota && !x.saya;
   return `${topbar('Acara', '#/beranda')}
-    <section class="hero" style="gap:14px">${fotoSrc(x.poster) ? `<button class="pmedia full" data-epost="${esc(x.id)}" aria-label="Lihat poster"><img class="pbg" ${fotoAttr(x.poster, 400)} alt="" aria-hidden="true"><img class="pfg" ${fotoAttr(x.poster, 1000)} alt=""><span class="pzoom">${ic('expand')}<span>Lihat poster</span></span></button>` : ''}
+    <section class="hero" style="gap:14px">${fotoSrc(x.poster) ? `<button class="pmedia full" data-epost="${esc(x.id)}"${atGerak(x.gerak)} aria-label="Lihat poster"><img class="pbg" ${fotoAttr(x.poster, 400)} alt="" aria-hidden="true"><img class="pfg" ${fotoAttr(x.poster, 1000)} alt=""><span class="pzoom">${ic('expand')}<span>Lihat poster</span></span></button>` : ''}
       <h1 class="t serif" data-raw style="font-size:34px">${esc(x.judul)}</h1>
       <div class="meta">${ic('clock')}<span><b>${esc(dLong(x.tanggal))}</b>${x.jam ? ' · ' + esc(jam(x.jam)) : ''}</span>
         ${x.tempat ? `${ic('pin')}<span style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span data-raw>${esc(x.tempat)}</span>${maps ? `<a href="${esc(maps)}" target="_blank" rel="noopener" class="btn s sm" style="flex:none;min-height:44px">Arah</a>` : ''}</span>` : ''}
@@ -3360,6 +3513,7 @@ function acaraSheet(id) {
     <label class="f"><span>Keterangan</span><textarea class="in" name="isi" maxlength="2000">${esc(x.isi || '')}</textarea></label>
     <div class="f"><span>Sesi (untuk acara yang terdiri dari beberapa sesi)</span><div id="sesiBox" style="display:flex;flex-direction:column;gap:10px"></div><button type="button" class="btn s sm" id="sesiTambah" style="align-self:flex-start">${ic('plus')}Tambah sesi</button><details class="inf"><summary aria-label="Penjelasan">i</summary><span class="hint">Contoh: Sesi 1, 21.00 sampai 00.00. Untuk selesai tengah malam isi 00:00.</span></details></div>
     <div class="f"><span>Poster</span><div style="display:flex;align-items:center;gap:14px"><span id="posterView" style="flex:none;width:64px;height:80px;border-radius:12px;overflow:hidden;border:1.5px dashed rgba(var(--g),0.4);display:flex;align-items:center;justify-content:center;color:var(--mut)">${fotoSrc(x.poster) ? `<img ${fotoAttr(x.poster, 300)} alt="" style="width:100%;height:100%;object-fit:cover">` : ic('cam')}</span><label class="btn s sm" style="cursor:pointer">${ic('cam')}<span>${fotoSrc(x.poster) ? 'Ganti poster' : 'Pilih poster'}</span><input type="file" accept="image/*,.heic,.heif" class="sr" id="posterIn"></label></div></div>
+    <div class="f" data-gerakf><span>Video poster (opsional)</span><div class="gvd"><div class="skel" style="width:104px;height:150px;border-radius:16px;flex:none"></div></div><span class="hint" data-gket>Posternya bergerak dan mengulang sendiri tanpa suara. Upload MP4 ke folder video di GitHub, sebaiknya 5 sampai 8 detik dan di bawah 4 MB.</span></div>
     <div class="card" style="padding:4px 16px"><button type="button" class="sw" role="switch" aria-checked="${!!x.daftar}" data-sw="daftar"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><b style="font-size:15px">Pendaftaran lewat aplikasi</b><span class="xs mut">Jemaat bisa menekan "Daftar"</span></span><span class="k"></span></button>
       ${id ? '' : `<button type="button" class="sw" role="switch" aria-checked="true" data-sw="kirim"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><b style="font-size:15px">Kirim notifikasi ke HP jemaat</b><span class="xs mut">Saat acara disimpan</span></span><span class="k"></span></button>`}</div>
     ${f('kuota', 'Kuota (kosongkan kalau tidak dibatasi)', x.kuota || '', 'number')}
@@ -3381,10 +3535,11 @@ function acaraSheet(id) {
     sesiBox.addEventListener('click', e => { const b = e.target.closest('[data-sx]'); if (!b) return; sesiBaca(); sesi.splice(+b.dataset.sx, 1); sesiGambar(); });
     sesiGambar();
     let poster = null;
+    const gerak = pilihGerak(sh, x.gerak, () => !poster && !fotoSrc(x.poster), d => { poster = d; sh.querySelector('#posterView').innerHTML = `<img class="pop" src="${d}" alt="" style="width:100%;height:100%;object-fit:cover">`; });
     sh.querySelector('#posterIn').addEventListener('change', async e => { const fl = e.target.files[0]; if (!fl) return; try { poster = await kecilkan(fl, 1600); sh.querySelector('#posterView').innerHTML = `<img class="pop" src="${poster}" alt="" style="width:100%;height:100%;object-fit:cover">`; } catch (err) { toast(err.message); } });
     sh.querySelector('[data-save]').addEventListener('click', e => busy(e.currentTarget, async () => {
       checkReq(sh);
-      setData(await api('acara_simpan', { kirim: on('kirim'), data: { id, judul: v('judul'), tanggal: v('tanggal'), jam: v('jam'), tempat: v('tempat'), maps: v('maps'), link: v('link'), isi: v('isi'), sesi: (sesiBaca(), sesi.filter(q => q.mulai)), daftar: on('daftar'), kuota: v('kuota'), poster } }));
+      setData(await api('acara_simpan', { kirim: on('kirim'), data: { id, judul: v('judul'), tanggal: v('tanggal'), jam: v('jam'), tempat: v('tempat'), maps: v('maps'), link: v('link'), isi: v('isi'), sesi: (sesiBaca(), sesi.filter(q => q.mulai)), daftar: on('daftar'), kuota: v('kuota'), poster, gerak: gerak() } }));
       setTimeout(() => { close(); render(); }, 700);
     }));
     const ps = sh.querySelector('[data-peserta]');
@@ -3394,10 +3549,10 @@ function acaraSheet(id) {
   });
 }
 // Isi folder video/ di GitHub (repo terbuka, dibaca tanpa kunci). Yang sudah dipasang tidak ditawarkan lagi
-async function klGithub() {
+async function klGithub(poster) {
   const m = location.hostname.match(/^([\w-]+)\.github\.io$/), repo = m ? m[1] + '/' + (location.pathname.split('/')[1] || location.hostname) : 'gpiablessings/blessings-hub';
   const q = await fetch(`https://api.github.com/repos/${repo}/contents/video`, { cache: 'no-store' }); if (q.status === 404) return []; if (!q.ok) throw new Error('GitHub');
-  const l = await q.json(), n = l.map(x => x.name), ada = (D.klip || []).map(x => klFile(x).toLowerCase());
+  const l = await q.json(), n = l.map(x => x.name), ada = (D.klip || []).map(x => klFile(x).toLowerCase()).concat(poster ? [] : (D.ibadah || []).concat(D.acara || []).map(x => String(x.gerak || '').toLowerCase()));
   return n.filter(x => /^[\w.-]+\.mp4$/i.test(x) && !ada.includes('video/' + x.toLowerCase())).map(x => { const d = x.replace(/\.mp4$/i, ''); return { file: x, nama: d, jpg: n.includes(d + '.jpg'), html: n.includes(d + '.html') }; });
 }
 const klJudul = async g => { if (g.html) try { const q = await fetch('video/' + g.nama + '.html'); if (q.ok) { const t = new DOMParser().parseFromString(await q.text(), 'text/html').title.trim(); if (t) return t.slice(0, 100); } } catch (e) {} const t = g.nama.replace(/[-_.]+/g, ' ').trim(); return t.replace(/(^|\s)\S/g, z => z.toUpperCase()); };
@@ -3407,7 +3562,7 @@ function klipSheet(id) {
   sheet(`<h2>${id ? 'Ubah video' : 'Tambah video'}</h2>
     <div class="f" data-gh><span>${id ? 'Ganti dengan video lain di GitHub' : 'Sudah di GitHub, belum dipasang'}</span><div class="gvd"><div class="skel" style="width:104px;height:150px;border-radius:16px;flex:none"></div></div></div>
     ${f('judul', 'Judul video', x.judul).replace('<input ', '<input data-req="Judul video belum diisi." maxlength="100" ')}
-    ${f('link', 'Nama file video', (x.link || '').replace(/^video\//, ''), 'Terisi sendiri kalau dipilih di atas. Link YouTube juga bisa ditempel di sini.').replace('<input ', '<input autocapitalize="off" autocorrect="off" spellcheck="false" data-req="Nama file video belum diisi." ')}
+    ${f('link', 'Nama file video', (x.link || '').replace(/^video\//, ''), 'Terisi sendiri kalau dipilih di atas. Link YouTube juga bisa ditempel di sini. Video tegak atau mendatar sama-sama bisa.').replace('<input ', '<input autocapitalize="off" autocorrect="off" spellcheck="false" data-req="Nama file video belum diisi." ')}
     ${kh.length ? `<label class="f"><span>Dari khotbah (opsional)</span><select class="in" name="khotbah" data-k="1"><option value="">${esc(trStr('Tidak dihubungkan'))}</option>${kh.map(k => `<option value="${esc(k.id)}"${k.id === x.khotbah ? ' selected' : ''}>${esc([k.tanggal ? dShort(k.tanggal) : '', k.judul].filter(Boolean).join(' · '))}</option>`).join('')}</select><span class="hint">Jemaat bisa lanjut ke khotbah lengkapnya.</span></label>` : ''}
     ${f('pengkhotbah', 'Pembawa atau pengkhotbah', x.pengkhotbah)}
     <button class="btn p w" data-save>Simpan</button>${id ? holdBtn('Tahan untuk hapus', 'data-del style="width:100%"', 'Hapus video ini?') : ''}`, (sh, close) => {
@@ -4105,6 +4260,7 @@ function ibadahSheet(id) {
       <span id="posterView" style="flex:none;width:64px;height:114px;border-radius:12px;overflow:hidden;border:1.5px dashed rgba(var(--g),0.4);display:flex;align-items:center;justify-content:center;color:var(--mut)">${fotoSrc(x.banner) ? `<img ${fotoAttr(x.banner, 300)} alt="" style="width:100%;height:100%;object-fit:cover">` : ic('cam')}</span>
       <span style="display:flex;flex-direction:column;gap:8px;align-items:flex-start"><label class="btn s sm" style="cursor:pointer">${ic('cam')}<span>${fotoSrc(x.banner) ? 'Ganti poster' : 'Pilih poster'}</span><input type="file" accept="image/*,.heic,.heif" class="sr" id="posterIn"></label>
       ${fotoSrc(x.banner) ? '<button type="button" class="ghost" id="posterDel" style="color:var(--warn);padding:0">Hapus poster</button>' : ''}<span class="hint">Poster tampil di kartu ibadah</span></span></div></div>
+    <div class="f" data-gerakf><span>Video poster (opsional)</span><div class="gvd"><div class="skel" style="width:104px;height:150px;border-radius:16px;flex:none"></div></div><span class="hint" data-gket>Posternya bergerak dan mengulang sendiri tanpa suara. Upload MP4 ke folder video di GitHub, sebaiknya 5 sampai 8 detik dan di bawah 4 MB.</span></div>
     <label class="f"><span>Catatan untuk jemaat</span><textarea class="in" name="catatan" maxlength="300">${esc(x.catatan || '')}</textarea></label>
     <div class="f"><span>Pengingat ke jemaat</span>
       <select class="in" name="pmode"><option value="auto"${pg0.m === 'auto' ? ' selected' : ''}>Otomatis (besok jam 18.00)</option><option value="atur"${pg0.m === 'atur' ? ' selected' : ''}>Atur sendiri</option><option value="tanpa"${pg0.m === 'tanpa' ? ' selected' : ''}>Tanpa pengingat</option></select>
@@ -4133,11 +4289,12 @@ function ibadahSheet(id) {
     const pgNilai = () => { const m = v('pmode'); return m === 'auto' ? '' : m === 'tanpa' ? '[]' : JSON.stringify(pgL.filter(o => o.j)); };
     pgDraw();
     let poster = null, posterHapus = false;
+    const gerak = pilihGerak(sh, x.gerak, () => !poster && (posterHapus || !fotoSrc(x.banner)), d => { poster = d; posterHapus = false; sh.querySelector('#posterView').innerHTML = `<img class="pop" src="${d}" alt="" style="width:100%;height:100%;object-fit:cover">`; });
     sh.querySelector('#posterIn').addEventListener('change', async e => { const fl = e.target.files[0]; if (!fl) return; try { poster = await kecilkan(fl, 1600); posterHapus = false; sh.querySelector('#posterView').innerHTML = `<img class="pop" src="${poster}" alt="" style="width:100%;height:100%;object-fit:cover">`; } catch (err) { toast(err.message); } });
     const pd = sh.querySelector('#posterDel'); pd && pd.addEventListener('click', () => { poster = null; posterHapus = true; sh.querySelector('#posterView').innerHTML = ic('cam'); pd.remove(); toast('Poster akan dihapus saat disimpan'); });
     sh.querySelector('[data-save]').addEventListener('click', e => busy(e.currentTarget, async () => {
       checkReq(sh);
-      const j = await api('ibadah_simpan', { data: { id, jenis: v('jenis'), tanggal: v('tanggal'), jam: v('jam'), tempat: v('tempat'), maps: v('maps'), link: v('link'), tema: v('tema'), pengkhotbah: v('pengkhotbah'), catatan: v('catatan'), pengingat: pgNilai(), poster, poster_hapus: posterHapus } });
+      const j = await api('ibadah_simpan', { data: { id, jenis: v('jenis'), tanggal: v('tanggal'), jam: v('jam'), tempat: v('tempat'), maps: v('maps'), link: v('link'), tema: v('tema'), pengkhotbah: v('pengkhotbah'), catatan: v('catatan'), pengingat: pgNilai(), poster, poster_hapus: posterHapus, gerak: gerak() } });
       setData(j); setTimeout(() => { close(); render(); }, 700);
     }));
     const del = sh.querySelector('[data-del]');
@@ -4413,7 +4570,7 @@ function render() {
   slideInd($('#bnav'), 'ind', 'b'); slideInd($('#topnav nav'), 'uline', 't'); segSync();
   kepalaRingkas(); aturGulir(); sorotBagian();
   if (D) kartuMuncul(key);
-  pasangGeser();
+  pasangGeser(); pasangGerak();
   lipatPengaturan();
   tombolScan(r[0]);
   pasangSejarah();
@@ -4569,7 +4726,7 @@ document.addEventListener('click', async e => {
   else if (act === 'doaresmi') doaSheet(true);
   else if (act === 'keluar') { try { await api('keluar'); } catch (err) {} logoutLocal(); guest = true; go('#/beranda'); refresh(); }
   else if (act === 'share') { const data = { title: 'Blessings Hub', text: 'Aplikasi jemaat GPIA Blessings Yogyakarta: warta, jadwal ibadah, dan pokok doa.', url: location.origin + location.pathname }; if (navigator.share) navigator.share(data).catch(() => {}); else { navigator.clipboard && navigator.clipboard.writeText(data.url); toast('Link aplikasi disalin', true); } }
-  else if (act === 'install') installSheet();
+  else if (act === 'install') installSheet(t); else if (act === 'artilogo') artiLogo();
   else if (act === 'akunmenu') akunMenu();
   else if (act === 'modetog') { t.setAttribute('aria-pressed', t.getAttribute('aria-pressed') !== 'true'); setTimeout(() => go(route()[0] === 'p' ? '#/beranda' : '#/p/ringkasan'), 240); }
   else if (act === 'acbaru') acaraSheet('');
@@ -4707,7 +4864,7 @@ function bannerPasangLaptop() {
   document.body.appendChild(d);
 }
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; setTimeout(bannerPasangLaptop, 1500); });
-window.addEventListener('appinstalled', () => { deferredInstall = null; const b = document.getElementById('inslap'); if (b) b.remove(); render(); });
+window.addEventListener('appinstalled', () => { deferredInstall = null; const b = document.getElementById('inslap'); if (b) b.remove(); if (document.getElementById('gate')) sudahPasang(); render(); });
 document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[data-wbaca]')) { e.preventDefault(); wartaBaca(e.target.dataset.wbaca); } });
 // Pembaruan aplikasi: saat versi baru siap, tampilkan tombol Perbarui (tidak memuat ulang sendiri supaya isian tidak hilang)
 let updTampil = false, updReg = null;
@@ -4738,26 +4895,31 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && (token || guest)) refresh(true); });
 // Dibuka dari browser HP: tawarkan pasang dulu, supaya jemaat masuk Google sekali saja di aplikasinya (aplikasi di layar HP menyimpan masuknya sendiri)
+// Android: ajakan ini muncul setiap kali aplikasi dibuka lewat browser, sampai terpasang. iPhone: sekali setiap membuka.
+// Link khusus untuk dibagikan di grup: .../?pasang selalu membuka halaman ini, walaupun tadi sudah dilewati
+const mintaPasang = /[?&]pasang\b/.test(location.search);
+if (mintaPasang) { try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {} }
 function gatePasang() {
-  let lewat = false; try { lewat = !!sessionStorage.getItem('bh_gate_skip'); } catch (e) {}
+  let lewat = false; try { lewat = isIOS && !mintaPasang && !!sessionStorage.getItem('bh_gate_skip'); } catch (e) {}
   if (!isMobile || standalone() || lewat || document.getElementById('gate')) return;
   const sp = document.getElementById('splash'); if (sp) sp.remove();
   const g = document.createElement('div'); g.id = 'gate'; g.setAttribute('role', 'dialog'); g.setAttribute('aria-modal', 'true'); g.setAttribute('aria-labelledby', 'gateT');
-  const langkah = isIOS && !inApp
-    ? `<ol><li><b class="n">1</b><span>Ketuk ${ic('ishare')} (Bagikan) di bagian bawah Safari.</span></li><li><b class="n">2</b><span>Pilih <b>Tambah ke Layar Utama</b>, lalu ketuk <b>Tambah</b>.</span></li><li><b class="n">3</b><span>Buka dari ikon di layar HP, lalu masuk dengan Google di sana.</span></li></ol>`
-    : `<p>Pasang sekali di HP, lalu masuk dengan Google di aplikasinya.</p>`;
   g.innerHTML = `<img src="logo-gpia.png" alt=""><h1 id="gateT" class="serif">Pasang aplikasi dulu</h1>
-    <p>Pasang Blessings Hub di layar HP sebelum masuk. Dengan begitu Anda cukup masuk dengan Google <b>satu kali</b>, di aplikasinya.</p>${langkah}
-    <button class="btn p" type="button" data-g="pasang">${isIOS && !inApp ? 'Tunjukkan caranya' : 'Pasang sekarang'}</button>
+    <p>Cukup sekali. Setelah itu buka dari ikonnya di layar HP, dan masuk dengan Google satu kali saja.</p>
+    ${isIOS ? inApp ? iosDalam : langkahPasang() : inApp ? bukaChrome() : '<button class="btn p" type="button" data-g="pasang">Pasang sekarang</button>'}
     <button class="lanjut" type="button" data-g="lanjut">Lanjut di browser saja</button>`;
   g.addEventListener('click', e => {
     const b = e.target.closest('[data-g]'); if (!b) return;
-    if (b.dataset.g === 'pasang') { installSheet(); return; }
+    if (b.dataset.g === 'pasang') { installSheet(b); return; }
     try { sessionStorage.setItem('bh_gate_skip', '1'); } catch (x) {}
     g.remove(); render();
   });
-  document.body.appendChild(g);
+  document.body.appendChild(g); trDom(g);
+  if (navigator.getInstalledRelatedApps) navigator.getInstalledRelatedApps().then(l => { if (l && l.length) sudahPasang(true); }).catch(() => {});
 }
+// Kembali ke tab ini setelah lama ditinggal: tawarkan lagi
+let tinggal = 0;
+if (isAndroid) document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') tinggal = Date.now(); else if (tinggal && Date.now() - tinggal > 30 * 6e4 && !$('.sheet')) gatePasang(); });
 if (route()[0] === 'masuk') loadGsi();
 new MutationObserver(pasangKomponen).observe(document.body, { childList: true, subtree: true });
 pasangKomponen();

@@ -79,6 +79,7 @@ footer{display:flex;align-items:center;justify-content:center;gap:12px;margin-to
 #eo h2{margin:0;font:600 20px/1.3 Figtree,system-ui,sans-serif;text-align:center}#eo .pl{display:flex;gap:12px}
 #eo .pl button{flex:1;position:relative;overflow:hidden;min-height:132px;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:14px 8px}#eo .pl svg{width:30px;height:30px;fill:none;stroke:var(--emas);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-bottom:3px}#eo .pl small{min-height:20px;line-height:1.35}#eo .pl i{position:absolute;left:0;bottom:0;height:4px;width:100%;transform:scaleX(0);transform-origin:left;background:var(--emas)}
 #ov.siap{border-color:var(--emas)}#eo p{margin:0;text-align:center;font-size:15px;color:var(--redup)}#eo p:empty{display:none}#ox{background:none;border:0;min-height:46px;color:var(--redup)}
+.tn{flex-direction:row;align-items:center;justify-content:space-between;gap:14px;min-height:56px;cursor:pointer;position:relative}.tn[hidden],#ln[hidden]{display:none}.tn span{display:flex;flex-direction:column;gap:3px}.tn small{font-weight:500;text-align:left}.tn input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;right:20px}.tn i{flex:none;width:56px;height:32px;border-radius:16px;background:rgba(190,206,250,.28);position:relative;transition:background .25s}.tn i::after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .25s cubic-bezier(.2,.8,.2,1)}.tn input:checked+i{background:var(--emas)}.tn input:checked+i::after{transform:translateX(24px);background:#10183a}.tn input:focus-visible+i{outline:3px solid #fff;outline-offset:3px}
 #ok:focus,#ok:focus-visible{outline:none}
 @media (prefers-reduced-motion:reduce){#st.naik{animation:none;opacity:1;transform:translate(26vw,-54vh) scale(.75)}}
 </style>
@@ -90,7 +91,8 @@ footer{display:flex;align-items:center;justify-content:center;gap:12px;margin-to
 <header><h1>Langit Syukur</h1><p>Satu ucapan syukur, satu bintang.</p></header>
 <form id="f" novalidate>
 <label for="isi">Tahun ini saya bersyukur untuk<textarea id="isi" maxlength="140" placeholder="Tulis satu hal saja"></textarea></label>
-<label for="nama">Nama<input id="nama" maxlength="30" autocomplete="name" placeholder="Boleh dikosongkan"></label>
+<label class="tn" id="tn" hidden><span>Tampilkan nama saya<small id="tk"></small></span><input type="checkbox" role="switch" id="tp"><i aria-hidden="true"></i></label>
+<label for="nama" id="ln">Nama<input id="nama" maxlength="30" autocomplete="name" placeholder="Boleh dikosongkan"></label>
 <div class="jb" aria-hidden="true"><label>Situs<input id="situs" tabindex="-1" autocomplete="off"></label></div>
 <p class="er" id="er" role="alert"></p>
 <button class="p" id="k">Nyalakan bintang</button>
@@ -113,14 +115,18 @@ const $=i=>document.getElementById(i),API=(self.BH_CONFIG||{}).API_URL||'';
 const s={g:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 let alat=s.g('bh_alat');if(!/^[a-z0-9]{8,40}$/.test(alat||'')){alat=Array.from({length:3},()=>Math.random().toString(36).slice(2,9)).join('').replace(/[^a-z0-9]/g,'').padEnd(12,'0');s.s('bh_alat',alat)}
 $('isi').value=s.g('bh_syukur')||'';$('nama').value=s.g('bh_syukur_nama')||'';
+// sudah masuk ke aplikasi: namanya diambil dari akun, tinggal pilih ditampilkan atau tidak
+let akun='';if(s.g('bh_token'))try{const m=(JSON.parse(s.g('bh_cache')||'{}')||{}).me||{};akun=String(m.panggilan||m.nama||'').trim().slice(0,30)}catch(e){}
+const tampilNama=()=>{$('tk').textContent=$('tp').checked?'Tertulis sebagai '+akun:'Tertulis tanpa nama'};
+if(akun){$('tn').hidden=false;$('ln').hidden=true;$('tp').checked=s.g('bh_syukur_tampil')!=='N';tampilNama();$('tp').addEventListener('change',()=>{s.s('bh_syukur_tampil',$('tp').checked?'Y':'N');tampilNama()})}
 $('isi').addEventListener('input',()=>{s.s('bh_syukur',$('isi').value);$('er').textContent=''});
 $('f').addEventListener('submit',async e=>{
- e.preventDefault();const isi=$('isi').value.trim().replace(/\s+/g,' '),nama=$('nama').value.trim(),k=$('k');
+ e.preventDefault();const isi=$('isi').value.trim().replace(/\s+/g,' '),nama=akun?$('tp').checked?akun:'':$('nama').value.trim(),k=$('k');
  if(isi.length<3){$('er').textContent='Tuliskan ucapan syukur Anda dulu.';$('isi').focus();return}
  k.disabled=true;k.textContent='Mengirim…';$('er').textContent='';
  const c=new AbortController(),t=setTimeout(()=>c.abort(),30000);
  try{
-  let j;try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'syukur_kirim',isi,nama,alat,situs:$('situs').value,umum:true,token:s.g('bh_token')||''}),signal:c.signal});j=await r.json()}catch(x){throw new Error('Belum terkirim. Periksa sinyal, lalu coba lagi. Tulisan Anda tidak hilang.')}
+  let j;try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'syukur_kirim',isi,nama,tampil_nama:akun?$('tp').checked:undefined,alat,situs:$('situs').value,umum:true,token:s.g('bh_token')||''}),signal:c.signal});j=await r.json()}catch(x){throw new Error('Belum terkirim. Periksa sinyal, lalu coba lagi. Tulisan Anda tidak hilang.')}
   if(!j.ok)throw new Error(j.error||'Belum terkirim. Coba lagi.');
   s.s('bh_syukur','');s.s('bh_syukur_nama',nama);if(j.ayat)simpanEmas(j.ayat,nama);$('oq').textContent=isi;$('f').hidden=true;$('ok').hidden=false;$('ok').focus({preventScroll:true});milik=Math.min(5,milik+1);jumlah++;s.s('bh_bintangku',milik);punyaku=[{t:isi,n:nama},...punyaku].slice(0,5);s.s('bh_syukurku',JSON.stringify(punyaku));susun();scrollTo(0,0);$('st').className='naik';muncul2([...$('ok').children].filter(x=>!x.hidden),900)
  }catch(x){$('er').textContent=x.message}finally{clearTimeout(t);k.disabled=false;k.textContent='Nyalakan bintang'}
@@ -179,7 +185,7 @@ function pasang(f){const k=$('ea'),s=SK();k.width=Math.round(1080*s);k.height=Ma
 async function siapkanLembar(){ukurLembar();const [c,i]=await Promise.all([EMAS.adegan(gaya,tg,SK()),EMAS.isiLayar(emasKu,tg)]);pasang(c);$('ei').replaceChildren(...i);$('ep').setAttribute('aria-label',`${emasKu.r}. ${emasKu.t}`)}
 // gambar 9:16 untuk disimpan dan dibagikan
 async function siapkanBerkas(){const u=++urut,c=document.createElement('canvas');berkasKu=null;$('ke').disabled=$('kn2').disabled=true;await EMAS.lukis(c,gaya,emasKu);if(u!==urut)return;const b=await EMAS.berkas(c);if(u!==urut)return;berkasKu=new File([b],'Ayat Emas '+emasKu.th+'.jpg',{type:'image/jpeg'});$('ke').hidden=!bisaBagi(berkasKu);$('ke').disabled=$('kn2').disabled=false}
-async function bukaEmas(b){if(buka)return;asal=b;if(!emasKu||emasTh&&emasKu.th!==emasTh){const t=b.textContent;b.disabled=true;b.textContent='Mengambil…';try{const j=await(await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'ayat_emas',alat,nama:s.g('bh_syukur_nama')||''})})).json();if(!j.ok||!j.ayat)throw new Error(j.error||'');simpanEmas(j.ayat,s.g('bh_syukur_nama')||'')}catch(e){b.textContent=e.message||'Belum bisa. Periksa sinyal, lalu ketuk lagi.';setTimeout(()=>b.textContent=t,3500);return}finally{b.disabled=false}}
+async function bukaEmas(b){if(buka)return;asal=b;if(!emasKu||emasTh&&emasKu.th!==emasTh){const t=b.textContent;b.disabled=true;b.textContent='Mengambil…';try{const j=await(await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'ayat_emas',token:s.g('bh_token')||'',alat,nama:s.g('bh_syukur_nama')||''})})).json();if(!j.ok||!j.ayat)throw new Error(j.error||'');simpanEmas(j.ayat,s.g('bh_syukur_nama')||'')}catch(e){b.textContent=e.message||'Belum bisa. Periksa sinyal, lalu ketuk lagi.';setTimeout(()=>b.textContent=t,3500);return}finally{b.disabled=false}}
  buka=1;if(!EMAS.GAYA.some(g=>g[0]===gaya))gaya='malam';const sudah=s.g('bh_emas_buka')===String(emasKu.th),em=$('em');em.hidden=false;em.classList.remove('alat');document.body.style.overflow='hidden';history.pushState({emas:1},'');pilihGaya();$('ep').style.opacity=0;$('ei').replaceChildren();$('es').hidden=true;$('ep').style.transform='';
  gerak($('eg'),[{opacity:0},{opacity:1}],{duration:900});gerak(document.querySelector('main'),[{opacity:1},{opacity:0}],{duration:450});const siap=siapkanLembar();
  if(sudah){await siap;if(buka)ungkap(true);return}
